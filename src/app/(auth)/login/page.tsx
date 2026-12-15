@@ -405,29 +405,29 @@ function LoginContent() {
     }
   };
 
-  const inputClass = 'w-full px-4 py-3.5 rounded-2xl bg-[#fafafa] border-2 border-slate-200 text-xs font-medium text-[#0d0d0e] placeholder:text-slate-400 focus:outline-none focus:border-sky-500 transition-colors';
-  const labelClass = 'block text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2';
+  const inputClass = 'w-full px-4 py-3.5 rounded-2xl bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all';
+  const labelClass = 'block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-2';
 
   return (
-    <div className="bg-[#f7f7f5] text-[#0d0d0e] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#0d0d0e] selection:text-white">
+    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
       <main className="max-w-md w-full mx-auto" id="login-main">
         
         {/* Invisible container for Firebase reCAPTCHA */}
         <div id="recaptcha-container"></div>
 
-        <div className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-8 sm:p-10 shadow-sm relative overflow-hidden">
+        <div className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[40px] p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] relative overflow-hidden">
           
           <div className="text-center mb-6">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
-              <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               UNIFIED PORTAL AUTHENTICATION
             </div>
             
-            <h1 className="text-2xl sm:text-3xl font-black text-[#0d0d0e] tracking-tight mb-2">
+            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
               Account Login
             </h1>
             
-            <p className="text-xs text-slate-500 font-mono">
+            <p className="text-xs text-slate-400 font-mono">
               Sign in with Google, Phone OTP, or your registered credentials
             </p>
           </div>
@@ -438,7 +438,7 @@ function LoginContent() {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isLoading || isGoogleLoading || isPhoneLoading}
-              className="w-full py-3.5 px-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-[#0d0d0e] font-extrabold text-xs tracking-tight transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.99]"
+              className="w-full py-3.5 px-4 rounded-2xl border border-white/10 hover:border-white/20 bg-[#161820] hover:bg-[#1c1e28] text-white font-extrabold text-xs tracking-tight transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50 active:scale-[0.99]"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
@@ -452,13 +452,13 @@ function LoginContent() {
 
           {/* Divider */}
           <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px bg-slate-200" />
+            <div className="flex-1 h-px bg-white/10" />
             <span className="text-[10px] font-mono text-slate-400 font-bold uppercase tracking-wider">Or continue with</span>
-            <div className="flex-1 h-px bg-slate-200" />
+            <div className="flex-1 h-px bg-white/10" />
           </div>
 
           {/* Toggle Login Method: 3 Tabs */}
-          <div className="grid grid-cols-3 gap-1 p-1.5 bg-[#fafafa] border border-slate-200 rounded-2xl mb-6 text-[11px] font-mono font-bold">
+          <div className="grid grid-cols-3 gap-1 p-1.5 bg-[#0d0e12] border border-white/10 rounded-2xl mb-6 text-[11px] font-mono font-bold">
             <button
               type="button"
               onClick={() => {
@@ -468,7 +468,7 @@ function LoginContent() {
                 setUnverifiedEmail(null);
               }}
               className={`py-2 px-1 rounded-xl transition-all cursor-pointer text-center ${
-                loginMethod === 'password' ? 'bg-[#0d0d0e] text-white shadow-sm' : 'text-slate-600 hover:text-black'
+                loginMethod === 'password' ? 'bg-emerald-500 text-black font-extrabold shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
             >
               Password
@@ -483,7 +483,7 @@ function LoginContent() {
                 setUnverifiedEmail(null);
               }}
               className={`py-2 px-1 rounded-xl transition-all cursor-pointer text-center ${
-                loginMethod === 'phone-otp' ? 'bg-[#0d0d0e] text-white shadow-sm' : 'text-slate-600 hover:text-black'
+                loginMethod === 'phone-otp' ? 'bg-emerald-500 text-black font-extrabold shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
             >
               Phone OTP
@@ -498,7 +498,7 @@ function LoginContent() {
                 setUnverifiedEmail(null);
               }}
               className={`py-2 px-1 rounded-xl transition-all cursor-pointer text-center ${
-                loginMethod === 'email-otp' ? 'bg-[#0d0d0e] text-white shadow-sm' : 'text-slate-600 hover:text-black'
+                loginMethod === 'email-otp' ? 'bg-emerald-500 text-black font-extrabold shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
             >
               Email OTP
@@ -507,16 +507,16 @@ function LoginContent() {
 
           {/* Feedback Banners */}
           {errorMsg && (
-            <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono flex flex-col gap-2">
+            <div className="mb-6 p-4 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-rose-300 text-xs font-mono flex flex-col gap-2">
               <div className="flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
                 <span>{errorMsg}</span>
               </div>
               {unverifiedEmail && (
-                <div className="mt-2 pt-2 border-t border-rose-200">
+                <div className="mt-2 pt-2 border-t border-rose-500/20">
                   <Link
                     href={`/verify-email?email=${encodeURIComponent(unverifiedEmail)}`}
-                    className="inline-flex items-center gap-1 text-sky-700 font-bold underline hover:text-sky-800"
+                    className="inline-flex items-center gap-1 text-emerald-400 font-bold underline hover:text-emerald-300"
                   >
                     <span>Click here to verify your email now</span>
                     <ArrowRight className="w-3 h-3" />
@@ -527,8 +527,8 @@ function LoginContent() {
           )}
 
           {successMsg && (
-            <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+            <div className="mb-6 p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs font-mono flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
               <span>{successMsg}</span>
             </div>
           )}
@@ -554,7 +554,7 @@ function LoginContent() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className={labelClass}>Password</label>
-                  <Link href="/forgot-password" className="text-[11px] font-mono font-bold text-sky-600 hover:text-sky-700 hover:underline">
+                  <Link href="/forgot-password" className="text-[11px] font-mono font-bold text-emerald-400 hover:text-emerald-300 hover:underline">
                     Forgot Password?
                   </Link>
                 </div>
@@ -571,7 +571,7 @@ function LoginContent() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -581,7 +581,7 @@ function LoginContent() {
               <button
                 type="submit"
                 disabled={isLoading || isGoogleLoading || isPhoneLoading}
-                className="w-full py-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 <span>{isLoading ? 'Signing In...' : 'Sign In To Account'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -596,10 +596,10 @@ function LoginContent() {
                 <div>
                   <label className={labelClass}>Mobile Number (India)</label>
                   <div className="relative flex items-center">
-                    <div className="absolute left-4 z-10 flex items-center gap-1.5 text-slate-700 font-mono font-bold text-xs pointer-events-none">
+                    <div className="absolute left-4 z-10 flex items-center gap-1.5 text-slate-300 font-mono font-bold text-xs pointer-events-none">
                       <Phone className="w-3.5 h-3.5 text-slate-400" />
                       <span>+91</span>
-                      <span className="text-slate-300">|</span>
+                      <span className="text-white/20">|</span>
                     </div>
                     <input
                       type="tel"
@@ -611,12 +611,12 @@ function LoginContent() {
                       className={`${inputClass} pl-20 font-mono tracking-wider text-sm font-semibold`}
                     />
                   </div>
-                  <p className="text-[11px] font-mono text-slate-400 mt-2">
+                  <p className="text-[11px] font-mono text-slate-500 mt-2">
                     Standard SMS rates may apply. Protected by Google reCAPTCHA.
                   </p>
 
                   {/* Visible Google reCAPTCHA Box */}
-                  <div className="my-4 flex flex-col items-center justify-center min-h-[82px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50 p-2">
+                  <div className="my-4 flex flex-col items-center justify-center min-h-[82px] overflow-hidden rounded-xl border border-white/10 bg-[#161820]/60 p-2">
                     <RecaptchaWidget
                       onSolved={handleRecaptchaSolved}
                       onExpired={handleRecaptchaExpired}
@@ -628,7 +628,7 @@ function LoginContent() {
                     type="button"
                     onClick={handleSendPhoneOtp}
                     disabled={isPhoneLoading || phoneNumber.length < 10 || !isRecaptchaSolved}
-                    className="w-full mt-2 py-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                    className="w-full mt-2 py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                   >
                     <span>
                       {isPhoneLoading
@@ -645,7 +645,7 @@ function LoginContent() {
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <label className={labelClass}>6-Digit Mobile OTP</label>
-                      <span className="text-[11px] font-mono text-slate-500 font-bold">
+                      <span className="text-[11px] font-mono text-slate-400 font-bold">
                         +91 {phoneNumber}
                       </span>
                     </div>
@@ -667,7 +667,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={isPhoneLoading || phoneOtp.length < 6}
-                    className="w-full py-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                    className="w-full py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                   >
                     <span>{isPhoneLoading ? 'Verifying OTP...' : 'Verify OTP & Sign In'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -681,19 +681,19 @@ function LoginContent() {
                         setPhoneOtp('');
                         setErrorMsg('');
                       }}
-                      className="text-slate-500 hover:text-black underline cursor-pointer"
+                      className="text-slate-400 hover:text-white underline cursor-pointer"
                     >
                       Change Number
                     </button>
 
                     {phoneCountdown > 0 ? (
-                      <span className="text-slate-400">Resend in {phoneCountdown}s</span>
+                      <span className="text-slate-500">Resend in {phoneCountdown}s</span>
                     ) : (
                       <button
                         type="button"
                         onClick={handleSendPhoneOtp}
                         disabled={isPhoneLoading}
-                        className="text-sky-600 hover:text-sky-700 font-bold underline cursor-pointer"
+                        className="text-emerald-400 hover:text-emerald-300 font-bold underline cursor-pointer"
                       >
                         Resend OTP
                       </button>
@@ -728,7 +728,7 @@ function LoginContent() {
                   type="button"
                   onClick={handleSendEmailOtp}
                   disabled={isLoading}
-                  className="w-full py-3.5 rounded-full bg-slate-900 hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer disabled:opacity-50"
                 >
                   {isLoading ? 'Sending OTP...' : 'Send Email OTP Code'}
                 </button>
@@ -753,7 +753,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full py-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                    className="w-full py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                   >
                     <span>{isLoading ? 'Verifying...' : 'Verify OTP & Login'}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -763,7 +763,7 @@ function LoginContent() {
                     <button
                       type="button"
                       onClick={() => setOtpSent(false)}
-                      className="text-xs font-mono text-slate-500 hover:text-black underline cursor-pointer"
+                      className="text-xs font-mono text-slate-400 hover:text-white underline cursor-pointer"
                     >
                       Change Email Address
                     </button>
@@ -774,9 +774,9 @@ function LoginContent() {
           )}
 
           {/* Register Callout Footer */}
-          <div className="mt-8 pt-6 border-t border-slate-200 text-center font-mono text-xs text-slate-500 flex items-center justify-between">
+          <div className="mt-8 pt-6 border-t border-white/10 text-center font-mono text-xs text-slate-400 flex items-center justify-between">
             <span>Don't have an account?</span>
-            <Link href="/register" className="font-bold text-sky-600 hover:text-sky-700 underline">
+            <Link href="/register" className="font-bold text-emerald-400 hover:text-emerald-300 underline">
               Create New Account
             </Link>
           </div>
@@ -790,7 +790,7 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f7f7f5]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#08090b]" />}>
       <LoginContent />
     </Suspense>
   );

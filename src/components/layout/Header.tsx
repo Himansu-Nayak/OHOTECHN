@@ -75,7 +75,7 @@ export function Header() {
       <div className="fixed top-4 inset-x-0 z-50 flex justify-center px-3 sm:px-4 pointer-events-none">
         <header
           id="site-header"
-          className="pointer-events-auto bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.08)] rounded-full px-3 sm:px-5 lg:px-7 py-1.5 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3 xl:gap-5 max-w-[1240px] w-full transition-all duration-300"
+          className="pointer-events-auto bg-[#111216]/85 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)] rounded-full px-3 sm:px-5 lg:px-7 py-1.5 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-2 lg:gap-3 xl:gap-5 max-w-[1240px] w-full transition-all duration-300 hover:border-white/20 hover:shadow-[0_12px_40px_rgba(0,0,0,0.8)]"
         >
           {/* Logo */}
           <Link href="/" prefetch={true} id="logo-link" className="flex items-center shrink-0 group py-0.5" aria-label="OHO TECH Home">
@@ -92,7 +92,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation Links with Dropdowns */}
-          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs font-bold text-slate-700">
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs font-bold text-slate-300">
             
             {/* 1. Solutions Dropdown */}
             <div
@@ -103,14 +103,14 @@ export function Header() {
               <div
                 className={cn(
                   "flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-full transition-all cursor-pointer",
-                  openDropdown === 'solutions' ? "bg-slate-100 text-black font-extrabold" : "hover:bg-slate-50 hover:text-black"
+                  openDropdown === 'solutions' ? "bg-white/10 text-white font-extrabold" : "hover:bg-white/5 hover:text-white"
                 )}
               >
                 <Link
                   href="/solutions"
                   prefetch={true}
                   onClick={() => setOpenDropdown(null)}
-                  className="hover:text-sky-600 transition-colors"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   Solutions
                 </Link>
@@ -123,7 +123,7 @@ export function Header() {
                   aria-label="Toggle Solutions Dropdown"
                   aria-haspopup="true"
                   aria-expanded={openDropdown === 'solutions'}
-                  className="p-0.5 text-slate-400 hover:text-black transition-colors"
+                  className="p-0.5 text-slate-400 hover:text-white transition-colors"
                 >
                   <ChevronDown className={cn("w-3.5 h-3.5 transition-transform duration-200", openDropdown === 'solutions' && "rotate-180")} />
                 </button>
@@ -136,8 +136,8 @@ export function Header() {
                   openDropdown === 'solutions' ? "block opacity-100 pointer-events-auto" : "hidden opacity-0 pointer-events-none"
                 )}
               >
-                <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-4 grid grid-cols-1 gap-1">
-                  <div className="text-[11px] font-mono font-bold text-sky-600 uppercase px-3 py-1 mb-1">
+                <div className="bg-[#111216] border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-4 grid grid-cols-1 gap-1">
+                  <div className="text-[11px] font-mono font-bold text-emerald-400 uppercase px-3 py-1 mb-1">
                     Solutions by Industry
                   </div>
                   {solutionsNav.slice(0, 6).map((item) => (
@@ -146,22 +146,22 @@ export function Header() {
                       href={item.href}
                       prefetch={true}
                       onClick={() => setOpenDropdown(null)}
-                      className="p-2.5 rounded-xl hover:bg-sky-50 transition-colors group/item block"
+                      className="p-2.5 rounded-xl hover:bg-white/5 transition-colors group/item block"
                     >
-                      <div className="text-xs font-bold text-[#0d0d0e] group-hover/item:text-sky-600 transition-colors">
+                      <div className="text-xs font-bold text-white group-hover/item:text-emerald-400 transition-colors">
                         {item.name}
                       </div>
                       {item.description && (
-                        <div className="text-[11px] text-slate-500 line-clamp-1 mt-0.5">{item.description}</div>
+                        <div className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">{item.description}</div>
                       )}
                     </Link>
                   ))}
-                  <div className="pt-2 border-t border-slate-100 mt-1">
+                  <div className="pt-2 border-t border-white/10 mt-1">
                     <Link
                       href="/solutions"
                       prefetch={true}
                       onClick={() => setOpenDropdown(null)}
-                      className="text-xs font-bold text-sky-600 hover:text-sky-700 px-3 py-1 block"
+                      className="text-xs font-bold text-emerald-400 hover:text-emerald-300 px-3 py-1 block"
                     >
                       View All Industry Solutions →
                     </Link>
@@ -179,14 +179,14 @@ export function Header() {
               <div
                 className={cn(
                   "flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-full transition-all cursor-pointer",
-                  openDropdown === 'services' ? "bg-slate-100 text-black font-extrabold" : "hover:bg-slate-50 hover:text-black"
+                  openDropdown === 'services' ? "bg-white/10 text-white font-extrabold" : "hover:bg-white/5 hover:text-white"
                 )}
               >
                 <Link
                   href="/services"
                   prefetch={true}
                   onClick={() => setOpenDropdown(null)}
-                  className="hover:text-sky-600 transition-colors"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   Services
                 </Link>
@@ -197,7 +197,7 @@ export function Header() {
                     toggleDropdown('services');
                   }}
                   aria-label="Toggle Services Dropdown"
-                  className="p-0.5 text-slate-400 hover:text-black transition-colors"
+                  className="p-0.5 text-slate-400 hover:text-white transition-colors"
                 >
                   <ChevronDown className={cn("w-3.5 h-3.5 transition-transform duration-200", openDropdown === 'services' && "rotate-180")} />
                 </button>
@@ -210,10 +210,10 @@ export function Header() {
                   openDropdown === 'services' ? "block opacity-100 pointer-events-auto" : "hidden opacity-0 pointer-events-none"
                 )}
               >
-                <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-5 grid grid-cols-2 gap-6">
+                <div className="bg-[#111216] border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-5 grid grid-cols-2 gap-6">
                   {/* Column 1: Tech Services */}
                   <div>
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-sky-600 uppercase px-2 mb-2">
+                    <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-emerald-400 uppercase px-2 mb-2">
                       <Code2 className="w-3.5 h-3.5" />
                       <span>Technology Services</span>
                     </div>
@@ -224,9 +224,9 @@ export function Header() {
                           href={item.href}
                           prefetch={true}
                           onClick={() => setOpenDropdown(null)}
-                          className="p-2 rounded-lg hover:bg-sky-50 block transition-colors group/item"
+                          className="p-2 rounded-lg hover:bg-white/5 block transition-colors group/item"
                         >
-                          <div className="text-xs font-bold text-[#0d0d0e] group-hover/item:text-sky-600 transition-colors">
+                          <div className="text-xs font-bold text-white group-hover/item:text-emerald-400 transition-colors">
                             {item.name}
                           </div>
                         </Link>
@@ -236,7 +236,7 @@ export function Header() {
 
                   {/* Column 2: Digital Growth */}
                   <div>
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-amber-600 uppercase px-2 mb-2">
+                    <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-teal-400 uppercase px-2 mb-2">
                       <TrendingUp className="w-3.5 h-3.5" />
                       <span>Digital Growth</span>
                     </div>
@@ -247,9 +247,9 @@ export function Header() {
                           href={item.href}
                           prefetch={true}
                           onClick={() => setOpenDropdown(null)}
-                          className="p-2 rounded-lg hover:bg-amber-50 block transition-colors group/item"
+                          className="p-2 rounded-lg hover:bg-white/5 block transition-colors group/item"
                         >
-                          <div className="text-xs font-bold text-[#0d0d0e] group-hover/item:text-amber-600 transition-colors">
+                          <div className="text-xs font-bold text-white group-hover/item:text-teal-400 transition-colors">
                             {item.name}
                           </div>
                         </Link>
@@ -257,8 +257,8 @@ export function Header() {
                     </div>
                   </div>
 
-                  <div className="col-span-2 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-                    <Link href="/services" prefetch={true} onClick={() => setOpenDropdown(null)} className="text-sky-600 hover:text-sky-700">
+                  <div className="col-span-2 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold">
+                    <Link href="/services" prefetch={true} onClick={() => setOpenDropdown(null)} className="text-emerald-400 hover:text-emerald-300">
                       Explore All Core Engineering Services →
                     </Link>
                   </div>
@@ -267,7 +267,7 @@ export function Header() {
             </div>
 
             {/* 3. Products Link */}
-            <Link href="/products" prefetch={true} className="px-2.5 xl:px-3 py-1.5 rounded-full hover:bg-slate-50 hover:text-black transition-all">
+            <Link href="/products" prefetch={true} className="px-2.5 xl:px-3 py-1.5 rounded-full hover:bg-white/5 hover:text-white transition-all">
               Products
             </Link>
 
@@ -280,14 +280,14 @@ export function Header() {
               <div
                 className={cn(
                   "flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-full transition-all cursor-pointer",
-                  openDropdown === 'resources' ? "bg-slate-100 text-black font-extrabold" : "hover:bg-slate-50 hover:text-black"
+                  openDropdown === 'resources' ? "bg-white/10 text-white font-extrabold" : "hover:bg-white/5 hover:text-white"
                 )}
               >
                 <Link
                   href="/pricing"
                   prefetch={true}
                   onClick={() => setOpenDropdown(null)}
-                  className="hover:text-sky-600 transition-colors"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   Resources
                 </Link>
@@ -298,7 +298,7 @@ export function Header() {
                     toggleDropdown('resources');
                   }}
                   aria-label="Toggle Resources Dropdown"
-                  className="p-0.5 text-slate-400 hover:text-black transition-colors"
+                  className="p-0.5 text-slate-400 hover:text-white transition-colors"
                 >
                   <ChevronDown className={cn("w-3.5 h-3.5 transition-transform duration-200", openDropdown === 'resources' && "rotate-180")} />
                 </button>
@@ -311,20 +311,20 @@ export function Header() {
                   openDropdown === 'resources' ? "block opacity-100 pointer-events-auto" : "hidden opacity-0 pointer-events-none"
                 )}
               >
-                <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-3 grid grid-cols-1 gap-1">
+                <div className="bg-[#111216] border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-3 grid grid-cols-1 gap-1">
                   {resourcesNav.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       prefetch={true}
                       onClick={() => setOpenDropdown(null)}
-                      className="p-2.5 rounded-xl hover:bg-sky-50 transition-colors group/item block"
+                      className="p-2.5 rounded-xl hover:bg-white/5 transition-colors group/item block"
                     >
-                      <div className="text-xs font-bold text-[#0d0d0e] group-hover/item:text-sky-600 transition-colors">
+                      <div className="text-xs font-bold text-white group-hover/item:text-emerald-400 transition-colors">
                         {item.name}
                       </div>
                       {item.description && (
-                        <div className="text-[11px] text-slate-500 mt-0.5">{item.description}</div>
+                        <div className="text-[11px] text-slate-400 mt-0.5">{item.description}</div>
                       )}
                     </Link>
                   ))}
@@ -341,14 +341,14 @@ export function Header() {
               <div
                 className={cn(
                   "flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-full transition-all cursor-pointer",
-                  openDropdown === 'company' ? "bg-slate-100 text-black font-extrabold" : "hover:bg-slate-50 hover:text-black"
+                  openDropdown === 'company' ? "bg-white/10 text-white font-extrabold" : "hover:bg-white/5 hover:text-white"
                 )}
               >
                 <Link
                   href="/about"
                   prefetch={true}
                   onClick={() => setOpenDropdown(null)}
-                  className="hover:text-sky-600 transition-colors"
+                  className="hover:text-emerald-400 transition-colors"
                 >
                   Company
                 </Link>
@@ -359,7 +359,7 @@ export function Header() {
                     toggleDropdown('company');
                   }}
                   aria-label="Toggle Company Dropdown"
-                  className="p-0.5 text-slate-400 hover:text-black transition-colors"
+                  className="p-0.5 text-slate-400 hover:text-white transition-colors"
                 >
                   <ChevronDown className={cn("w-3.5 h-3.5 transition-transform duration-200", openDropdown === 'company' && "rotate-180")} />
                 </button>
@@ -372,20 +372,20 @@ export function Header() {
                   openDropdown === 'company' ? "block opacity-100 pointer-events-auto" : "hidden opacity-0 pointer-events-none"
                 )}
               >
-                <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-3 grid grid-cols-1 gap-1">
+                <div className="bg-[#111216] border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-3 grid grid-cols-1 gap-1">
                   {companyNav.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       prefetch={true}
                       onClick={() => setOpenDropdown(null)}
-                      className="p-2.5 rounded-xl hover:bg-sky-50 transition-colors group/item block"
+                      className="p-2.5 rounded-xl hover:bg-white/5 transition-colors group/item block"
                     >
-                      <div className="text-xs font-bold text-[#0d0d0e] group-hover/item:text-sky-600 transition-colors">
+                      <div className="text-xs font-bold text-white group-hover/item:text-emerald-400 transition-colors">
                         {item.name}
                       </div>
                       {item.description && (
-                        <div className="text-[11px] text-slate-500 mt-0.5">{item.description}</div>
+                        <div className="text-[11px] text-slate-400 mt-0.5">{item.description}</div>
                       )}
                     </Link>
                   ))}
@@ -403,12 +403,12 @@ export function Header() {
             {/* Cart Icon Link */}
             <Link
               href="/cart"
-              className="relative p-1.5 sm:p-2 rounded-full text-slate-700 hover:text-sky-600 hover:bg-slate-100 transition-all shrink-0"
+              className="relative p-1.5 sm:p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-all shrink-0"
               title="Shopping Cart"
             >
               <ShoppingBag className="w-5 h-5" />
               {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-sky-600 text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center animate-pulse">
+                <span className="absolute -top-1 -right-1 bg-emerald-500 text-black text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center animate-pulse">
                   {itemCount}
                 </span>
               )}
@@ -418,23 +418,23 @@ export function Header() {
               <div ref={userMenuRef} className="relative">
                 <button
                   onClick={() => setUserMenuOpen((prev) => !prev)}
-                  className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-full border border-slate-200 hover:border-sky-500 bg-slate-50 transition-all text-xs font-bold text-[#0d0d0e] cursor-pointer"
+                  className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-full border border-white/10 hover:border-emerald-500/50 bg-[#161820] hover:bg-[#1c1e28] transition-all text-xs font-bold text-white cursor-pointer"
                 >
-                  <div className="w-6 h-6 rounded-full bg-sky-600 text-white flex items-center justify-center text-[10px] font-extrabold uppercase shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-emerald-500 text-black flex items-center justify-center text-[10px] font-extrabold uppercase shrink-0">
                     {user.name ? user.name.charAt(0) : 'U'}
                   </div>
-                  <span className="hidden md:inline max-w-[100px] truncate">{user.name}</span>
+                  <span className="hidden md:inline max-w-[100px] truncate text-white">{user.name}</span>
                   <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 </button>
 
                 {userMenuOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-64 bg-white border border-slate-200 rounded-2xl shadow-xl p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150 font-mono text-xs">
+                  <div className="absolute right-0 top-full mt-2 w-64 bg-[#111216] border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150 font-mono text-xs">
                     {/* User Identity Card */}
-                    <div className="px-3 py-2.5 border-b border-slate-100 mb-1 bg-slate-50/70 rounded-xl">
-                      <div className="text-xs font-extrabold text-[#0d0d0e] truncate">{user.name}</div>
-                      <div className="text-[11px] text-slate-500 truncate mt-0.5">{user.email}</div>
+                    <div className="px-3 py-2.5 border-b border-white/10 mb-1 bg-[#161820] rounded-xl">
+                      <div className="text-xs font-extrabold text-white truncate">{user.name}</div>
+                      <div className="text-[11px] text-slate-400 truncate mt-0.5">{user.email}</div>
                       <div className="mt-1.5">
-                        <span className="inline-block text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 uppercase tracking-wider">
+                        <span className="inline-block text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 uppercase tracking-wider">
                           {user.role.replace('ROLE_', '')}
                         </span>
                       </div>
@@ -442,14 +442,14 @@ export function Header() {
                     
                     {/* Staff Portals */}
                     {(user.role === 'ROLE_ADMIN' || user.role === 'ADMIN' || user.role === 'ROLE_DEVELOPER' || user.role === 'DEVELOPER' || user.role === 'ROLE_SUPPORT' || user.role === 'SUPPORT') && (
-                      <div className="py-1 border-b border-slate-100 mb-1 space-y-1">
+                      <div className="py-1 border-b border-white/10 mb-1 space-y-1">
                         {(user.role === 'ROLE_ADMIN' || user.role === 'ADMIN') && (
                           <Link
                             href="/admin"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition-colors"
+                            className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 transition-colors"
                           >
-                            <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
+                            <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
                             <span>Admin Console</span>
                           </Link>
                         )}
@@ -458,9 +458,9 @@ export function Header() {
                           <Link
                             href="/developer"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 transition-colors"
+                            className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-sky-400 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/20 transition-colors"
                           >
-                            <Code2 className="w-4 h-4 text-purple-600 shrink-0" />
+                            <Code2 className="w-4 h-4 text-sky-400 shrink-0" />
                             <span>Developer Studio</span>
                           </Link>
                         )}
@@ -469,9 +469,9 @@ export function Header() {
                           <Link
                             href="/support"
                             onClick={() => setUserMenuOpen(false)}
-                            className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors"
+                            className="flex items-center gap-2 px-3 py-2 rounded-xl font-bold text-teal-400 bg-teal-500/10 hover:bg-teal-500/20 border border-teal-500/20 transition-colors"
                           >
-                            <Headphones className="w-4 h-4 text-blue-600 shrink-0" />
+                            <Headphones className="w-4 h-4 text-teal-400 shrink-0" />
                             <span>Support Desk</span>
                           </Link>
                         )}
@@ -507,16 +507,16 @@ export function Header() {
                             className={cn(
                               "flex items-center justify-between px-3 py-1.5 rounded-xl font-bold transition-colors text-xs",
                               isActive 
-                                ? "bg-sky-50 text-sky-700 font-extrabold border border-sky-100" 
-                                : "text-slate-700 hover:bg-slate-100 hover:text-black"
+                                ? "bg-emerald-500/15 text-emerald-400 font-extrabold border border-emerald-500/30" 
+                                : "text-slate-300 hover:bg-white/5 hover:text-white"
                             )}
                           >
                             <div className="flex items-center gap-2.5">
-                              <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-sky-600" : "text-slate-500")} />
+                              <Icon className={cn("w-4 h-4 shrink-0", isActive ? "text-emerald-400" : "text-slate-400")} />
                               <span>{item.label}</span>
                             </div>
                             {item.badge !== undefined && item.badge > 0 && (
-                              <span className="px-1.5 py-0.2 rounded-full bg-sky-600 text-white text-[10px] font-mono font-bold">
+                              <span className="px-1.5 py-0.2 rounded-full bg-emerald-500 text-black text-[10px] font-mono font-bold">
                                 {item.badge}
                               </span>
                             )}
@@ -526,13 +526,13 @@ export function Header() {
                     </div>
 
                     {/* Logout */}
-                    <div className="pt-1 mt-1 border-t border-slate-100">
+                    <div className="pt-1 mt-1 border-t border-white/10">
                       <button
                         onClick={() => {
                           logout();
                           setUserMenuOpen(false);
                         }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-rose-600 hover:bg-rose-50 transition-colors text-left cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-rose-400 hover:bg-rose-950/30 transition-colors text-left cursor-pointer"
                       >
                         <LogOut className="w-4 h-4 shrink-0" />
                         <span>Logout</span>
@@ -545,31 +545,31 @@ export function Header() {
               <>
                 <Link
                   href="/login"
-                  className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full border border-slate-300 text-slate-800 hover:text-black hover:border-slate-400 font-extrabold text-xs tracking-tight transition-all button-tactile glow-focus"
+                  className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/25 text-white font-extrabold text-xs tracking-tight transition-all button-tactile glow-focus"
                 >
                   Login
                 </Link>
-
+                {' '}
                 <Link
                   href="/register"
-                  className="hidden xl:inline-flex px-4 py-2 rounded-full border border-slate-200 text-slate-700 hover:text-[#0d0d0e] font-extrabold text-xs tracking-tight transition-all hover:bg-slate-100 button-tactile glow-focus"
+                  className="hidden xl:inline-flex px-4 py-2 rounded-full border border-white/10 bg-transparent hover:bg-white/5 text-slate-300 hover:text-white font-extrabold text-xs tracking-tight transition-all button-tactile glow-focus"
                 >
                   Register
                 </Link>
               </>
             )}
-
+            {' '}
             <Link
               href="/get-quote"
-              className="hidden xl:inline-flex px-3.5 py-1.5 sm:py-2 rounded-full border border-slate-200 text-slate-700 hover:text-[#0d0d0e] font-extrabold text-xs tracking-tight transition-all hover:bg-slate-100 whitespace-nowrap button-tactile glow-focus"
+              className="hidden xl:inline-flex px-3.5 py-1.5 sm:py-2 rounded-full border border-white/10 bg-transparent hover:bg-white/5 text-slate-300 hover:text-white font-extrabold text-xs tracking-tight transition-all whitespace-nowrap button-tactile glow-focus"
             >
               Get a Quote
             </Link>
-
+            {' '}
             <MagneticCTA strength={0.2} maxOffset={8} className="hidden sm:inline-flex">
               <Link
                 href="/book-demo"
-                className="inline-flex px-3.5 sm:px-4.5 py-1.5 sm:py-2 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs tracking-tight transition-all shadow-sm whitespace-nowrap shrink-0 button-tactile glow-focus"
+                className="inline-flex px-3.5 sm:px-4.5 py-1.5 sm:py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs tracking-tight transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] whitespace-nowrap shrink-0 button-tactile glow-focus font-mono"
               >
                 Book a Demo
               </Link>
@@ -580,12 +580,12 @@ export function Header() {
               id="mobile-menu-button"
               type="button"
               onClick={() => setIsMobileOpen(true)}
-              className="lg:hidden p-2 text-slate-800 hover:text-[#0d0d0e] hover:bg-slate-100 rounded-full transition-colors shrink-0 flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer"
+              className="lg:hidden p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-colors shrink-0 flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer"
               aria-label="Open mobile navigation menu"
               aria-expanded={isMobileOpen}
               aria-controls="mobile-nav-drawer"
             >
-              <Menu className="w-6 h-6 text-slate-900" />
+              <Menu className="w-6 h-6 text-white" />
             </button>
           </div>
 
@@ -602,13 +602,13 @@ export function Header() {
           className="fixed inset-0 z-[60] lg:hidden transition-all duration-300"
         >
           <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setIsMobileOpen(false)}
             aria-hidden="true"
           />
-          <div className="absolute right-0 top-0 bottom-0 w-full max-w-xs bg-white p-4 sm:p-6 flex flex-col justify-between shadow-2xl overflow-y-auto z-10">
+          <div className="absolute right-0 top-0 bottom-0 w-full max-w-xs bg-[#0d0e12] border-l border-white/10 p-4 sm:p-6 flex flex-col justify-between shadow-2xl overflow-y-auto z-10 text-white">
             <div>
-              <div className="flex items-center justify-between pb-6 border-b border-slate-100">
+              <div className="flex items-center justify-between pb-6 border-b border-white/10">
                 <NextImage
                   src="/OHO_TECH_LOGO.png"
                   alt="OHO TECH Logo"
@@ -622,26 +622,26 @@ export function Header() {
                   id="mobile-nav-close"
                   type="button"
                   onClick={() => setIsMobileOpen(false)}
-                  className="p-2 -mr-2 text-slate-400 hover:text-[#0d0d0e] min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors"
+                  className="p-2 -mr-2 text-slate-400 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
                   aria-label="Close mobile navigation menu"
                 >
                   <X className="w-6 h-6" />
                 </button>
               </div>
 
-              <nav aria-label="Mobile Navigation" className="py-6 space-y-3 flex flex-col text-sm font-bold text-slate-700">
+              <nav aria-label="Mobile Navigation" className="py-6 space-y-3 flex flex-col text-sm font-bold text-slate-300">
                 {user && (
-                  <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl mb-2 font-mono">
+                  <div className="p-3.5 bg-[#161820] border border-white/10 rounded-2xl mb-2 font-mono">
                     <div className="flex items-center justify-between">
-                      <div className="text-xs font-black text-[#0d0d0e]">{user.name}</div>
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 uppercase">
+                      <div className="text-xs font-black text-white">{user.name}</div>
+                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 uppercase">
                         {user.role.replace('ROLE_', '')}
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate mt-0.5">{user.email}</div>
+                    <div className="text-[11px] text-slate-400 truncate mt-0.5">{user.email}</div>
 
                     {/* Mobile Customer Portal Links */}
-                    <div className="pt-3 mt-3 border-t border-slate-200/80">
+                    <div className="pt-3 mt-3 border-t border-white/10">
                       <div className="text-[10px] font-mono font-bold text-slate-400 uppercase mb-2">
                         Customer Portal Hub
                       </div>
@@ -650,9 +650,9 @@ export function Header() {
                           <Link
                             href="/admin"
                             onClick={() => setIsMobileOpen(false)}
-                            className="col-span-2 flex items-center gap-1.5 p-2 rounded-xl bg-emerald-50 text-emerald-800 font-bold"
+                            className="col-span-2 flex items-center gap-1.5 p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold"
                           >
-                            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                             <span>Admin Console</span>
                           </Link>
                         )}
@@ -660,9 +660,9 @@ export function Header() {
                           <Link
                             href="/developer"
                             onClick={() => setIsMobileOpen(false)}
-                            className="col-span-2 flex items-center gap-1.5 p-2 rounded-xl bg-purple-50 text-purple-800 font-bold"
+                            className="col-span-2 flex items-center gap-1.5 p-2 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-bold"
                           >
-                            <Code2 className="w-3.5 h-3.5 text-purple-600" />
+                            <Code2 className="w-3.5 h-3.5 text-sky-400" />
                             <span>Developer Studio</span>
                           </Link>
                         )}
@@ -688,16 +688,16 @@ export function Header() {
                               className={cn(
                                 "flex items-center justify-between p-2 rounded-xl text-xs font-bold transition-colors",
                                 isActive
-                                  ? "bg-sky-50 text-sky-700 font-extrabold border border-sky-200"
-                                  : "bg-white border border-slate-200 text-slate-700 hover:text-sky-600 hover:border-sky-300"
+                                  ? "bg-emerald-500/20 text-emerald-400 font-extrabold border border-emerald-500/30"
+                                  : "bg-[#111216] border border-white/10 text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40"
                               )}
                             >
                               <div className="flex items-center gap-1.5 truncate">
-                                <Icon className={cn("w-3.5 h-3.5 shrink-0", isActive ? "text-sky-600" : "text-slate-500")} />
+                                <Icon className={cn("w-3.5 h-3.5 shrink-0", isActive ? "text-emerald-400" : "text-slate-400")} />
                                 <span className="truncate">{item.label}</span>
                               </div>
                               {item.badge !== undefined && item.badge > 0 && (
-                                <span className="px-1.5 py-0.2 rounded-full bg-sky-600 text-white text-[9px] font-mono font-bold shrink-0">
+                                <span className="px-1.5 py-0.2 rounded-full bg-emerald-500 text-black text-[9px] font-mono font-bold shrink-0">
                                   {item.badge}
                                 </span>
                               )}
@@ -708,31 +708,31 @@ export function Header() {
                     </div>
                   </div>
                 )}
-                <Link href="/" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1">Home</Link>
-                <Link href="/products" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1 flex items-center justify-between">
+                <Link href="/" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1">Home</Link>
+                <Link href="/products" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1 flex items-center justify-between">
                   <span>Products &amp; Modules</span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Turnkey</span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Turnkey</span>
                 </Link>
-                <Link href="/solutions" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1">Industry Solutions</Link>
-                <Link href="/services" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1">Core Services</Link>
-                <Link href="/work" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1">Selected Work &amp; Case Studies</Link>
-                <Link href="/technology" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1">Technology &amp; AI</Link>
-                <Link href="/insights" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1">Engineering Insights</Link>
-                <Link href="/pricing" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1">Pricing &amp; Plans</Link>
-                <Link href="/about" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1">About Us</Link>
-                <Link href="/contact" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1">Contact &amp; Discovery</Link>
-                <Link href="/cart" onClick={() => setIsMobileOpen(false)} className="hover:text-sky-600 transition-colors py-1 flex items-center justify-between">
+                <Link href="/solutions" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1">Industry Solutions</Link>
+                <Link href="/services" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1">Core Services</Link>
+                <Link href="/work" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1">Selected Work &amp; Case Studies</Link>
+                <Link href="/technology" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1">Technology &amp; AI</Link>
+                <Link href="/insights" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1">Engineering Insights</Link>
+                <Link href="/pricing" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1">Pricing &amp; Plans</Link>
+                <Link href="/about" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1">About Us</Link>
+                <Link href="/contact" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1">Contact &amp; Discovery</Link>
+                <Link href="/cart" onClick={() => setIsMobileOpen(false)} className="hover:text-emerald-400 transition-colors py-1 flex items-center justify-between">
                   <span>Shopping Cart</span>
-                  <span className="bg-sky-600 text-white text-xs px-2.5 py-0.5 rounded-full font-mono font-bold">{itemCount}</span>
+                  <span className="bg-emerald-500 text-black text-xs px-2.5 py-0.5 rounded-full font-mono font-bold">{itemCount}</span>
                 </Link>
               </nav>
             </div>
 
-            <div className="space-y-3 pt-6 border-t border-slate-100">
+            <div className="space-y-3 pt-6 border-t border-white/10">
               <Link
                 href="/book-demo"
                 onClick={() => setIsMobileOpen(false)}
-                className="block w-full py-3.5 rounded-full bg-sky-600 text-white font-extrabold text-xs text-center uppercase tracking-wider shadow-md hover:bg-sky-700 transition-colors min-h-[44px]"
+                className="block w-full py-3.5 rounded-full bg-emerald-500 text-black font-extrabold text-xs text-center uppercase tracking-wider shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:bg-emerald-400 transition-colors min-h-[44px]"
               >
                 Book a Demo
               </Link>
@@ -751,14 +751,14 @@ export function Header() {
                   <Link
                     href="/login"
                     onClick={() => setIsMobileOpen(false)}
-                    className="block w-full py-3 rounded-full border border-slate-300 text-[#0d0d0e] font-extrabold text-xs text-center uppercase tracking-wider hover:bg-slate-50 min-h-[44px] flex items-center justify-center"
+                    className="block w-full py-3 rounded-full border border-white/15 bg-white/5 text-white font-extrabold text-xs text-center uppercase tracking-wider hover:bg-white/10 min-h-[44px] flex items-center justify-center"
                   >
                     Login
                   </Link>
                   <Link
                     href="/register"
                     onClick={() => setIsMobileOpen(false)}
-                    className="block w-full py-3 rounded-full bg-[#0d0d0e] text-white font-extrabold text-xs text-center uppercase tracking-wider shadow-md hover:bg-sky-600 min-h-[44px] flex items-center justify-center"
+                    className="block w-full py-3 rounded-full bg-white/10 border border-white/15 text-white font-extrabold text-xs text-center uppercase tracking-wider shadow-md hover:bg-white/20 min-h-[44px] flex items-center justify-center"
                   >
                     Register
                   </Link>

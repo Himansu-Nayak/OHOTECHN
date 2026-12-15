@@ -24,7 +24,7 @@ export function CompanyStory() {
     {
       year: 'THE DUAL-ENGINE ARCHITECTURE',
       title: 'Software Engineering × Commercial Growth',
-      desc: 'Clean code alone is insufficient without market velocity. We established our dual-pillar model: pairing high-throughput distributed software platforms with data-driven performance marketing campaigns that have generated over 15M+ verified commercial reach across client deployments.',
+      desc: 'Clean code alone is insufficient without market velocity. We established our dual-pillar model: pairing high-throughput distributed software platforms with data-driven performance marketing and search optimization for client businesses.',
       icon: TrendingUp
     },
     {
@@ -60,13 +60,13 @@ export function CompanyStory() {
         <div className="lg:col-span-7 space-y-6">
           <div className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed space-y-4">
             <p>
-              OHO TECH was established by <strong className="text-white font-bold">Japabandhu Kampa</strong> with a single clear directive: to engineer high-performance digital tools and turnkey software applications that deliver tangible business metrics.
+              OHO TECH, operated by <strong className="text-white font-bold">COGNISOFTO TECHNOLOGIES PRIVATE LIMITED</strong> and established by <strong className="text-white font-bold">Japabandhu Kampa</strong>, operates with a clear directive: to engineer reliable digital tools, custom software platforms, and turnkey business applications that deliver measurable operational value.
             </p>
             <p className="text-slate-400">
-              In traditional software development, organizations are constantly subjected to vendor lock-in, opaque pricing models, and architectures that degrade as concurrency grows. OHO TECH set out to establish a transparent, SLA-backed alternative where clients receive complete intellectual property ownership, rigorous architectural documentation, and direct access to lead system engineers.
+              In traditional software development, organizations are often subjected to vendor lock-in, opaque pricing models, and rigid architectures. OHO TECH provides a transparent, SLA-backed alternative where clients receive clear intellectual property terms, structured technical documentation, and direct access to system engineers.
             </p>
             <p>
-              Today, OHO TECH powers critical daily workflows for multi-department hospitals, state universities, retail networks, and boutique luxury resorts while running performance digital growth campaigns reaching hundreds of millions of consumers.
+              Today, OHO TECH delivers software systems and digital solutions for clinics and hospitals, educational institutions, retail networks, hospitality operators, and growing enterprises.
             </p>
           </div>
 

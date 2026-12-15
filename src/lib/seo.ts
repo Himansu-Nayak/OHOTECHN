@@ -93,6 +93,7 @@ export function getOrganizationJsonLd() {
     '@type': 'Organization',
     '@id': `${BASE_URL}/#organization`,
     name: siteConfig.name,
+    legalName: siteConfig.legalName,
     url: BASE_URL,
     logo: `${BASE_URL}/OHO_TECH_LOGO.png`,
     description: siteConfig.description,
@@ -107,13 +108,15 @@ export function getOrganizationJsonLd() {
       addressRegion: 'Odisha',
       addressCountry: 'IN',
     },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: siteConfig.contact.phone,
-      contactType: 'technical support',
-      email: siteConfig.contact.email,
-      availableLanguage: ['English', 'Hindi', 'Odia'],
-    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: siteConfig.contact.phoneHref,
+        contactType: 'customer support',
+        email: siteConfig.contact.email,
+        availableLanguage: ['English', 'Hindi', 'Odia'],
+      },
+    ],
     sameAs: [
       siteConfig.social.linkedin,
       siteConfig.social.twitter,

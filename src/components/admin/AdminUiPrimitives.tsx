@@ -29,35 +29,35 @@ interface AdminBadgeProps {
 export function AdminBadge({ variant = 'neutral', children, className, dot = true }: AdminBadgeProps) {
   const variantStyles: Record<BadgeVariant, { bg: string; dot: string }> = {
     success: {
-      bg: 'bg-emerald-50 text-emerald-800 border-emerald-200/80',
-      dot: 'bg-emerald-500',
-    },
-    warning: {
-      bg: 'bg-amber-50 text-amber-800 border-amber-200/80',
-      dot: 'bg-amber-500',
-    },
-    error: {
-      bg: 'bg-rose-50 text-rose-800 border-rose-200/80',
-      dot: 'bg-rose-500',
-    },
-    info: {
-      bg: 'bg-sky-50 text-sky-800 border-sky-200/80',
-      dot: 'bg-sky-500',
-    },
-    brand: {
-      bg: 'bg-indigo-50 text-indigo-800 border-indigo-200/80',
-      dot: 'bg-indigo-500',
-    },
-    primary: {
-      bg: 'bg-slate-900 text-white border-slate-900',
+      bg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
       dot: 'bg-emerald-400',
     },
+    warning: {
+      bg: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+      dot: 'bg-amber-400',
+    },
+    error: {
+      bg: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+      dot: 'bg-rose-400',
+    },
+    info: {
+      bg: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
+      dot: 'bg-sky-400',
+    },
+    brand: {
+      bg: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
+      dot: 'bg-indigo-400',
+    },
+    primary: {
+      bg: 'bg-emerald-500 text-slate-950 border-emerald-500 font-bold',
+      dot: 'bg-slate-950',
+    },
     outline: {
-      bg: 'bg-white text-slate-700 border-slate-200',
+      bg: 'bg-transparent text-slate-300 border-white/10',
       dot: 'bg-slate-400',
     },
     neutral: {
-      bg: 'bg-slate-100 text-slate-700 border-slate-200',
+      bg: 'bg-white/5 text-slate-300 border-white/10',
       dot: 'bg-slate-400',
     },
   };
@@ -138,11 +138,11 @@ export function AdminButton({
   };
 
   const variantStyles: Record<ButtonVariant, string> = {
-    primary: 'bg-slate-900 text-white hover:bg-slate-800 shadow-xs border border-slate-900 focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1',
-    secondary: 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200/90 shadow-xs hover:border-slate-300 focus-visible:ring-2 focus-visible:ring-slate-300',
-    outline: 'bg-transparent text-slate-700 hover:bg-slate-100/80 border border-slate-200',
-    danger: 'bg-rose-600 text-white hover:bg-rose-700 border border-rose-600 shadow-xs focus-visible:ring-2 focus-visible:ring-rose-500',
-    ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 border-none shadow-none',
+    primary: 'bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400 shadow-xs border border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-400',
+    secondary: 'bg-white/10 text-white hover:bg-white/15 border border-white/10 shadow-xs focus-visible:ring-2 focus-visible:ring-white/20',
+    outline: 'bg-transparent text-slate-300 hover:bg-white/5 border border-white/10',
+    danger: 'bg-rose-500 text-white hover:bg-rose-600 border border-rose-500 shadow-xs focus-visible:ring-2 focus-visible:ring-rose-500',
+    ghost: 'bg-transparent text-slate-400 hover:bg-white/5 hover:text-white border-none shadow-none',
   };
 
   const isInteractive = !disabled && !isLoading;
@@ -192,31 +192,31 @@ export function AdminInput({ label, error, helperText, leftIcon, className, id, 
   return (
     <div className="space-y-1.5 w-full">
       {label && (
-        <label htmlFor={inputId} className="block text-xs font-semibold text-slate-700 tracking-tight">
-          {label} {props.required && <span className="text-rose-500">*</span>}
+        <label htmlFor={inputId} className="block text-xs font-semibold text-slate-300 tracking-tight">
+          {label} {props.required && <span className="text-rose-400">*</span>}
         </label>
       )}
       <div className="relative w-full">
         {leftIcon && (
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
             {leftIcon}
           </div>
         )}
         <input
           id={inputId}
           className={cn(
-            'w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-200/90 rounded-xl placeholder:text-slate-400',
+            'w-full px-3 py-2 text-xs text-white bg-[#161820] border border-white/10 rounded-xl placeholder:text-slate-500',
             leftIcon && 'pl-9',
-            'focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors',
-            'disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed shadow-2xs',
-            error && 'border-rose-400 focus:border-rose-500 focus:ring-rose-500',
+            'focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors',
+            'disabled:bg-[#111216] disabled:text-slate-600 disabled:cursor-not-allowed shadow-2xs',
+            error && 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500',
             className
           )}
           {...props}
         />
       </div>
-      {error && <p className="text-[11px] text-rose-600 font-medium">{error}</p>}
-      {helperText && !error && <p className="text-[11px] text-slate-500">{helperText}</p>}
+      {error && <p className="text-[11px] text-rose-400 font-medium">{error}</p>}
+      {helperText && !error && <p className="text-[11px] text-slate-400">{helperText}</p>}
     </div>
   );
 }
@@ -234,27 +234,27 @@ export function AdminSelect({ label, error, options, className, id, ...props }: 
   return (
     <div className="space-y-1.5 w-full">
       {label && (
-        <label htmlFor={inputId} className="block text-xs font-semibold text-slate-700 tracking-tight">
-          {label} {props.required && <span className="text-rose-500">*</span>}
+        <label htmlFor={inputId} className="block text-xs font-semibold text-slate-300 tracking-tight">
+          {label} {props.required && <span className="text-rose-400">*</span>}
         </label>
       )}
       <select
         id={inputId}
         className={cn(
-          'w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-200/90 rounded-xl',
-          'focus:outline-none focus:border-slate-900 focus:ring-1 focus:ring-slate-900 transition-colors shadow-2xs cursor-pointer',
-          error && 'border-rose-400 focus:border-rose-500 focus:ring-rose-500',
+          'w-full px-3 py-2 text-xs text-white bg-[#161820] border border-white/10 rounded-xl',
+          'focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors shadow-2xs cursor-pointer',
+          error && 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500',
           className
         )}
         {...props}
       >
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value}>
+          <option key={opt.value} value={opt.value} className="bg-[#161820] text-white">
             {opt.label}
           </option>
         ))}
       </select>
-      {error && <p className="text-[11px] text-rose-600 font-medium">{error}</p>}
+      {error && <p className="text-[11px] text-rose-400 font-medium">{error}</p>}
     </div>
   );
 }
@@ -276,17 +276,17 @@ export function AdminCard({ title, subtitle, actions, children, className, conte
   const shouldReduceMotion = useReducedMotion();
 
   const cardContent = (
-    <div className={cn('bg-white border border-slate-200/80 rounded-2xl shadow-xs overflow-hidden transition-all', hoverable && 'hover:shadow-md hover:border-slate-300/90', className)}>
+    <div className={cn('bg-[#111216] border border-white/10 rounded-2xl shadow-xs overflow-hidden transition-all', hoverable && 'hover:border-white/20', className)}>
       {(title || actions) && (
-        <div className="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/40">
+        <div className="px-5 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#161820]/60">
           <div>
             {title && (
-              <h3 className="text-sm font-semibold text-slate-900 tracking-tight">
+              <h3 className="text-sm font-semibold text-white tracking-tight">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 {subtitle}
               </p>
             )}
@@ -294,7 +294,7 @@ export function AdminCard({ title, subtitle, actions, children, className, conte
           {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}
         </div>
       )}
-      <div className={cn('p-5', contentClassName)}>{children}</div>
+      <div className={cn('p-5 text-white', contentClassName)}>{children}</div>
     </div>
   );
 
@@ -321,8 +321,8 @@ export interface AdminEmptyStateProps {
 
 export function AdminEmptyState({ title, description, action, icon }: AdminEmptyStateProps) {
   return (
-    <div className="py-12 px-4 text-center rounded-xl bg-slate-50/60 border border-dashed border-slate-200 flex flex-col items-center justify-center">
-      <div className="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 mb-3">
+    <div className="py-12 px-4 text-center rounded-xl bg-[#161820]/40 border border-dashed border-white/10 flex flex-col items-center justify-center">
+      <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 mb-3">
         {React.isValidElement(icon) ? (
           icon
         ) : typeof icon === 'function' ? (
@@ -331,8 +331,8 @@ export function AdminEmptyState({ title, description, action, icon }: AdminEmpty
           <AlertCircle className="w-5 h-5" />
         )}
       </div>
-      <h4 className="text-xs font-semibold text-slate-800">{title}</h4>
-      <p className="text-xs text-slate-500 max-w-sm mt-1 mb-4 leading-relaxed">{description}</p>
+      <h4 className="text-xs font-semibold text-white">{title}</h4>
+      <p className="text-xs text-slate-400 max-w-sm mt-1 mb-4 leading-relaxed">{description}</p>
       {action && <div>{action}</div>}
     </div>
   );
@@ -341,11 +341,11 @@ export function AdminEmptyState({ title, description, action, icon }: AdminEmpty
 export function AdminTableSkeleton({ rows = 5, cols = 5 }: { rows?: number; cols?: number }) {
   return (
     <div className="w-full space-y-3 p-4 animate-pulse">
-      <div className="h-8 bg-slate-100 rounded-lg w-full mb-4" />
+      <div className="h-8 bg-white/5 rounded-lg w-full mb-4" />
       {Array.from({ length: rows }).map((_, i) => (
         <div key={i} className="flex gap-4">
           {Array.from({ length: cols }).map((_, j) => (
-            <div key={j} className="h-6 bg-slate-100/80 rounded flex-1" />
+            <div key={j} className="h-6 bg-white/5 rounded flex-1" />
           ))}
         </div>
       ))}
@@ -423,18 +423,18 @@ export function AdminModal({
             animate={shouldReduceMotion ? { opacity: 1 } : 'visible'}
             exit={shouldReduceMotion ? { opacity: 0 } : 'exit'}
             className={cn(
-              'relative w-full bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden z-10',
+              'relative w-full bg-[#111216] text-white rounded-2xl shadow-xl border border-white/10 overflow-hidden z-10',
               maxWidthStyles[maxWidth] || 'max-w-md'
             )}
           >
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#161820]/60">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-                {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+                <h3 className="text-sm font-semibold text-white">{title}</h3>
+                {subtitle && <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>}
               </div>
               <button
                 onClick={onClose}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close dialog"
               >
                 <X className="w-4 h-4" />
@@ -477,13 +477,13 @@ export function AdminConfirmDialog({
         <div className="flex items-start gap-3">
           <div className={cn(
             'p-2 rounded-full shrink-0',
-            variant === 'danger' ? 'bg-rose-50 text-rose-600 border border-rose-100' : 'bg-indigo-50 text-indigo-600 border border-indigo-100'
+            variant === 'danger' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
           )}>
             <AlertTriangle className="w-5 h-5" />
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed pt-0.5">{description}</p>
+          <p className="text-xs text-slate-300 leading-relaxed pt-0.5">{description}</p>
         </div>
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
           <AdminButton variant="outline" size="sm" onClick={onClose} disabled={isLoading}>
             {cancelLabel}
           </AdminButton>
@@ -556,7 +556,7 @@ export function AdminDrawer({
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/80 backdrop-blur-xs"
             onClick={onClose}
           />
 
@@ -569,19 +569,19 @@ export function AdminDrawer({
             animate={shouldReduceMotion ? { opacity: 1 } : 'visible'}
             exit={shouldReduceMotion ? { opacity: 0 } : 'exit'}
             className={cn(
-              'relative w-full h-full bg-white shadow-2xl border-l border-slate-200 z-10 flex flex-col',
+              'relative w-full h-full bg-[#111216] text-white shadow-2xl border-l border-white/10 z-10 flex flex-col',
               widthStyles[width] || 'max-w-md'
             )}
           >
             {/* Header */}
-            <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 shrink-0">
+            <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#161820]/60 shrink-0">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-                {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+                <h3 className="text-sm font-semibold text-white">{title}</h3>
+                {subtitle && <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>}
               </div>
               <button
                 onClick={onClose}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close drawer"
               >
                 <X className="w-4 h-4" />
@@ -593,7 +593,7 @@ export function AdminDrawer({
 
             {/* Optional Footer */}
             {footer && (
-              <div className="px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 shrink-0 flex items-center justify-end gap-2">
+              <div className="px-6 py-3.5 border-t border-white/10 bg-[#161820]/60 shrink-0 flex items-center justify-end gap-2">
                 {footer}
               </div>
             )}
@@ -630,7 +630,7 @@ export function AdminTabs<T extends string = string>({
   layoutId = 'admin-active-tab-indicator',
 }: AdminTabsProps<T>) {
   return (
-    <div className={cn('flex items-center gap-1 p-1 bg-slate-100/80 rounded-xl border border-slate-200/60 select-none overflow-x-auto', className)}>
+    <div className={cn('flex items-center gap-1 p-1 bg-[#161820] rounded-xl border border-white/10 select-none overflow-x-auto', className)}>
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
         const Icon = tab.icon;
@@ -641,13 +641,13 @@ export function AdminTabs<T extends string = string>({
             onClick={() => onChange(tab.id)}
             className={cn(
               'relative px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap z-0',
-              isActive ? 'text-slate-900 font-semibold' : 'text-slate-600 hover:text-slate-900'
+              isActive ? 'text-white font-semibold' : 'text-slate-400 hover:text-white'
             )}
           >
             {isActive && (
               <motion.div
                 layoutId={layoutId}
-                className="absolute inset-0 bg-white rounded-lg shadow-xs border border-slate-200/70 -z-10"
+                className="absolute inset-0 bg-white/10 rounded-lg shadow-xs border border-white/15 -z-10"
                 transition={tabIndicatorTransition}
               />
             )}
@@ -656,7 +656,7 @@ export function AdminTabs<T extends string = string>({
             {tab.badge !== undefined && (
               <span className={cn(
                 'px-1.5 py-0.5 rounded-full text-[10px] font-bold shrink-0',
-                isActive ? 'bg-slate-900 text-white' : 'bg-slate-200 text-slate-700'
+                isActive ? 'bg-emerald-500 text-slate-950 font-mono' : 'bg-white/10 text-slate-300 font-mono'
               )}>
                 {tab.badge}
               </span>

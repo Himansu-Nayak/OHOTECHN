@@ -25,6 +25,7 @@ import {
 import { cn } from '@/lib/utils';
 import { chatWithAi, getAiHealth } from '@/api/ai';
 import { ProductDto } from '@/api/types';
+import { siteConfig } from '@/config/site';
 
 interface MessageItem {
   id: string;
@@ -175,7 +176,7 @@ function formatAiErrorMessage(error: any): string {
   if (msg.includes('network') || msg.includes('fetch') || msg.includes('failed to fetch')) {
     return 'Our AI advisor is temporarily unavailable. Please try again in a moment.';
   }
-  return "I couldn't complete that request. You can also contact the OHO TECH team for assistance at hello@ohotechn.com.";
+  return `I couldn't complete that request. You can also contact the OHO TECH team for assistance at ${siteConfig.contact.email}.`;
 }
 
 export function AIChatWidget() {

@@ -59,13 +59,13 @@ export const companyNav: NavLink[] = [
   { name: 'Engineering Insights', href: '/insights', description: 'Deep-dive technical whitepapers and system designs.' },
   { name: 'Careers', href: '/careers', description: 'Join our technology & growth engineering team.' },
   { name: 'Partner With Us', href: '/partner', description: 'Channel partnerships for agencies & developers.' },
-  { name: 'Contact', href: '/contact', description: 'Get in touch with our team for project inquiries.' },
+  { name: 'Contact Us', href: '/contact', description: 'Get in touch with our team for project inquiries.' },
 ];
 
 export const legalNav: NavLink[] = [
   { name: 'Privacy Policy', href: '/privacy-policy' },
   { name: 'Terms & Conditions', href: '/terms-and-conditions' },
-  { name: 'Refund Policy', href: '/refund-cancellation' },
+  { name: 'Refund & Cancellation Policy', href: '/refund-cancellation' },
   { name: 'Cookie Policy', href: '/cookie-policy' },
   { name: 'Disclaimer', href: '/disclaimer' },
 ];

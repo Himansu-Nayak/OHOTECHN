@@ -73,6 +73,9 @@ public class PaymentService {
     @Value("${app.payment.razorpay-enabled:true}")
     private boolean razorpayEnabled;
 
+    @Value("${app.payment.demo-payment-enabled:${PAYMENT_DEMO_ENABLED:false}}")
+    private boolean demoPaymentEnabled;
+
     public boolean razorpayConfigured() {
         return razorpayKeyId != null && razorpayKeyId.startsWith("rzp_")
                 && razorpayKeySecret != null && !razorpayKeySecret.isBlank()
@@ -418,9 +421,9 @@ public class PaymentService {
 
     @Transactional
     public PaymentResponseDto processDemoPayment(Long userId, Long orderId) {
-        if (!testMode && razorpayConfigured()) {
-            logger.warn("Security Alert: Attempted demo payment in production mode for Order #{} by User #{}", orderId, userId);
-            throw new BadRequestException("Demo payment gateway is disabled in production mode. Please use official verified payment gateways.");
+        if (!demoPaymentEnabled && !testMode) {
+            logger.warn("Security Alert: Attempted demo payment with demo payments disabled for Order #{} by User #{}", orderId, userId);
+            throw new BadRequestException("Demo payment gateway is disabled in this environment. Please complete payment using official verified payment gateways.");
         }
 
         Order order = orderRepository.findById(orderId)

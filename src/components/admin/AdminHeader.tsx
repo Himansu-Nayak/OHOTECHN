@@ -99,13 +99,13 @@ export function AdminHeader({
   const breadcrumbs = getBreadcrumbs(activeTab);
 
   return (
-    <header className="sticky top-0 z-30 w-full h-[65px] bg-white/80 backdrop-blur-md border-b border-slate-200/70 shadow-[0_1px_10px_rgba(0,0,0,0.02)] px-4 sm:px-6 flex items-center justify-between transition-colors">
+    <header className="sticky top-0 z-30 w-full h-[65px] bg-[#08090b]/90 backdrop-blur-md border-b border-white/10 shadow-[0_1px_10px_rgba(0,0,0,0.4)] px-4 sm:px-6 flex items-center justify-between transition-colors">
       {/* Left: Mobile Toggle + Logo + Breadcrumbs */}
       <div className="flex items-center gap-3 sm:gap-4">
         {onOpenMobileSidebar && (
           <button
             onClick={onOpenMobileSidebar}
-            className="lg:hidden p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
+            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
             aria-label="Open sidebar"
           >
             <Menu className="w-5 h-5" />
@@ -114,13 +114,13 @@ export function AdminHeader({
 
         <div className="flex items-center gap-2">
           <Link href="/admin" className="flex items-center gap-2 group">
-            <span className="text-xs font-black text-slate-900 tracking-tight">OHO TECHN</span>
+            <span className="text-xs font-black text-white tracking-tight">OHO TECHN</span>
           </Link>
-          <span className="text-slate-300">/</span>
+          <span className="text-slate-600">/</span>
           <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-slate-500 hidden sm:inline">{breadcrumbs.section}</span>
-            <span className="text-slate-300 hidden sm:inline">/</span>
-            <span className="font-semibold text-slate-900">{breadcrumbs.page}</span>
+            <span className="text-slate-400 hidden sm:inline">{breadcrumbs.section}</span>
+            <span className="text-slate-600 hidden sm:inline">/</span>
+            <span className="font-semibold text-white">{breadcrumbs.page}</span>
           </div>
         </div>
       </div>
@@ -128,7 +128,7 @@ export function AdminHeader({
       {/* Center: Quick Search */}
       <div className="hidden md:flex items-center max-w-sm w-full mx-4">
         <div className="relative w-full">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
             value={searchQuery}
@@ -137,17 +137,17 @@ export function AdminHeader({
             onFocus={() => onOpenCommandPalette?.()}
             readOnly
             placeholder="Search or press Ctrl+K..."
-            className="w-full pl-9 pr-8 py-1.5 text-xs bg-slate-100/70 border border-slate-200/70 rounded-full text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:bg-white transition-all"
+            className="w-full pl-9 pr-8 py-1.5 text-xs bg-[#161820] border border-white/10 rounded-full text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 focus:bg-[#111216] transition-all"
           />
           <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 pointer-events-none">
-            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 rounded shadow-2xs font-mono">
+            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white/5 border border-white/10 rounded shadow-2xs font-mono">
               ⌘K
             </kbd>
           </div>
           {searchQuery && (
             <button
               onClick={() => onSearchChange('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -162,7 +162,7 @@ export function AdminHeader({
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
           title="Open live public website in new tab"
         >
           <span>Live Site</span>
@@ -173,51 +173,51 @@ export function AdminHeader({
         <div className="relative" ref={popoverRef}>
           <button
             onClick={() => setNotificationsOpen(!notificationsOpen)}
-            className="relative p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="relative p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="View notifications"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-indigo-600" />
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-emerald-500" />
             )}
           </button>
 
           {notificationsOpen && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-[#111216] rounded-2xl shadow-2xl border border-white/10 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#161820]/60">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-900">Notifications</span>
+                  <span className="text-xs font-semibold text-white">Notifications</span>
                   {unreadCount > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       {unreadCount} new
                     </span>
                   )}
                 </div>
                 <button
                   onClick={fetchNotifications}
-                  className="text-[11px] font-medium text-slate-500 hover:text-slate-900 cursor-pointer"
+                  className="text-[11px] font-medium text-slate-400 hover:text-white cursor-pointer"
                 >
                   Refresh
                 </button>
               </div>
 
-              <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+              <div className="max-h-80 overflow-y-auto divide-y divide-white/5">
                 {isLoadingNotifications ? (
-                  <div className="p-6 text-center text-xs text-slate-500">Loading notifications...</div>
+                  <div className="p-6 text-center text-xs text-slate-400">Loading notifications...</div>
                 ) : notifications.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-slate-500">No new notifications recorded.</div>
+                  <div className="p-8 text-center text-xs text-slate-400">No new notifications recorded.</div>
                 ) : (
                   notifications.map((n) => (
                     <div
                       key={n.id}
                       className={cn(
-                        'p-3.5 hover:bg-slate-50/80 transition-colors text-left',
-                        !n.read && 'bg-indigo-50/30'
+                        'p-3.5 hover:bg-white/5 transition-colors text-left',
+                        !n.read && 'bg-white/[0.02]'
                       )}
                     >
-                      <p className="text-xs font-semibold text-slate-900">{n.title}</p>
-                      <p className="text-xs text-slate-600 mt-0.5 line-clamp-2">{n.message}</p>
-                      <p className="text-[10px] text-slate-400 mt-1">
+                      <p className="text-xs font-semibold text-white">{n.title}</p>
+                      <p className="text-xs text-slate-300 mt-0.5 line-clamp-2">{n.message}</p>
+                      <p className="text-[10px] text-slate-500 mt-1">
                         {new Date(n.createdAt).toLocaleString('en-IN', {
                           dateStyle: 'short',
                           timeStyle: 'short',
@@ -235,16 +235,16 @@ export function AdminHeader({
         <div className="relative" ref={profileRef}>
           <button
             onClick={() => setProfileOpen(!profileOpen)}
-            className="flex items-center gap-2.5 p-1 sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer text-left"
+            className="flex items-center gap-2.5 p-1 sm:px-2.5 sm:py-1.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer text-left"
           >
-            <div className="w-7 h-7 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold">
+            <div className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xs font-bold">
               {user?.name ? user.name.charAt(0).toUpperCase() : 'A'}
             </div>
             <div className="hidden sm:flex flex-col text-left">
-              <span className="text-xs font-semibold text-slate-900 truncate max-w-[120px]">
+              <span className="text-xs font-semibold text-white truncate max-w-[120px]">
                 {user?.name || 'Administrator'}
               </span>
-              <span className="text-[10px] text-slate-500 truncate max-w-[120px]">
+              <span className="text-[10px] text-slate-400 truncate max-w-[120px]">
                 {user?.email || 'admin@ohotechn.com'}
               </span>
             </div>
@@ -252,10 +252,10 @@ export function AdminHeader({
           </button>
 
           {profileOpen && (
-            <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150 divide-y divide-slate-100">
+            <div className="absolute right-0 mt-2 w-56 bg-[#111216] rounded-2xl shadow-2xl border border-white/10 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150 divide-y divide-white/10 text-white">
               <div className="px-3.5 py-2.5">
-                <p className="text-xs font-semibold text-slate-900">{user?.name || 'Administrator'}</p>
-                <p className="text-[11px] text-slate-500 truncate mt-0.5">{user?.email}</p>
+                <p className="text-xs font-semibold text-white">{user?.name || 'Administrator'}</p>
+                <p className="text-[11px] text-slate-400 truncate mt-0.5">{user?.email}</p>
                 <div className="mt-2">
                   <StatusBadge status={user?.role || 'ROLE_ADMIN'} />
                 </div>
@@ -267,7 +267,7 @@ export function AdminHeader({
                     onSelectTab('settings');
                     setProfileOpen(false);
                   }}
-                  className="w-full flex items-center gap-2 px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50 transition-colors text-left cursor-pointer"
+                  className="w-full flex items-center gap-2 px-3.5 py-2 text-xs text-slate-300 hover:bg-white/5 hover:text-white transition-colors text-left cursor-pointer"
                 >
                   <Shield className="w-3.5 h-3.5 text-slate-400" />
                   <span>Platform Settings</span>
@@ -280,7 +280,7 @@ export function AdminHeader({
                     setProfileOpen(false);
                     onLogout();
                   }}
-                  className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors text-left cursor-pointer"
+                  className="w-full flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors text-left cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sign Out</span>

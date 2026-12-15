@@ -5,6 +5,7 @@ import com.ohotech.backend.entity.*;
 import com.ohotech.backend.exception.ResourceNotFoundException;
 import com.ohotech.backend.repository.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -26,6 +27,12 @@ public class DeploymentService {
     private final OrderRepository orderRepository;
     private final LicenseRepository licenseRepository;
     private final AuditService auditService;
+
+    @Autowired(required = false)
+    private EmailService emailService;
+
+    @Autowired(required = false)
+    private NotificationService notificationService;
 
     public Page<DeploymentDto> getDeploymentsAdmin(int page, int size, DeploymentStatus status) {
         Pageable pageable = PageRequest.of(page, size, Sort.by("createdAt").descending());
@@ -165,6 +172,48 @@ public class DeploymentService {
                 id, deployment.getProduct() != null ? deployment.getProduct().getName() : "Unknown",
                 previousStatus, saved.getStatus(), action);
         auditService.logUserEvent(operator, "DEPLOYMENT_STATE_TRANSITION", "Deployment", String.valueOf(id), auditDetails);
+
+        // Transactional notification and email dispatch to customer
+        if (saved.getUser() != null) {
+            String prodName = saved.getProduct() != null ? saved.getProduct().getName() : "Software Platform";
+            String title = "Deployment Status: " + saved.getStatus();
+            String message = String.format("Your deployment for '%s' has advanced to %s.%s",
+                    prodName, saved.getStatus(),
+                    saved.getAccessUrl() != null && !saved.getAccessUrl().isBlank() ? " Access URL: " + saved.getAccessUrl() : "");
+
+            if (notificationService != null) {
+                try {
+                    notificationService.createNotification(
+                            saved.getUser().getId(),
+                            title,
+                            message,
+                            NotificationType.SUCCESS,
+                            NotificationCategory.ORDER,
+                            "/my-products"
+                    );
+                } catch (Exception ignored) {
+                }
+            }
+
+            if (emailService != null && saved.getUser().getEmail() != null) {
+                try {
+                    String emailHtml = String.format(
+                            "<div style='font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#0d0d0e;color:#ffffff;border-radius:12px;'>" +
+                            "<h2 style='color:#10b981;margin-bottom:12px;'>Deployment Status: %s</h2>" +
+                            "<p style='color:#cbd5e1;font-size:14px;line-height:1.6;'>Your software deployment for <strong>%s</strong> has advanced to <strong>%s</strong>.</p>" +
+                            "%s" +
+                            "<p style='color:#64748b;font-size:12px;margin-top:24px;'>OHO TECH Enterprise Operations • Automated Transactional Notification</p>" +
+                            "</div>",
+                            saved.getStatus(), prodName, saved.getStatus(),
+                            saved.getAccessUrl() != null && !saved.getAccessUrl().isBlank()
+                                    ? "<p style='margin:16px 0;'><a href='" + saved.getAccessUrl() + "' style='background:#10b981;color:#000;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:bold;display:inline-block;'>Access Deployed Platform</a></p>"
+                                    : ""
+                    );
+                    emailService.sendHtmlEmail(saved.getUser().getEmail(), title, emailHtml);
+                } catch (Exception ignored) {
+                }
+            }
+        }
 
         return mapToDto(saved);
     }

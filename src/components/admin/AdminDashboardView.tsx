@@ -169,15 +169,15 @@ export function AdminDashboardView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Operational Command Center
             </h1>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200 shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Live PostgreSQL 17
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
             Real-time business status, verified ledger transactions, software licenses, and cloud deployment authority.
           </p>
         </div>
@@ -277,7 +277,7 @@ export function AdminDashboardView({
           title="Revenue Velocity"
           subtitle="Recent payment settlement sequence"
           actions={
-            <span className="text-xs font-mono font-bold text-orange-600 bg-orange-50 border border-orange-200 px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
               INR
             </span>
           }
@@ -285,18 +285,18 @@ export function AdminDashboardView({
           <div className="space-y-3">
             <div className="flex items-baseline justify-between">
               <div>
-                <span className="text-2xl font-black text-slate-900 tracking-tight">
+                <span className="text-2xl font-black text-white tracking-tight">
                   {formattedRevenue}
                 </span>
-                <p className="text-[11px] text-slate-500 mt-0.5">Verified settlements</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">Verified settlements</p>
               </div>
-              <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              <span className="text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                 100% ACID
               </span>
             </div>
 
             <div className="pt-2">
-              <V15Sparkline data={revenueTrendPoints} color="#ea580c" />
+              <V15Sparkline data={revenueTrendPoints} color="#10b981" />
             </div>
           </div>
         </V15Card>
@@ -309,17 +309,17 @@ export function AdminDashboardView({
             <button
               type="button"
               onClick={() => onNavigateTab('orders')}
-              className="text-xs font-semibold text-orange-600 hover:text-orange-700 hover:underline cursor-pointer"
+              className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 hover:underline cursor-pointer"
             >
               Details →
             </button>
           }
         >
           <div className="space-y-2">
-            <V15BarChart data={orderBreakdownData} activeColor="#ea580c" />
-            <div className="flex items-center justify-between pt-2 text-[11px] text-slate-500 border-t border-slate-100">
-              <span>Total recorded: <strong className="text-slate-800">{totalOrders}</strong></span>
-              <span className="font-mono text-emerald-600 font-bold">
+            <V15BarChart data={orderBreakdownData} activeColor="#10b981" />
+            <div className="flex items-center justify-between pt-2 text-[11px] text-slate-400 border-t border-white/10">
+              <span>Total recorded: <strong className="text-white">{totalOrders}</strong></span>
+              <span className="font-mono text-emerald-400 font-bold">
                 {analyticsData?.orderMetrics?.confirmedOrders ?? 0} confirmed
               </span>
             </div>
@@ -341,15 +341,15 @@ export function AdminDashboardView({
         {/* Active Products */}
         <div 
           onClick={() => onNavigateTab('products')}
-          className="bg-white/95 backdrop-blur-sm border border-slate-200/80 rounded-[22px] p-4.5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:border-slate-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between"
+          className="bg-[#111216] border border-white/10 rounded-[22px] p-4.5 shadow-2xl hover:border-white/20 hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between"
         >
           <div className="space-y-0.5">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Active Products</span>
-            <div className="text-lg font-black text-slate-900">
-              {activeProducts} <span className="text-xs font-normal text-slate-400">/ {totalProducts} in catalog</span>
+            <div className="text-lg font-black text-white">
+              {activeProducts} <span className="text-xs font-normal text-slate-500">/ {totalProducts} in catalog</span>
             </div>
           </div>
-          <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 shadow-2xs">
+          <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-2xs">
             <Package className="w-4 h-4" />
           </div>
         </div>
@@ -358,21 +358,21 @@ export function AdminDashboardView({
         <div 
           onClick={() => onNavigateTab('deployments')}
           className={cn(
-            "rounded-[22px] p-4.5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all cursor-pointer flex items-center justify-between border hover:-translate-y-0.5",
+            "rounded-[22px] p-4.5 shadow-2xl transition-all cursor-pointer flex items-center justify-between border hover:-translate-y-0.5",
             pendingDeployments > 0 
-              ? "bg-amber-50/50 border-amber-200/80 hover:border-amber-300 shadow-amber-500/5" 
-              : "bg-white/95 backdrop-blur-sm border-slate-200/80 hover:border-slate-300"
+              ? "bg-amber-500/10 border-amber-500/30 hover:border-amber-400" 
+              : "bg-[#111216] border-white/10 hover:border-white/20"
           )}
         >
           <div className="space-y-0.5">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pending Deployments</span>
-            <div className="text-lg font-black text-slate-900">
-              {pendingDeployments} <span className="text-xs font-normal text-slate-400">({liveDeployments} live)</span>
+            <div className="text-lg font-black text-white">
+              {pendingDeployments} <span className="text-xs font-normal text-slate-500">({liveDeployments} live)</span>
             </div>
           </div>
           <div className={cn(
             "p-2.5 rounded-xl border shadow-2xs",
-            pendingDeployments > 0 ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-slate-50 text-slate-600 border-slate-100"
+            pendingDeployments > 0 ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-white/5 text-slate-400 border-white/10"
           )}>
             <HardDrive className="w-4 h-4" />
           </div>
@@ -382,21 +382,21 @@ export function AdminDashboardView({
         <div 
           onClick={() => onNavigateTab('payments')}
           className={cn(
-            "rounded-[22px] p-4.5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all cursor-pointer flex items-center justify-between border hover:-translate-y-0.5",
+            "rounded-[22px] p-4.5 shadow-2xl transition-all cursor-pointer flex items-center justify-between border hover:-translate-y-0.5",
             failedPayments > 0 
-              ? "bg-rose-50/50 border-rose-200/80 hover:border-rose-300 shadow-rose-500/5" 
-              : "bg-white/95 backdrop-blur-sm border-slate-200/80 hover:border-slate-300"
+              ? "bg-rose-500/10 border-rose-500/30 hover:border-rose-400" 
+              : "bg-[#111216] border-white/10 hover:border-white/20"
           )}
         >
           <div className="space-y-0.5">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Payment Exceptions</span>
-            <div className="text-lg font-black text-slate-900">
-              {failedPayments} <span className="text-xs font-normal text-slate-400">failed/unresolved</span>
+            <div className="text-lg font-black text-white">
+              {failedPayments} <span className="text-xs font-normal text-slate-500">failed/unresolved</span>
             </div>
           </div>
           <div className={cn(
             "p-2.5 rounded-xl border shadow-2xs",
-            failedPayments > 0 ? "bg-rose-100 text-rose-800 border-rose-200" : "bg-slate-50 text-slate-600 border-slate-100"
+            failedPayments > 0 ? "bg-rose-500/20 text-rose-300 border-rose-500/30" : "bg-white/5 text-slate-400 border-white/10"
           )}>
             <CreditCard className="w-4 h-4" />
           </div>
@@ -406,21 +406,21 @@ export function AdminDashboardView({
         <div 
           onClick={() => onNavigateTab('providers')}
           className={cn(
-            "rounded-[22px] p-4.5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all cursor-pointer flex items-center justify-between border hover:-translate-y-0.5",
+            "rounded-[22px] p-4.5 shadow-2xl transition-all cursor-pointer flex items-center justify-between border hover:-translate-y-0.5",
             providerIssues > 0 
-              ? "bg-amber-50/50 border-amber-200/80 hover:border-amber-300 shadow-amber-500/5" 
-              : "bg-white/95 backdrop-blur-sm border-slate-200/80 hover:border-slate-300"
+              ? "bg-amber-500/10 border-amber-500/30 hover:border-amber-400" 
+              : "bg-[#111216] border-white/10 hover:border-white/20"
           )}
         >
           <div className="space-y-0.5">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Provider Agencies</span>
-            <div className="text-lg font-black text-slate-900">
-              {activeProviders} active <span className="text-xs font-normal text-slate-400">({providerIssues} inactive)</span>
+            <div className="text-lg font-black text-white">
+              {activeProviders} active <span className="text-xs font-normal text-slate-500">({providerIssues} inactive)</span>
             </div>
           </div>
           <div className={cn(
             "p-2.5 rounded-xl border shadow-2xs",
-            providerIssues > 0 ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-slate-50 text-slate-600 border-slate-100"
+            providerIssues > 0 ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-white/5 text-slate-400 border-white/10"
           )}>
             <Building2 className="w-4 h-4" />
           </div>
@@ -431,16 +431,16 @@ export function AdminDashboardView({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Recent Orders Table */}
         <div className="lg:col-span-2">
-          <div className="bg-white/95 backdrop-blur-sm border border-slate-200/80 rounded-[22px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/40">
+          <div className="bg-[#111216] border border-white/10 rounded-[22px] shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#161820]/60">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 tracking-tight">Recent Customer Orders</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Authoritative transaction ledger records awaiting delivery</p>
+                <h3 className="text-sm font-bold text-white tracking-tight">Recent Customer Orders</h3>
+                <p className="text-xs text-slate-400 mt-0.5">Authoritative transaction ledger records awaiting delivery</p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigateTab('orders')}
-                className="text-xs font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 cursor-pointer"
               >
                 <span>View All Orders</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -449,7 +449,7 @@ export function AdminDashboardView({
 
             <div className="p-5">
               {isLoadingOrders ? (
-                <div className="py-12 text-center text-xs text-slate-500">
+                <div className="py-12 text-center text-xs text-slate-400">
                   Loading recent orders...
                 </div>
               ) : recentOrders.length === 0 ? (
@@ -462,7 +462,7 @@ export function AdminDashboardView({
                 <div className="overflow-x-auto -mx-5 -my-5">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="bg-slate-50/70 border-b border-slate-100 text-slate-400 text-[11px] font-bold uppercase tracking-wider">
+                      <tr className="bg-[#161820] border-b border-white/10 text-slate-400 text-[11px] font-bold uppercase tracking-wider font-mono">
                         <th className="px-5 py-3">Order ID</th>
                         <th className="px-4 py-3">Client</th>
                         <th className="px-4 py-3">Amount</th>
@@ -471,7 +471,7 @@ export function AdminDashboardView({
                         <th className="px-5 py-3 text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-white/5">
                       {recentOrders.map((order) => {
                         const amountFormatted = new Intl.NumberFormat('en-IN', {
                           style: 'currency',
@@ -479,25 +479,25 @@ export function AdminDashboardView({
                         }).format(Number(order.totalAmount || 0));
 
                         return (
-                          <tr key={order.id} className="hover:bg-slate-50/60 transition-colors">
-                            <td className="px-5 py-3.5 font-mono font-bold text-slate-900">
+                          <tr key={order.id} className="hover:bg-white/[0.02] transition-colors">
+                            <td className="px-5 py-3.5 font-mono font-bold text-white">
                               #{order.id}
                             </td>
                             <td className="px-4 py-3.5">
-                              <span className="font-bold text-slate-800 block truncate max-w-[150px]">
+                              <span className="font-bold text-white block truncate max-w-[150px]">
                                 {order.user?.name || 'Customer'}
                               </span>
                               <span className="text-[10px] text-slate-400 block truncate max-w-[150px]">
                                 {order.user?.email}
                               </span>
                             </td>
-                            <td className="px-4 py-3.5 font-bold text-slate-900">
+                            <td className="px-4 py-3.5 font-bold text-white">
                               {amountFormatted}
                             </td>
                             <td className="px-4 py-3.5">
                               <StatusBadge status={order.status} />
                             </td>
-                            <td className="px-4 py-3.5 text-slate-500 whitespace-nowrap">
+                            <td className="px-4 py-3.5 text-slate-400 whitespace-nowrap font-mono text-[11px]">
                               {order.createdAt
                                 ? new Date(order.createdAt).toLocaleDateString('en-IN', {
                                     month: 'short',
@@ -509,7 +509,7 @@ export function AdminDashboardView({
                               <button
                                 type="button"
                                 onClick={() => onNavigateTab('orders')}
-                                className="text-xs font-bold text-orange-600 hover:text-orange-700 cursor-pointer"
+                                className="text-xs font-bold text-emerald-400 hover:text-emerald-300 cursor-pointer"
                               >
                                 Manage
                               </button>

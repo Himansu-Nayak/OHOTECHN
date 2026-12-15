@@ -168,24 +168,42 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
                   {project.summary}
                 </p>
 
-                {/* Key Deliverables Bullet Points */}
-                <div className="space-y-2 mb-6 text-xs font-mono text-slate-300">
-                  {project.deliverables.slice(0, 3).map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
+                {/* High-Conviction Case Study Structure: Challenge → Architecture → Outcome */}
+                <div className="space-y-3 mb-6 font-mono text-xs">
+                  {/* 1. Client Challenge */}
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-slate-300">
+                    <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block mb-1">
+                      1. CLIENT CHALLENGE
+                    </span>
+                    <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-2">
+                      {project.challenge.description}
+                    </p>
+                  </div>
 
-                {/* Metrics Highlight Strip */}
-                <div className="grid grid-cols-3 gap-2.5 mb-6 p-3 bg-black/40 border border-white/5 font-mono text-center">
-                  {project.metrics.map((m, mIdx) => (
-                    <div key={mIdx}>
-                      <div className="text-sm sm:text-base font-black text-emerald-400">{m.value}</div>
-                      <div className="text-[10px] text-slate-400 uppercase tracking-tight truncate">{m.label}</div>
+                  {/* 2. Architecture Blueprint */}
+                  <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20 text-slate-300">
+                    <span className="text-[10px] font-bold text-sky-400 uppercase tracking-wider block mb-1">
+                      2. ARCHITECTURE BLUEPRINT
+                    </span>
+                    <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-2">
+                      {project.solution.systemDesignStrategy}
+                    </p>
+                  </div>
+
+                  {/* 3. Measurable Outcome Strip */}
+                  <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-slate-300">
+                    <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block mb-1">
+                      3. MEASURABLE OUTCOME
+                    </span>
+                    <div className="grid grid-cols-3 gap-2 text-center pt-1">
+                      {project.metrics.map((m, mIdx) => (
+                        <div key={mIdx}>
+                          <div className="text-sm font-black text-emerald-400">{m.value}</div>
+                          <div className="text-[9px] text-slate-400 uppercase tracking-tight truncate">{m.label}</div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
                 </div>
               </div>
 

@@ -48,6 +48,8 @@ public class CustomerDeploymentController {
 
         if (!isAdmin) {
             deployment.setAdminNotes(null); // Never leak internal admin notes
+            deployment.setProviderId(null); // Never leak external provider identity
+            deployment.setProviderName(null); // Never leak external provider identity
         }
 
         return ResponseEntity.ok(ApiResponse.success("Deployment retrieved successfully", deployment));

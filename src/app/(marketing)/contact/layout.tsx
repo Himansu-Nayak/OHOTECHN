@@ -3,8 +3,8 @@ import { buildMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Contact Engineering & Direct Architect Discovery',
-  description: 'Directly connect with Founder & Director Japabandhu Kampa and lead system architects. SLA-backed 24-hour response on enterprise software discovery.',
+  title: 'Contact Us — OHO TECH (COGNISOFTO TECHNOLOGIES PRIVATE LIMITED)',
+  description: 'Contact OHO TECH, operated by COGNISOFTO TECHNOLOGIES PRIVATE LIMITED, for custom software engineering, product licensing, billing support, and enterprise enquiries.',
   path: '/contact',
 });
 

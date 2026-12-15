@@ -26,6 +26,7 @@ import { WORK_PROJECTS, WorkProject } from '@/config/work';
 import { DeliveryRoadmap } from '@/components/services/DeliveryRoadmap';
 import { buildMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { StickyContextualCTA } from '@/components/ui/StickyContextualCTA';
 
 interface PageProps {
   params: Promise<{
@@ -434,6 +435,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </Link>
           </div>
         </div>
+
+        {/* Sticky Contextual Bottom CTA Bar */}
+        <StickyContextualCTA
+          title={service.name}
+          badge="CUSTOM ENGINEERING SERVICE"
+          quoteUrl={`/contact?service=${encodeURIComponent(service.slug)}`}
+          buyUrl="/get-quote"
+        />
 
       </div>
     </main>

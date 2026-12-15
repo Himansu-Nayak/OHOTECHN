@@ -222,7 +222,7 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
             transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-            className="relative w-full max-w-4xl bg-[#0c0d11] text-white border-2 border-slate-700 rounded-[28px] sm:rounded-[40px] shadow-2xl overflow-hidden my-auto p-6 sm:p-10 max-h-[92vh] flex flex-col justify-between overflow-y-auto custom-scroll z-10"
+            className="relative w-full max-w-4xl bg-[#111216] text-white border border-white/10 rounded-[28px] sm:rounded-[40px] shadow-2xl overflow-hidden my-auto p-6 sm:p-10 max-h-[92vh] flex flex-col justify-between overflow-y-auto custom-scroll z-10"
             onClick={(e) => e.stopPropagation()}
           >
         {/* Ambient background glows */}
@@ -312,7 +312,7 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
                     onClick={() => setScaleLevel(tier.id as ScaleLevel)}
                     className={`p-3.5 rounded-2xl border text-left transition-all ${
                       isSelected
-                        ? 'bg-[#141822] border-emerald-500 text-white ring-1 ring-emerald-500'
+                        ? 'bg-[#161820] border-emerald-500 text-white ring-1 ring-emerald-500'
                         : 'bg-white/5 border-white/10 text-slate-400 hover:text-slate-200 hover:bg-white/10'
                     }`}
                   >
@@ -332,7 +332,7 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
           </div>
 
           {/* Generated Architecture Blueprint Card */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#12151d] border border-white/15">
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#161820] border border-white/10">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10 text-xs font-mono">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-emerald-400" />

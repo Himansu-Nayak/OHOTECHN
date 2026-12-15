@@ -97,6 +97,7 @@ export function FinalCTA({ onOpenEstimate }: FinalCTAProps) {
           >
             <input 
               type="text" 
+              aria-label="Enter your work email or system scope"
               placeholder="Enter your work email or system scope (e.g. Hospital EMR)..."
               className="w-full px-5 py-3.5 bg-transparent text-white placeholder-slate-500 text-xs sm:text-sm font-mono focus:outline-none"
             />
@@ -158,7 +159,7 @@ export function FinalCTA({ onOpenEstimate }: FinalCTAProps) {
                 </div>
                 <div>
                   <div className="font-mono text-[10px] text-slate-400 uppercase">DIRECT PHONE</div>
-                  <a href={`tel:${siteConfig.contact.phone}`} className="font-mono text-xs sm:text-sm font-bold text-white hover:text-emerald-400 transition-colors">
+                  <a href={`tel:${siteConfig.contact.phoneHref}`} className="font-mono text-xs sm:text-sm font-bold text-white hover:text-emerald-400 transition-colors">
                     {siteConfig.contact.phone}
                   </a>
                 </div>

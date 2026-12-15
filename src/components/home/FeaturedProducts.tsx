@@ -6,6 +6,7 @@ import NextImage from 'next/image';
 import { ArrowRight, Check, Eye, ShieldCheck, Sparkles, ShoppingBag, ExternalLink, Zap, RefreshCw, AlertCircle } from 'lucide-react';
 import { softwareDemos } from '@/config/demos';
 import { ProductQuickViewModal, isValidLiveDemoUrl } from '@/components/products/ProductQuickViewModal';
+import { DemoIcon } from '@/components/products/DemoIcon';
 import { Product } from '@/config/industries';
 import { formatInr } from '@/utils/cartUtils';
 import { getProductsApi } from '@/api/products';
@@ -191,15 +192,15 @@ export function FeaturedProducts() {
     <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-[1536px] mx-auto text-[#0d0d0e]" id="featured-products">
       
       {/* Section Header */}
-      <div className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-8 sm:p-12 mb-10 shadow-sm relative overflow-hidden grid-pattern-light">
+      <div className="bg-white border border-slate-200/90 rounded-[32px] sm:rounded-[40px] p-8 sm:p-12 mb-10 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.04)] relative overflow-hidden grid-pattern-light">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 font-mono text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
               FEATURED SOFTWARE SOLUTIONS
             </div>
             
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#0d0d0e] mb-4 leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.035em] text-[#0d0d0e] mb-4 leading-tight">
               Enterprise Software Ready for Deployment
             </h2>
             
@@ -211,7 +212,7 @@ export function FeaturedProducts() {
           <div className="shrink-0 flex items-center gap-3">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-md group"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0d0d0e] hover:bg-slate-800 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-[0_4px_16px_rgba(0,0,0,0.12)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:-translate-y-0.5 group"
             >
               <span>View All Products</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -286,9 +287,9 @@ export function FeaturedProducts() {
             return (
               <div
                 key={prod.id}
-                className="bg-white border-2 border-slate-300 hover:border-emerald-500 rounded-[32px] p-6 transition-all duration-300 flex flex-col justify-between hover:shadow-xl relative overflow-hidden group"
+                className="bg-white border border-slate-200/90 hover:border-slate-300 rounded-[28px] p-6 transition-all duration-300 flex flex-col justify-between shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_48px_-12px_rgba(0,0,0,0.09)] hover:-translate-y-1 relative overflow-hidden group"
               >
-                <div>
+                <div className="flex flex-col flex-1">
                   {/* Visual Image Header */}
                   <div className="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-[#0d0d0e]">
                     <NextImage
@@ -301,25 +302,26 @@ export function FeaturedProducts() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0e]/90 via-[#0d0d0e]/30 to-transparent pointer-events-none" />
 
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                      <span className="text-[10px] font-mono font-extrabold px-3 py-1 rounded-full bg-[#0d0d0e]/80 text-emerald-400 border border-emerald-500/40 backdrop-blur-md uppercase tracking-wider shadow-sm">
-                        {prod.categoryName || 'Software Suite'}
+                      <span className="text-[10px] font-mono font-extrabold px-3 py-1 rounded-full bg-[#0d0d0e]/85 text-emerald-400 border border-emerald-500/30 backdrop-blur-md uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                        <DemoIcon slug={matchedDemo?.slug} category={prod.categoryName} size={12} className="text-emerald-400" />
+                        <span>{prod.categoryName || 'Software Suite'}</span>
                       </span>
-                      <span className="text-[10px] font-mono text-white/80 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+                      <span className="text-[10px] font-mono text-white/90 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
                         PROD-0{prod.id}
                       </span>
                     </div>
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="text-xl font-extrabold text-[#0d0d0e] mb-2 leading-tight group-hover:text-emerald-700 transition-colors">
+                  <h3 className="text-xl font-extrabold tracking-[-0.025em] text-[#0d0d0e] mb-2 leading-tight group-hover:text-emerald-700 transition-colors line-clamp-1 min-h-[1.75rem]">
                     {prod.name}
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-2 min-h-[2.5rem]">
                     {prod.description}
                   </p>
 
                   {/* Verified Capabilities */}
-                  <div className="space-y-1.5 mb-5 p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80">
+                  <div className="space-y-1.5 mb-5 p-3.5 bg-slate-50/80 rounded-2xl border border-slate-100 flex-1">
                     {features.slice(0, 3).map((f, i) => (
                       <div key={i} className="flex items-center gap-2 text-[11px] font-medium text-slate-700">
                         <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -329,10 +331,10 @@ export function FeaturedProducts() {
                   </div>
 
                   {/* Price & Guarantee Pill */}
-                  <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between shadow-2xs mb-5">
+                  <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-between shadow-2xs mb-5">
                     <div>
                       <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Starting Price</div>
-                      <div className="text-lg font-black text-[#0d0d0e]">{formatInr(prod.price || 29000)}</div>
+                      <div className="text-lg font-black tracking-[-0.03em] text-[#0d0d0e]">{formatInr(prod.price || 29000)}</div>
                     </div>
                     <div className="text-right">
                       <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Licensing</div>
@@ -344,12 +346,12 @@ export function FeaturedProducts() {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="pt-4 border-t border-slate-200 space-y-2">
+                <div className="pt-4 border-t border-slate-100 space-y-2">
                   {hasValidDemo ? (
                     <button
                       type="button"
                       onClick={() => openQuickView(prod)}
-                      className="w-full py-3 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#0d0d0e] font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                      className="w-full py-3 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#0d0d0e] font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-[0_4px_14px_rgba(16,185,129,0.25)] hover:shadow-[0_6px_20px_rgba(16,185,129,0.35)] flex items-center justify-center gap-2 cursor-pointer min-h-[44px] hover:-translate-y-0.5"
                     >
                       <Eye className="w-4 h-4" />
                       <span>Test-Drive Live Demo</span>
@@ -357,7 +359,7 @@ export function FeaturedProducts() {
                   ) : (
                     <Link
                       href={`/products/${prod.id}`}
-                      className="w-full py-3 px-4 rounded-full bg-slate-900 hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-md flex items-center justify-center gap-2 min-h-[44px]"
+                      className="w-full py-3 px-4 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-md flex items-center justify-center gap-2 min-h-[44px] hover:-translate-y-0.5"
                     >
                       <span>Explore Software Specs</span>
                       <ArrowRight className="w-4 h-4" />
@@ -367,7 +369,7 @@ export function FeaturedProducts() {
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       href={`/products/${prod.id}`}
-                      className="py-2.5 px-3 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center flex items-center justify-center gap-1 min-h-[40px]"
+                      className="py-2.5 px-3 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center flex items-center justify-center gap-1 min-h-[40px] shadow-2xs hover:-translate-y-0.5"
                     >
                       <span>View Plans</span>
                       <ArrowRight className="w-3 h-3" />
@@ -375,7 +377,7 @@ export function FeaturedProducts() {
 
                     <Link
                       href={`/get-quote?product=${encodeURIComponent(prod.name)}`}
-                      className="py-2.5 px-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center truncate min-h-[40px] flex items-center justify-center"
+                      className="py-2.5 px-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center truncate min-h-[40px] flex items-center justify-center hover:-translate-y-0.5"
                     >
                       Request Quote
                     </Link>

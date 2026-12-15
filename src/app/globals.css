@@ -1,15 +1,41 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-studio-bg: #f7f7f5;
-  --color-studio-dark: #0d0d0e;
-  --color-studio-card: #ffffff;
-  --color-studio-border: rgba(0, 0, 0, 0.08);
+:root {
+  --oho-canvas: #08090b;
+  --oho-surface: #111216;
+  --oho-surface-subtle: #161820;
+  --oho-surface-hover: #1c1e28;
+  --oho-border: rgba(255, 255, 255, 0.08);
+  --oho-border-strong: rgba(255, 255, 255, 0.18);
+  --oho-text-primary: #ffffff;
+  --oho-text-secondary: #94a3b8;
+  --oho-accent: #10b981;
+  --oho-accent-foreground: #08090b;
+  --oho-accent-sky: #38bdf8;
+}
 
-  --color-accent-indigo: #4f46e5;
-  --color-accent-sapphire: #2563eb;
-  --color-accent-emerald: #059669;
-  --color-accent-[#e11d48]: #e11d48;
+@theme inline {
+  --color-oho-canvas: #08090b;
+  --color-oho-surface: #111216;
+  --color-oho-surface-subtle: #161820;
+  --color-oho-surface-hover: #1c1e28;
+  --color-oho-border: rgba(255, 255, 255, 0.08);
+  --color-oho-border-strong: rgba(255, 255, 255, 0.18);
+  --color-oho-text-primary: #ffffff;
+  --color-oho-text-secondary: #94a3b8;
+  --color-oho-accent: #10b981;
+  --color-oho-accent-foreground: #08090b;
+  --color-oho-accent-sky: #38bdf8;
+
+  --color-studio-bg: #08090b;
+  --color-studio-dark: #08090b;
+  --color-studio-card: #111216;
+  --color-studio-border: rgba(255, 255, 255, 0.08);
+
+  --color-accent-indigo: #6366f1;
+  --color-accent-sapphire: #38bdf8;
+  --color-accent-emerald: #10b981;
+  --color-accent-[#e11d48]: #f43f5e;
 
   --font-sans: var(--font-inter);
   --font-mono: var(--font-mono);
@@ -58,11 +84,12 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
+    background-color: #08090b;
   }
   body {
-    background-color: #f7f7f5;
-    color: #0d0d0e;
+    background-color: #08090b;
+    color: #f8fafc;
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     letter-spacing: -0.02em;
@@ -71,23 +98,24 @@
   h1, h2, h3, h4, h5, h6 {
     font-weight: 800;
     letter-spacing: -0.04em;
+    color: #ffffff;
   }
   ::selection {
-    background: #0d0d0e;
-    color: #ffffff;
+    background: #10b981;
+    color: #08090b;
   }
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #f7f7f5;
+    background: #08090b;
   }
   ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: #1e222e;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #0d0d0e;
+    background: #334155;
   }
 }
 
@@ -122,28 +150,76 @@
     font-style: italic;
   }
 
-  /* Ultra-Premium White Studio Cards */
+  /* Ultra-Premium Bespoke Studio Cards (Hero Palette Matched) */
   .launch-card {
-    background: #ffffff;
+    background: #111216;
     border-radius: 24px;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    box-shadow: 0 8px 30px -6px rgba(0, 0, 0, 0.04), 0 2px 6px -2px rgba(0, 0, 0, 0.02);
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     position: relative;
     overflow: hidden;
   }
   .launch-card:hover {
-    transform: translateY(-6px) scale(1.008);
-    border-color: rgba(0, 0, 0, 0.22);
-    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.12), 0 8px 24px -6px rgba(0, 0, 0, 0.06);
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  /* Enterprise Layered Depth Surface */
+  .enterprise-surface {
+    background: #111216;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+      0 1px 2px 0 rgba(0, 0, 0, 0.3),
+      0 4px 16px -2px rgba(0, 0, 0, 0.5),
+      0 12px 32px -4px rgba(0, 0, 0, 0.7);
+    border-radius: 28px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .enterprise-surface:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 
+      0 1px 2px 0 rgba(0, 0, 0, 0.4),
+      0 8px 24px -2px rgba(0, 0, 0, 0.6),
+      0 24px 56px -8px rgba(0, 0, 0, 0.85);
+  }
+
+  /* Subtle Ambient Highlight Glow (for high-intent banners & dark cards) */
+  .ambient-highlight {
+    position: relative;
+  }
+  .ambient-highlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.12));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Display Headline Tight Tracking */
+  .display-title {
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  .display-title-tight {
+    letter-spacing: -0.045em;
+    font-weight: 900;
   }
 
   /* Glassmorphic Pills & Badges */
   .glass-pill {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(17, 18, 22, 0.85);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    color: #f8fafc;
   }
 
   .dark-glass-pill {
@@ -155,10 +231,10 @@
 
   /* Section Framing Outer Container */
   .studio-section {
-    background: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.09);
+    background: #0d0e12;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 36px;
-    box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 16px 48px -10px rgba(0, 0, 0, 0.6);
   }
 
   /* ── MICRO-INTERACTION SYSTEM ── */

@@ -44,12 +44,12 @@ export default function AdminAuditLogsPage() {
 
   if (!user || !isAdmin) {
     return (
-      <div className="bg-[#f7f7f5] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
-        <div className="max-w-md mx-auto bg-white border-2 border-slate-300 rounded-[32px] p-8 text-center shadow-sm">
-          <Lock className="w-12 h-12 text-rose-600 mx-auto mb-4" />
-          <h1 className="text-2xl font-black text-[#0d0d0e] mb-2">Access Restricted</h1>
-          <p className="text-xs text-slate-500 mb-6">Administrator or Developer credentials required to access system audit logs.</p>
-          <Link href="/login" className="px-6 py-3 rounded-full bg-[#0d0d0e] text-white text-xs font-bold uppercase tracking-wider inline-block">
+      <div className="bg-[#08090b] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
+        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-[32px] p-8 text-center shadow-2xl">
+          <Lock className="w-12 h-12 text-rose-500 mx-auto mb-4" />
+          <h1 className="text-2xl font-black text-white mb-2">Access Restricted</h1>
+          <p className="text-xs text-slate-400 mb-6">Administrator or Developer credentials required to access system audit logs.</p>
+          <Link href="/login" className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold uppercase tracking-wider inline-block transition-colors">
             Sign In
           </Link>
         </div>
@@ -58,33 +58,33 @@ export default function AdminAuditLogsPage() {
   }
 
   return (
-    <div className="bg-[#f7f7f5] text-[#0d0d0e] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
+    <div className="bg-[#08090b] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
       <main className="max-w-7xl w-full mx-auto" id="audit-logs-main">
         
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Link href="/admin" className="text-xs font-mono font-bold text-sky-600 hover:underline">← Back to Admin Console</Link>
+              <Link href="/admin" className="text-xs font-mono font-bold text-sky-400 hover:underline">← Back to Admin Console</Link>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0d0d0e] flex items-center gap-3">
-              <ShieldAlert className="w-8 h-8 text-sky-600" />
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white flex items-center gap-3">
+              <ShieldAlert className="w-8 h-8 text-sky-400" />
               Security Audit Logs
             </h1>
-            <p className="text-xs font-medium text-slate-600 mt-1">
+            <p className="text-xs font-medium text-slate-400 mt-1">
               Immutable activity trail of user authentication, admin changes, licensing operations, and security events.
             </p>
           </div>
 
-          <div className="text-xs font-mono text-slate-500 font-bold bg-white px-4 py-2 rounded-full border border-slate-300">
+          <div className="text-xs font-mono text-slate-300 font-bold bg-[#111216] px-4 py-2 rounded-full border border-white/10">
             Total Logged Events: {totalElements}
           </div>
         </div>
 
         {/* Filters Bar */}
-        <div className="bg-white border-2 border-slate-300 rounded-[28px] p-4 mb-6 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <div className="bg-[#111216] border border-white/10 rounded-[28px] p-4 mb-6 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
             <input
               type="text"
               placeholder="Search description or email..."
@@ -93,44 +93,44 @@ export default function AdminAuditLogsPage() {
                 setSearch(e.target.value);
                 setPage(0);
               }}
-              className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-full text-xs font-medium focus:outline-none focus:border-sky-600"
+              className="w-full pl-10 pr-4 py-2 bg-[#161820] border border-white/10 rounded-full text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"
             />
           </div>
 
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-slate-500" />
+              <Filter className="w-4 h-4 text-slate-400" />
               <select
                 value={actionFilter}
                 onChange={(e) => {
                   setActionFilter(e.target.value);
                   setPage(0);
                 }}
-                className="bg-slate-50 border border-slate-300 rounded-full px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none"
+                className="bg-[#161820] border border-white/10 rounded-full px-3 py-2 text-xs font-bold text-white focus:outline-none"
               >
-                <option value="">All Actions</option>
-                <option value="USER_REGISTERED">USER_REGISTERED</option>
-                <option value="USER_LOGIN_SUCCESS">USER_LOGIN_SUCCESS</option>
-                <option value="USER_LOGIN_FAILED">USER_LOGIN_FAILED</option>
-                <option value="ACCOUNT_LOCKED">ACCOUNT_LOCKED</option>
-                <option value="PASSWORD_CHANGED">PASSWORD_CHANGED</option>
-                <option value="USER_ROLE_CHANGED">USER_ROLE_CHANGED</option>
-                <option value="USER_STATUS_CHANGED">USER_STATUS_CHANGED</option>
-                <option value="PRODUCT_CREATED">PRODUCT_CREATED</option>
-                <option value="PRODUCT_UPDATED">PRODUCT_UPDATED</option>
-                <option value="LICENSE_REVOKED">LICENSE_REVOKED</option>
-                <option value="LICENSE_SUSPENDED">LICENSE_SUSPENDED</option>
+                <option value="" className="bg-[#161820] text-white">All Actions</option>
+                <option value="USER_REGISTERED" className="bg-[#161820] text-white">USER_REGISTERED</option>
+                <option value="USER_LOGIN_SUCCESS" className="bg-[#161820] text-white">USER_LOGIN_SUCCESS</option>
+                <option value="USER_LOGIN_FAILED" className="bg-[#161820] text-white">USER_LOGIN_FAILED</option>
+                <option value="ACCOUNT_LOCKED" className="bg-[#161820] text-white">ACCOUNT_LOCKED</option>
+                <option value="PASSWORD_CHANGED" className="bg-[#161820] text-white">PASSWORD_CHANGED</option>
+                <option value="USER_ROLE_CHANGED" className="bg-[#161820] text-white">USER_ROLE_CHANGED</option>
+                <option value="USER_STATUS_CHANGED" className="bg-[#161820] text-white">USER_STATUS_CHANGED</option>
+                <option value="PRODUCT_CREATED" className="bg-[#161820] text-white">PRODUCT_CREATED</option>
+                <option value="PRODUCT_UPDATED" className="bg-[#161820] text-white">PRODUCT_UPDATED</option>
+                <option value="LICENSE_REVOKED" className="bg-[#161820] text-white">LICENSE_REVOKED</option>
+                <option value="LICENSE_SUSPENDED" className="bg-[#161820] text-white">LICENSE_SUSPENDED</option>
               </select>
             </div>
           </div>
         </div>
 
         {/* Audit Logs Table */}
-        <div className="bg-white border-2 border-slate-300 rounded-[28px] overflow-hidden shadow-sm">
+        <div className="bg-[#111216] border border-white/10 rounded-[28px] overflow-hidden shadow-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-100 border-b border-slate-200 text-slate-700 uppercase font-mono font-bold">
+                <tr className="bg-[#161820]/80 border-b border-white/10 text-slate-300 uppercase font-mono font-bold">
                   <th className="py-3.5 px-4">Timestamp</th>
                   <th className="py-3.5 px-4">Actor</th>
                   <th className="py-3.5 px-4">Role</th>
@@ -140,10 +140,10 @@ export default function AdminAuditLogsPage() {
                   <th className="py-3.5 px-4">IP Address</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/5">
                 {loading ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-xs font-mono text-slate-400">
+                    <td colSpan={7} className="py-12 text-center text-xs font-mono text-slate-500">
                       Loading security audit trail...
                     </td>
                   </tr>
@@ -155,29 +155,29 @@ export default function AdminAuditLogsPage() {
                   </tr>
                 ) : (
                   logs.map((log) => (
-                    <tr key={log.id} className="hover:bg-slate-50 transition-colors">
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-500 whitespace-nowrap">
+                    <tr key={log.id} className="hover:bg-white/[0.02] transition-colors">
+                      <td className="py-3 px-4 font-mono text-[11px] text-slate-400 whitespace-nowrap">
                         {new Date(log.createdAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'medium' })}
                       </td>
-                      <td className="py-3 px-4 font-bold text-[#0d0d0e]">
+                      <td className="py-3 px-4 font-bold text-white">
                         <div>{log.actorName || 'System'}</div>
                         <div className="text-[10px] font-mono text-slate-400">{log.actorEmail || '—'}</div>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                        <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">
                           {log.actorRole || 'SYSTEM'}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-mono font-bold text-sky-700">
+                      <td className="py-3 px-4 font-mono font-bold text-sky-400">
                         {log.action}
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-600">
+                      <td className="py-3 px-4 font-mono text-[11px] text-slate-300">
                         {log.entityType ? `${log.entityType} #${log.entityId || ''}` : '—'}
                       </td>
-                      <td className="py-3 px-4 text-slate-600 max-w-xs truncate" title={log.description}>
+                      <td className="py-3 px-4 text-slate-300 max-w-xs truncate" title={log.description}>
                         {log.description}
                       </td>
-                      <td className="py-3 px-4 font-mono text-[11px] text-slate-500">
+                      <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
                         {log.ipAddress || '127.0.0.1'}
                       </td>
                     </tr>
@@ -188,22 +188,22 @@ export default function AdminAuditLogsPage() {
           </div>
 
           {/* Pagination Footer */}
-          <div className="p-4 border-t border-slate-200 bg-[#fafafa] flex items-center justify-between text-xs font-mono">
-            <span className="text-slate-500">
+          <div className="p-4 border-t border-white/10 bg-[#161820]/40 flex items-center justify-between text-xs font-mono">
+            <span className="text-slate-400">
               Page {page + 1} of {totalPages}
             </span>
             <div className="flex items-center gap-2">
               <button
                 disabled={page === 0}
                 onClick={() => setPage((p) => Math.max(0, p - 1))}
-                className="px-3 py-1.5 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-40 font-bold flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-full border border-white/10 hover:bg-white/5 disabled:opacity-40 font-bold flex items-center gap-1 cursor-pointer text-slate-300"
               >
                 <ChevronLeft className="w-3.5 h-3.5" /> Prev
               </button>
               <button
                 disabled={page >= totalPages - 1}
                 onClick={() => setPage((p) => p + 1)}
-                className="px-3 py-1.5 rounded-full border border-slate-300 hover:bg-slate-100 disabled:opacity-40 font-bold flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-full border border-white/10 hover:bg-white/5 disabled:opacity-40 font-bold flex items-center gap-1 cursor-pointer text-slate-300"
               >
                 Next <ChevronRight className="w-3.5 h-3.5" />
               </button>

@@ -31,40 +31,40 @@ import { cn } from '@/lib/utils';
 import { AdminCard, AdminBadge, AdminButton, AdminInput, AdminSelect, AdminEmptyState, AdminTableSkeleton } from './AdminUiPrimitives';
 
 const STATUS_BADGES: Record<LeadStatus, { label: string; color: string }> = {
-  NEW: { label: 'NEW', color: 'bg-sky-100 text-sky-800 border-sky-300' },
-  CONTACTED: { label: 'CONTACTED', color: 'bg-blue-100 text-blue-800 border-blue-300' },
-  QUALIFIED: { label: 'QUALIFIED', color: 'bg-purple-100 text-purple-800 border-purple-300' },
-  DEMO_SCHEDULED: { label: 'DEMO SCHEDULED', color: 'bg-indigo-100 text-indigo-800 border-indigo-300' },
-  DEMO_COMPLETED: { label: 'DEMO COMPLETED', color: 'bg-teal-100 text-teal-800 border-teal-300' },
-  QUOTE_SENT: { label: 'QUOTE SENT', color: 'bg-amber-100 text-amber-800 border-amber-300' },
-  NEGOTIATION: { label: 'NEGOTIATION', color: 'bg-orange-100 text-orange-800 border-orange-300' },
-  WON: { label: 'WON', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
-  LOST: { label: 'LOST', color: 'bg-rose-100 text-rose-800 border-rose-300' },
-  FOLLOW_UP: { label: 'FOLLOW UP', color: 'bg-yellow-100 text-yellow-800 border-yellow-300' },
+  NEW: { label: 'NEW', color: 'bg-sky-500/10 text-sky-400 border-sky-500/20' },
+  CONTACTED: { label: 'CONTACTED', color: 'bg-blue-500/10 text-blue-400 border-blue-500/20' },
+  QUALIFIED: { label: 'QUALIFIED', color: 'bg-purple-500/10 text-purple-400 border-purple-500/20' },
+  DEMO_SCHEDULED: { label: 'DEMO SCHEDULED', color: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' },
+  DEMO_COMPLETED: { label: 'DEMO COMPLETED', color: 'bg-teal-500/10 text-teal-400 border-teal-500/20' },
+  QUOTE_SENT: { label: 'QUOTE SENT', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20' },
+  NEGOTIATION: { label: 'NEGOTIATION', color: 'bg-orange-500/10 text-orange-400 border-orange-500/20' },
+  WON: { label: 'WON', color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' },
+  LOST: { label: 'LOST', color: 'bg-rose-500/10 text-rose-400 border-rose-500/20' },
+  FOLLOW_UP: { label: 'FOLLOW UP', color: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20' },
 };
 
 const PRIORITY_BADGES: Record<LeadPriority, { label: string; color: string }> = {
-  LOW: { label: 'LOW', color: 'bg-slate-100 text-slate-700 border-slate-300' },
-  MEDIUM: { label: 'MEDIUM', color: 'bg-blue-50 text-blue-700 border-blue-200' },
-  HIGH: { label: 'HIGH', color: 'bg-amber-50 text-amber-700 border-amber-300' },
-  URGENT: { label: 'URGENT', color: 'bg-rose-100 text-rose-800 border-rose-300 font-bold' },
+  LOW: { label: 'LOW', color: 'bg-white/5 text-slate-400 border-white/10' },
+  MEDIUM: { label: 'MEDIUM', color: 'bg-blue-500/10 text-blue-400 border-blue-500/20' },
+  HIGH: { label: 'HIGH', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20' },
+  URGENT: { label: 'URGENT', color: 'bg-rose-500/10 text-rose-400 border-rose-500/20 font-bold' },
 };
 
 const SOURCE_BADGES: Record<string, { label: string; color: string }> = {
-  FACEBOOK: { label: 'Facebook Ads', color: 'bg-blue-100 text-blue-900 border-blue-300' },
-  INSTAGRAM: { label: 'Instagram Ads', color: 'bg-pink-100 text-pink-900 border-pink-300' },
-  LINKEDIN: { label: 'LinkedIn Lead', color: 'bg-sky-100 text-sky-900 border-sky-300' },
-  GOOGLE_ADS: { label: 'Google Ads', color: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
-  WEBSITE: { label: 'Website', color: 'bg-indigo-100 text-indigo-900 border-indigo-300' },
-  CONTACT_FORM: { label: 'Contact Form', color: 'bg-slate-100 text-slate-800 border-slate-300' },
-  QUOTE_REQUEST: { label: 'Quote Request', color: 'bg-amber-100 text-amber-800 border-amber-300' },
-  DEMO_REQUEST: { label: 'Demo Request', color: 'bg-purple-100 text-purple-800 border-purple-300' },
-  WEBSITE_PRODUCT: { label: 'Product Enquiry', color: 'bg-teal-100 text-teal-800 border-teal-300' },
-  WHATSAPP: { label: 'WhatsApp', color: 'bg-green-100 text-green-900 border-green-300' },
-  REFERRAL: { label: 'Referral', color: 'bg-violet-100 text-violet-900 border-violet-300' },
-  PARTNER: { label: 'Partner', color: 'bg-orange-100 text-orange-900 border-orange-300' },
-  MANUAL: { label: 'Manual Entry', color: 'bg-gray-100 text-gray-800 border-gray-300' },
-  OTHER: { label: 'Other', color: 'bg-gray-100 text-gray-800 border-gray-300' },
+  FACEBOOK: { label: 'Facebook Ads', color: 'bg-blue-500/10 text-blue-300 border-blue-500/20' },
+  INSTAGRAM: { label: 'Instagram Ads', color: 'bg-pink-500/10 text-pink-300 border-pink-500/20' },
+  LINKEDIN: { label: 'LinkedIn Lead', color: 'bg-sky-500/10 text-sky-300 border-sky-500/20' },
+  GOOGLE_ADS: { label: 'Google Ads', color: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20' },
+  WEBSITE: { label: 'Website', color: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20' },
+  CONTACT_FORM: { label: 'Contact Form', color: 'bg-white/5 text-slate-300 border-white/10' },
+  QUOTE_REQUEST: { label: 'Quote Request', color: 'bg-amber-500/10 text-amber-300 border-amber-500/20' },
+  DEMO_REQUEST: { label: 'Demo Request', color: 'bg-purple-500/10 text-purple-300 border-purple-500/20' },
+  WEBSITE_PRODUCT: { label: 'Product Enquiry', color: 'bg-teal-500/10 text-teal-300 border-teal-500/20' },
+  WHATSAPP: { label: 'WhatsApp', color: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20' },
+  REFERRAL: { label: 'Referral', color: 'bg-violet-500/10 text-violet-300 border-violet-500/20' },
+  PARTNER: { label: 'Partner', color: 'bg-orange-500/10 text-orange-300 border-orange-500/20' },
+  MANUAL: { label: 'Manual Entry', color: 'bg-white/5 text-slate-400 border-white/10' },
+  OTHER: { label: 'Other', color: 'bg-white/5 text-slate-400 border-white/10' },
 };
 
 export interface AdminCrmViewProps {
@@ -609,16 +609,16 @@ export function AdminCrmView({
 
         {/* View Switcher Controls */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-          <div className="bg-slate-100 p-1 rounded-xl flex items-center gap-1 border border-slate-200/80">
+          <div className="bg-[#161820] p-1 rounded-xl flex items-center gap-1 border border-white/10">
             <button
               type="button"
               onClick={() => setViewMode('pipeline')}
               className={cn(
                 "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer",
-                viewMode === 'pipeline' ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                viewMode === 'pipeline' ? "bg-white/10 text-white shadow-xs font-bold" : "text-slate-400 hover:text-white"
               )}
             >
-              <Kanban className="w-3.5 h-3.5 text-indigo-600" />
+              <Kanban className="w-3.5 h-3.5 text-indigo-400" />
               Pipeline
             </button>
             <button
@@ -626,10 +626,10 @@ export function AdminCrmView({
               onClick={() => setViewMode('table')}
               className={cn(
                 "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer",
-                viewMode === 'table' ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                viewMode === 'table' ? "bg-white/10 text-white shadow-xs font-bold" : "text-slate-400 hover:text-white"
               )}
             >
-              <List className="w-3.5 h-3.5 text-blue-600" />
+              <List className="w-3.5 h-3.5 text-blue-400" />
               Leads Table
             </button>
             <button
@@ -637,10 +637,10 @@ export function AdminCrmView({
               onClick={() => setViewMode('followups')}
               className={cn(
                 "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer",
-                viewMode === 'followups' ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                viewMode === 'followups' ? "bg-white/10 text-white shadow-xs font-bold" : "text-slate-400 hover:text-white"
               )}
             >
-              <Clock className="w-3.5 h-3.5 text-amber-600" />
+              <Clock className="w-3.5 h-3.5 text-amber-400" />
               Follow-ups
             </button>
             <button
@@ -648,10 +648,10 @@ export function AdminCrmView({
               onClick={() => setViewMode('customers')}
               className={cn(
                 "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer",
-                viewMode === 'customers' ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                viewMode === 'customers' ? "bg-white/10 text-white shadow-xs font-bold" : "text-slate-400 hover:text-white"
               )}
             >
-              <UserCheck className="w-3.5 h-3.5 text-teal-600" />
+              <UserCheck className="w-3.5 h-3.5 text-teal-400" />
               Customer 360
             </button>
             <button
@@ -659,10 +659,10 @@ export function AdminCrmView({
               onClick={() => setViewMode('analytics')}
               className={cn(
                 "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer",
-                viewMode === 'analytics' ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
+                viewMode === 'analytics' ? "bg-white/10 text-white shadow-xs font-bold" : "text-slate-400 hover:text-white"
               )}
             >
-              <BarChart3 className="w-3.5 h-3.5 text-purple-600" />
+              <BarChart3 className="w-3.5 h-3.5 text-purple-400" />
               Analytics
             </button>
           </div>
@@ -699,30 +699,30 @@ export function AdminCrmView({
             {pipelineStages.map((stg) => (
               <div
                 key={stg.status}
-                className="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 flex flex-col min-w-[260px] shadow-2xs"
+                className="bg-[#111216] border border-white/10 rounded-2xl p-4 flex flex-col min-w-[260px] shadow-2xl"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-3">
+                <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
                   <div className="flex items-center gap-2">
-                    <span className="font-black text-xs text-slate-900 tracking-tight">{stg.stageName}</span>
-                    <span className="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold text-slate-600">
+                    <span className="font-black text-xs text-white tracking-tight">{stg.stageName}</span>
+                    <span className="px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-bold text-slate-300">
                       {stg.count}
                     </span>
                   </div>
-                  <span className="text-[11px] font-bold text-slate-700">₹{(stg.totalValue || 0).toLocaleString('en-IN')}</span>
+                  <span className="text-[11px] font-bold text-emerald-400">₹{(stg.totalValue || 0).toLocaleString('en-IN')}</span>
                 </div>
 
-                <div className="space-y-3 flex-1 overflow-y-auto max-h-[600px] pr-1">
+                <div className="space-y-3 flex-1 overflow-y-auto max-h-[600px] pr-1 scrollbar-thin scrollbar-thumb-white/10">
                   {stg.leads.length === 0 ? (
-                    <div className="text-center py-8 text-slate-400 text-xs italic font-mono">No deals in stage</div>
+                    <div className="text-center py-8 text-slate-500 text-xs italic font-mono">No deals in stage</div>
                   ) : (
                     stg.leads.map((ld) => (
                       <div
                         key={ld.id}
                         onClick={() => handleOpenLeadModal(ld)}
-                        className="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-slate-900 hover:shadow-xs transition-all cursor-pointer space-y-2 group"
+                        className="p-3.5 rounded-xl bg-[#161820] border border-white/10 hover:border-emerald-500/50 hover:shadow-xs transition-all cursor-pointer space-y-2 group"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="font-bold text-xs text-slate-900 group-hover:text-blue-600 transition-colors">
+                          <span className="font-bold text-xs text-white group-hover:text-emerald-400 transition-colors">
                             {ld.firstName} {ld.lastName || ''}
                           </span>
                           <span className={cn("text-[9px] px-1.5 py-0.5 rounded font-bold uppercase", PRIORITY_BADGES[ld.priority]?.color)}>
@@ -731,15 +731,15 @@ export function AdminCrmView({
                         </div>
 
                         {ld.companyName && (
-                          <p className="text-[11px] text-slate-600 flex items-center gap-1 truncate">
-                            <Building className="w-3 h-3 text-slate-400 shrink-0" />
+                          <p className="text-[11px] text-slate-400 flex items-center gap-1 truncate">
+                            <Building className="w-3 h-3 text-slate-500 shrink-0" />
                             {ld.companyName}
                           </p>
                         )}
 
-                        <div className="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
-                          <span className="font-bold text-emerald-700">₹{(ld.estimatedValue || 0).toLocaleString('en-IN')}</span>
-                          <span className="text-[10px] text-slate-400 font-mono">#{ld.id}</span>
+                        <div className="flex items-center justify-between text-[11px] pt-1 border-t border-white/10">
+                          <span className="font-bold text-emerald-400">₹{(ld.estimatedValue || 0).toLocaleString('en-IN')}</span>
+                          <span className="text-[10px] text-slate-500 font-mono">#{ld.id}</span>
                         </div>
                       </div>
                     ))
@@ -776,16 +776,16 @@ export function AdminCrmView({
                     setStatusFilter(e.target.value);
                     setPage(0);
                   }}
-                  className="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl text-slate-700"
+                  className="px-3 py-2 text-xs bg-[#161820] border border-white/10 rounded-xl text-white"
                 >
-                  <option value="ALL">All Statuses</option>
-                  <option value="NEW">New</option>
-                  <option value="CONTACTED">Contacted</option>
-                  <option value="QUALIFIED">Qualified</option>
-                  <option value="DEMO_SCHEDULED">Demo Scheduled</option>
-                  <option value="QUOTE_SENT">Quote Sent</option>
-                  <option value="WON">Closed Won</option>
-                  <option value="LOST">Lost</option>
+                  <option value="ALL" className="bg-[#161820] text-white">All Statuses</option>
+                  <option value="NEW" className="bg-[#161820] text-white">New</option>
+                  <option value="CONTACTED" className="bg-[#161820] text-white">Contacted</option>
+                  <option value="QUALIFIED" className="bg-[#161820] text-white">Qualified</option>
+                  <option value="DEMO_SCHEDULED" className="bg-[#161820] text-white">Demo Scheduled</option>
+                  <option value="QUOTE_SENT" className="bg-[#161820] text-white">Quote Sent</option>
+                  <option value="WON" className="bg-[#161820] text-white">Closed Won</option>
+                  <option value="LOST" className="bg-[#161820] text-white">Lost</option>
                 </select>
 
                 <select
@@ -794,13 +794,13 @@ export function AdminCrmView({
                     setPriorityFilter(e.target.value);
                     setPage(0);
                   }}
-                  className="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl text-slate-700"
+                  className="px-3 py-2 text-xs bg-[#161820] border border-white/10 rounded-xl text-white"
                 >
-                  <option value="ALL">All Priorities</option>
-                  <option value="LOW">Low</option>
-                  <option value="MEDIUM">Medium</option>
-                  <option value="HIGH">High</option>
-                  <option value="URGENT">Urgent</option>
+                  <option value="ALL" className="bg-[#161820] text-white">All Priorities</option>
+                  <option value="LOW" className="bg-[#161820] text-white">Low</option>
+                  <option value="MEDIUM" className="bg-[#161820] text-white">Medium</option>
+                  <option value="HIGH" className="bg-[#161820] text-white">High</option>
+                  <option value="URGENT" className="bg-[#161820] text-white">Urgent</option>
                 </select>
 
                 <select
@@ -809,16 +809,16 @@ export function AdminCrmView({
                     setSourceFilter(e.target.value);
                     setPage(0);
                   }}
-                  className="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl text-slate-700"
+                  className="px-3 py-2 text-xs bg-[#161820] border border-white/10 rounded-xl text-white"
                 >
-                  <option value="ALL">All Sources</option>
-                  <option value="WEBSITE">Website</option>
-                  <option value="GOOGLE_ADS">Google Ads</option>
-                  <option value="LINKEDIN">LinkedIn</option>
-                  <option value="FACEBOOK">Facebook</option>
-                  <option value="WHATSAPP">WhatsApp</option>
-                  <option value="REFERRAL">Referral</option>
-                  <option value="MANUAL">Manual</option>
+                  <option value="ALL" className="bg-[#161820] text-white">All Sources</option>
+                  <option value="WEBSITE" className="bg-[#161820] text-white">Website</option>
+                  <option value="GOOGLE_ADS" className="bg-[#161820] text-white">Google Ads</option>
+                  <option value="LINKEDIN" className="bg-[#161820] text-white">LinkedIn</option>
+                  <option value="FACEBOOK" className="bg-[#161820] text-white">Facebook</option>
+                  <option value="WHATSAPP" className="bg-[#161820] text-white">WhatsApp</option>
+                  <option value="REFERRAL" className="bg-[#161820] text-white">Referral</option>
+                  <option value="MANUAL" className="bg-[#161820] text-white">Manual</option>
                 </select>
 
                 <AdminButton
@@ -834,11 +834,11 @@ export function AdminCrmView({
           </AdminCard>
 
           {/* Table */}
-          <div className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs">
+          <div className="bg-[#111216] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200/80 bg-slate-50/60 font-mono text-slate-500 text-[11px] uppercase tracking-wider">
+                  <tr className="border-b border-white/10 bg-[#161820] font-mono text-slate-400 text-[11px] uppercase tracking-wider">
                     <th className="py-3 px-4 font-bold">Lead ID &amp; Contact</th>
                     <th className="py-3 px-4 font-bold">Company / Product</th>
                     <th className="py-3 px-4 font-bold">Source</th>
@@ -848,7 +848,7 @@ export function AdminCrmView({
                     <th className="py-3 px-4 font-bold text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-white/5">
                   {loading ? (
                     <tr>
                       <td colSpan={7} className="py-8 text-center text-slate-400">
@@ -864,24 +864,24 @@ export function AdminCrmView({
                     </tr>
                   ) : (
                     leads.map((ld) => (
-                      <tr key={ld.id} className="hover:bg-slate-50/70 transition-colors">
+                      <tr key={ld.id} className="hover:bg-white/[0.02] transition-colors">
                         <td className="py-3.5 px-4">
                           <button
                             type="button"
                             onClick={() => handleOpenLeadModal(ld)}
-                            className="font-bold text-slate-900 hover:text-blue-600 transition-colors text-left"
+                            className="font-bold text-white hover:text-emerald-400 transition-colors text-left"
                           >
                             #{ld.id} — {ld.firstName} {ld.lastName || ''}
                           </button>
-                          <p className="text-[11px] text-slate-500 font-mono mt-0.5">{ld.email}</p>
-                          {ld.phone && <p className="text-[10px] text-slate-400 font-mono">{ld.phone}</p>}
+                          <p className="text-[11px] text-slate-400 font-mono mt-0.5">{ld.email}</p>
+                          {ld.phone && <p className="text-[10px] text-slate-500 font-mono">{ld.phone}</p>}
                         </td>
                         <td className="py-3.5 px-4">
-                          <p className="font-bold text-slate-800">{ld.companyName || 'Individual'}</p>
-                          <p className="text-[11px] text-slate-500 truncate max-w-[180px]">{ld.interestedProduct || 'General Enquiry'}</p>
+                          <p className="font-bold text-white">{ld.companyName || 'Individual'}</p>
+                          <p className="text-[11px] text-slate-400 truncate max-w-[180px]">{ld.interestedProduct || 'General Enquiry'}</p>
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className={cn("px-2 py-0.5 rounded text-[10px] font-bold border", SOURCE_BADGES[ld.source]?.color || "bg-slate-100 text-slate-700")}>
+                          <span className={cn("px-2 py-0.5 rounded text-[10px] font-bold border", SOURCE_BADGES[ld.source]?.color || "bg-white/5 text-slate-300 border-white/10")}>
                             {SOURCE_BADGES[ld.source]?.label || ld.source}
                           </span>
                         </td>
@@ -890,22 +890,22 @@ export function AdminCrmView({
                             {ld.priority}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-slate-900">
+                        <td className="py-3.5 px-4 font-bold text-white font-mono">
                           ₹{(ld.estimatedValue || 0).toLocaleString('en-IN')}
                         </td>
                         <td className="py-3.5 px-4">
                           <select
                             value={ld.status}
                             onChange={(e) => handleUpdateStatus(ld.id, e.target.value as LeadStatus)}
-                            className="text-xs px-2 py-1 rounded-lg border border-slate-200 bg-white font-bold"
+                            className="text-xs px-2 py-1 rounded-lg border border-white/10 bg-[#161820] text-white font-bold"
                           >
-                            <option value="NEW">NEW</option>
-                            <option value="CONTACTED">CONTACTED</option>
-                            <option value="QUALIFIED">QUALIFIED</option>
-                            <option value="DEMO_SCHEDULED">DEMO SCHEDULED</option>
-                            <option value="QUOTE_SENT">QUOTE SENT</option>
-                            <option value="WON">WON</option>
-                            <option value="LOST">LOST</option>
+                            <option value="NEW" className="bg-[#161820] text-white">NEW</option>
+                            <option value="CONTACTED" className="bg-[#161820] text-white">CONTACTED</option>
+                            <option value="QUALIFIED" className="bg-[#161820] text-white">QUALIFIED</option>
+                            <option value="DEMO_SCHEDULED" className="bg-[#161820] text-white">DEMO SCHEDULED</option>
+                            <option value="QUOTE_SENT" className="bg-[#161820] text-white">QUOTE SENT</option>
+                            <option value="WON" className="bg-[#161820] text-white">WON</option>
+                            <option value="LOST" className="bg-[#161820] text-white">LOST</option>
                           </select>
                         </td>
                         <td className="py-3.5 px-4 text-right">
@@ -1157,18 +1157,18 @@ export function AdminCrmView({
 
       {/* LEAD DETAILS & ACTIVITY DRAWER / MODAL */}
       {selectedLeadModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#111216] text-white border border-white/10 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
             <button
               type="button"
               onClick={() => setSelectedLeadModal(null)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-full hover:bg-white/10 text-slate-400 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white/5 text-slate-300">
                 LEAD #{selectedLeadModal.id}
               </span>
               <span className={cn("text-[10px] font-bold px-2 py-0.5 rounded", STATUS_BADGES[selectedLeadModal.status]?.color)}>
@@ -1392,12 +1392,12 @@ export function AdminCrmView({
 
       {/* CUSTOMER 360 MODAL */}
       {selectedCustomer360 && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative text-xs">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#111216] text-white border border-white/10 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative text-xs">
             <button
               type="button"
               onClick={() => setSelectedCustomer360(null)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-full hover:bg-white/10 text-slate-400 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1460,27 +1460,27 @@ export function AdminCrmView({
 
       {/* MATCH & CONVERSION MODAL */}
       {isMatchModalOpen && customerMatchResult && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative text-xs">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#111216] text-white border border-white/10 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative text-xs">
             <button
               type="button"
               onClick={() => setIsMatchModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-full hover:bg-white/10 text-slate-400 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-bold text-slate-900 mb-1">Customer Match &amp; Conversion</h3>
-            <p className="text-slate-500 text-[11px] mb-4">Lead #{customerMatchResult.leadId} ({customerMatchResult.lead.email})</p>
+            <h3 className="text-lg font-bold text-white mb-1">Customer Match &amp; Conversion</h3>
+            <p className="text-slate-400 text-[11px] mb-4">Lead #{customerMatchResult.leadId} ({customerMatchResult.lead.email})</p>
 
             {customerMatchResult.hasExactMatch && customerMatchResult.matchedUser ? (
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl space-y-2 mb-4">
-                <div className="flex items-center gap-1.5 font-bold text-emerald-900">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl space-y-2 mb-4">
+                <div className="flex items-center gap-1.5 font-bold text-emerald-400">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Existing Account Match Found! ({customerMatchResult.matchReason})
                 </div>
-                <p className="text-slate-700">User: <strong>{customerMatchResult.matchedUser.name}</strong> ({customerMatchResult.matchedUser.email})</p>
-                <p className="text-[11px] text-slate-500">Linking this lead preserves customer transaction history without generating duplicate user profiles.</p>
+                <p className="text-slate-200">User: <strong>{customerMatchResult.matchedUser.name}</strong> ({customerMatchResult.matchedUser.email})</p>
+                <p className="text-[11px] text-slate-400">Linking this lead preserves customer transaction history without generating duplicate user profiles.</p>
                 <AdminButton
                   variant="primary"
                   size="sm"
@@ -1491,9 +1491,9 @@ export function AdminCrmView({
                 </AdminButton>
               </div>
             ) : (
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2 mb-4">
-                <p className="font-bold text-slate-800">No Existing Customer Profile</p>
-                <p className="text-slate-600 text-[11px]">Converting this lead will initialize a secure customer account with role <strong>ROLE_CUSTOMER</strong>.</p>
+              <div className="p-4 bg-[#161820] border border-white/10 rounded-2xl space-y-2 mb-4">
+                <p className="font-bold text-white">No Existing Customer Profile</p>
+                <p className="text-slate-400 text-[11px]">Converting this lead will initialize a secure customer account with role <strong>ROLE_CUSTOMER</strong>.</p>
                 <AdminButton
                   variant="primary"
                   size="sm"
@@ -1516,20 +1516,20 @@ export function AdminCrmView({
 
       {/* CREATE LEAD MODAL */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveCreate}
-            className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative text-xs space-y-3"
+            className="bg-[#111216] text-white border border-white/10 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative text-xs space-y-3"
           >
             <button
               type="button"
               onClick={() => setIsCreateModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-full hover:bg-white/10 text-slate-400 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-bold text-slate-900">Create New CRM Lead</h3>
+            <h3 className="text-lg font-bold text-white">Create New CRM Lead</h3>
 
             <div className="grid grid-cols-2 gap-2">
               <AdminInput

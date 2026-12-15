@@ -29,6 +29,8 @@ import { formatInr } from '@/utils/cartUtils';
 import { ProductTechnicalTabs } from '@/components/products/ProductTechnicalTabs';
 import { ProductEngineeringCallout } from '@/components/products/ProductEngineeringCallout';
 import { ProductPurchaseSuccessSection } from '@/components/products/ProductPurchaseSuccessSection';
+import { StickyContextualCTA } from '@/components/ui/StickyContextualCTA';
+import { siteConfig } from '@/config/site';
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -53,7 +55,7 @@ export default function ProductDetailPage() {
   const amountSectionRef = React.useRef<HTMLDivElement>(null);
   const [demoCustomerName, setDemoCustomerName] = React.useState('Demo Customer');
   const [demoCustomerEmail, setDemoCustomerEmail] = React.useState('customer@demo.ohotechn.com');
-  const [demoContactPhone, setDemoContactPhone] = React.useState('+91 76840 54872');
+  const [demoContactPhone, setDemoContactPhone] = React.useState(siteConfig.contact.phone);
   const [demoShippingAddress, setDemoShippingAddress] = React.useState('Demo Software Hub, Block 4, Tech Enclave, Bhubaneswar, Odisha - 751024');
   const [paymentMethod, setPaymentMethod] = React.useState<'DEMO' | 'UPI' | 'RAZORPAY'>('DEMO');
 
@@ -365,31 +367,31 @@ export default function ProductDetailPage() {
 
 
   return (
-    <div className="bg-[#f7f7f5] text-[#0d0d0e] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
+    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
       <main className="max-w-6xl w-full mx-auto" id="product-detail-main">
         
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
-          <Link href="/products" className="hover:text-sky-600 flex items-center gap-1">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-6">
+          <Link href="/products" className="hover:text-emerald-400 flex items-center gap-1 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" />
             Products
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-          <span className="text-slate-800 font-bold truncate max-w-xs">{product?.name || 'Product Details'}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+          <span className="text-white font-bold truncate max-w-xs">{product?.name || 'Product Details'}</span>
         </div>
 
         {loading ? (
-          <div className="bg-white border-2 border-slate-300 rounded-[32px] p-8 sm:p-12 animate-pulse space-y-6">
-            <div className="h-8 bg-slate-100 rounded-xl w-1/3" />
-            <div className="h-12 bg-slate-100 rounded-xl w-2/3" />
-            <div className="h-32 bg-slate-50 rounded-2xl border border-slate-100" />
+          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-8 sm:p-12 animate-pulse space-y-6">
+            <div className="h-8 bg-white/5 rounded-xl w-1/3" />
+            <div className="h-12 bg-white/5 rounded-xl w-2/3" />
+            <div className="h-32 bg-white/5 rounded-2xl border border-white/10" />
           </div>
         ) : error || !product ? (
-          <div className="bg-white border-2 border-slate-300 rounded-[32px] p-12 text-center my-8">
+          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-12 text-center my-8 shadow-2xl">
             <AlertCircle className="w-12 h-12 text-rose-500 mx-auto mb-4" />
-            <h2 className="text-xl font-extrabold text-[#0d0d0e] mb-2">Product Not Found</h2>
-            <p className="text-xs text-slate-500 max-w-md mx-auto mb-6">{error || 'The requested product could not be located.'}</p>
-            <Link href="/products" className="px-6 py-3 rounded-full bg-[#0d0d0e] text-white text-xs font-bold uppercase tracking-wider inline-block">
+            <h2 className="text-xl font-extrabold text-white mb-2">Product Not Found</h2>
+            <p className="text-xs text-slate-400 max-w-md mx-auto mb-6">{error || 'The requested product could not be located.'}</p>
+            <Link href="/products" className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#08090b] text-xs font-bold uppercase tracking-wider inline-block transition-colors">
               Back to Catalog
             </Link>
           </div>
@@ -397,56 +399,56 @@ export default function ProductDetailPage() {
           <div className="space-y-8">
             
             {/* Main Product Header Card */}
-            <div className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-8 sm:p-12 shadow-sm">
+            <div className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-8 sm:p-12 shadow-2xl">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                 
                 {/* Left Column: Info */}
                 <div className="lg:col-span-7 space-y-6">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <span className="inline-block text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 uppercase tracking-wider">
+                      <span className="inline-block text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase tracking-wider">
                         {product.serviceType || product.categoryName || 'Enterprise Software'}
                       </span>
                       {matchedDemo && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                           Live Demo Available
                         </span>
                       )}
                     </div>
 
-                    <h1 className="text-3xl sm:text-4xl font-black text-[#0d0d0e] tracking-tight mb-4">
+                    <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-4">
                       {product.name}
                     </h1>
-                    <p className="text-sm text-slate-600 leading-relaxed font-normal">
+                    <p className="text-sm text-slate-300 leading-relaxed font-normal">
                       {product.description}
                     </p>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                    <div className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">Turnkey Software Capabilities</div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-slate-700">
+                  <div className="p-5 rounded-2xl bg-[#161820] border border-white/10 space-y-3">
+                    <div className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">Turnkey Software Capabilities</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-slate-300">
                       <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>Cryptographic Key Licensing (`OHO-XXXX`)</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>Hardware ID Device Activation</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>Multi-Platform Installers (Win/Mac/Linux)</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>24/7 Priority SLA &amp; Support</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-500">
-                    <div className="flex items-center gap-1.5 text-emerald-600 font-bold">
+                  <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
+                    <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
                       <ShieldCheck className="w-4 h-4" /> Verified Quality Guarantee
                     </div>
                     <div>• SKU: PROD-0{product.id}</div>
@@ -456,7 +458,7 @@ export default function ProductDetailPage() {
                       <button
                         type="button"
                         onClick={handleOpenLiveDemo}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-white hover:bg-sky-600 text-xs font-mono font-bold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white hover:bg-emerald-500 hover:text-[#08090b] text-xs font-mono font-bold transition-colors cursor-pointer border border-white/10"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Test-Drive Live Demo</span>
@@ -466,37 +468,37 @@ export default function ProductDetailPage() {
                 </div>
 
                 {/* Right Column: Active Selected Plan Summary */}
-                <div className="lg:col-span-5 bg-[#fafafa] border-2 border-slate-200 rounded-[32px] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div className="lg:col-span-5 bg-[#161820] border border-white/10 rounded-[32px] p-6 sm:p-8 flex flex-col justify-between space-y-6">
                   <div>
                     <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider mb-1">
                       Selected Plan ({selectedPlan?.name || 'Base License'})
                     </div>
-                    <div className="text-3xl font-black text-[#0d0d0e] mb-1">
+                    <div className="text-3xl font-black text-white mb-1">
                       {selectedPlan?.billingType === 'FREE_TRIAL' ? 'FREE' : priceFormatted}
                     </div>
-                    <div className="text-xs text-slate-500 font-medium">
+                    <div className="text-xs text-slate-400 font-medium">
                       {selectedPlan?.description || 'Includes cloud license, automated updates & standard support.'}
                     </div>
 
                     {/* Quantity Selector for Paid Plans */}
                     {selectedPlan?.billingType !== 'FREE_TRIAL' && selectedPlan?.billingType !== 'ENTERPRISE' && (
-                      <div className="mt-6 pt-6 border-t border-slate-200">
-                        <label className="block text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-3">
+                      <div className="mt-6 pt-6 border-t border-white/10">
+                        <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-3">
                           Quantity / Licenses
                         </label>
                         <div className="flex items-center gap-3">
                           <button
                             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                            className="w-10 h-10 rounded-2xl bg-white border border-slate-300 flex items-center justify-center font-bold text-slate-700 hover:border-slate-400"
+                            className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center font-bold text-white hover:bg-white/10 transition-colors"
                           >
                             <Minus className="w-4 h-4" />
                           </button>
-                          <span className="w-12 text-center text-base font-extrabold text-[#0d0d0e]">
+                          <span className="w-12 text-center text-base font-extrabold text-white">
                             {quantity}
                           </span>
                           <button
                             onClick={() => setQuantity((q) => q + 1)}
-                            className="w-10 h-10 rounded-2xl bg-white border border-slate-300 flex items-center justify-center font-bold text-slate-700 hover:border-slate-400"
+                            className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center font-bold text-white hover:bg-white/10 transition-colors"
                           >
                             <Plus className="w-4 h-4" />
                           </button>
@@ -506,12 +508,12 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Actions based on selected plan */}
-                  <div className="space-y-3 pt-6 border-t border-slate-200">
+                  <div className="space-y-3 pt-6 border-t border-white/10">
                     {selectedPlan?.billingType === 'FREE_TRIAL' ? (
                       <button
                         onClick={handleStartFreeTrial}
                         disabled={isProcessingTrial}
-                        className="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                        className="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                       >
                         <Sparkles className="w-4 h-4" />
                         <span>{isProcessingTrial ? 'Activating Trial...' : 'Start Free Trial Now'}</span>
@@ -519,7 +521,7 @@ export default function ProductDetailPage() {
                     ) : selectedPlan?.billingType === 'ENTERPRISE' ? (
                       <Link
                         href="/contact"
-                        className="w-full py-4 px-6 rounded-2xl bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 text-center block"
+                        className="w-full py-4 px-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 text-center block"
                       >
                         <PhoneCall className="w-4 h-4" />
                         <span>Contact Enterprise Sales</span>
@@ -529,7 +531,7 @@ export default function ProductDetailPage() {
                         <button
                           onClick={handleAddToCart}
                           disabled={cartLoading}
-                          className="w-full py-3.5 px-6 rounded-2xl bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                          className="w-full py-3.5 px-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                           <ShoppingBag className="w-4 h-4" />
                           <span>Add Plan to Cart</span>
@@ -537,7 +539,7 @@ export default function ProductDetailPage() {
                         <button
                           onClick={() => handleBuyNow()}
                           disabled={cartLoading}
-                          className="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                          className="w-full py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-extrabold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                           <Zap className="w-4 h-4" />
                           <span>Buy Now in ₹ INR</span>
@@ -551,66 +553,66 @@ export default function ProductDetailPage() {
             </div>
 
             {/* SELECT PLAN SECTION */}
-            <div className="bg-white border-2 border-slate-300 rounded-[32px] p-6 sm:p-10 shadow-sm space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
+            <div className="bg-[#111216] border border-white/10 rounded-[32px] p-6 sm:p-10 shadow-2xl space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-2">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sky-600 uppercase tracking-wider mb-1">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider mb-1">
                     <Sparkles className="w-3.5 h-3.5" /> SELECT YOUR PREFERRED PLAN
                   </div>
-                  <h2 className="text-2xl font-black text-[#0d0d0e]">Available Product &amp; License Plans</h2>
+                  <h2 className="text-2xl font-black text-white">Available Product &amp; License Plans</h2>
                 </div>
-                <p className="text-xs text-slate-500 font-mono">Choose a trial, subscription, or perpetual lifetime license.</p>
+                <p className="text-xs text-slate-400 font-mono">Choose a trial, subscription, or perpetual lifetime license.</p>
               </div>
 
               {plans.length === 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {/* Standard Commercial Perpetual License */}
-                  <div className="md:col-span-2 p-6 sm:p-8 rounded-[28px] border-2 border-slate-200 bg-[#fafafa] flex flex-col justify-between">
+                  <div className="md:col-span-2 p-6 sm:p-8 rounded-[28px] border border-white/10 bg-[#161820] flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">
                           Commercial Perpetual License
                         </span>
-                        <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500 text-white uppercase tracking-wider">
+                        <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500 text-[#08090b] font-bold uppercase tracking-wider">
                           Full Package
                         </span>
                       </div>
-                      <h3 className="text-xl font-black text-[#0d0d0e] mb-2">{product.name} — Full Ownership</h3>
-                      <p className="text-xs text-slate-600 leading-relaxed mb-6">
+                      <h3 className="text-xl font-black text-white mb-2">{product.name} — Full Ownership</h3>
+                      <p className="text-xs text-slate-300 leading-relaxed mb-6">
                         Complete turnkey software license delivered with production source code access, automated database migration scripts, single-tenant cloud deployment support, and 12-month SLA maintenance.
                       </p>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-medium text-slate-700 mb-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-medium text-slate-300 mb-6">
                         <div className="flex items-center gap-2">
-                          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                           <span>Lifetime perpetual usage rights</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                           <span>Complete backend &amp; frontend source code</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                           <span>Automated Docker &amp; Cloud scripts</span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                           <span>Priority technical support &amp; updates</span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
                         <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">One-time Investment</div>
-                        <div className="text-2xl font-black text-[#0d0d0e]">
+                        <div className="text-2xl font-black text-white">
                           {formatInr(product.price || 35000)}
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleBuyNow()}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold font-mono uppercase tracking-wider shadow-sm cursor-pointer transition-colors"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#08090b] text-xs font-bold font-mono uppercase tracking-wider shadow-sm cursor-pointer transition-colors"
                       >
                         <Zap className="w-4 h-4" />
                         <span>Purchase Now (₹ INR)</span>
@@ -619,21 +621,21 @@ export default function ProductDetailPage() {
                   </div>
 
                   {/* Enterprise Customization & SLA Option */}
-                  <div className="p-6 rounded-[28px] border-2 border-slate-200 bg-white flex flex-col justify-between">
+                  <div className="p-6 rounded-[28px] border border-white/10 bg-[#161820] flex flex-col justify-between">
                     <div>
-                      <div className="text-xs font-mono font-bold uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-full border border-purple-200 inline-block mb-3">
+                      <div className="text-xs font-mono font-bold uppercase tracking-wider text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20 inline-block mb-3">
                         Enterprise Customization
                       </div>
-                      <h4 className="text-base font-extrabold text-[#0d0d0e] mb-2">Need Custom Features or Dedicated Hosting?</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed mb-4">
+                      <h4 className="text-base font-extrabold text-white mb-2">Need Custom Features or Dedicated Hosting?</h4>
+                      <p className="text-xs text-slate-300 leading-relaxed mb-4">
                         We provide custom branding, third-party API integrations, dedicated VPS orchestration, and tailored SLA agreements for enterprise teams.
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100">
+                    <div className="pt-4 border-t border-white/10">
                       <Link
                         href={`/get-quote?product=${encodeURIComponent(product.name)}`}
-                        className="w-full py-3 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition-colors text-center flex items-center justify-center gap-1.5 shadow-sm block"
+                        className="w-full py-3 rounded-full bg-white/5 hover:bg-white/10 text-white font-mono font-bold text-xs uppercase tracking-wider transition-colors text-center flex items-center justify-center gap-1.5 border border-white/10 block"
                       >
                         <span>Request Custom SLA</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -651,35 +653,35 @@ export default function ProductDetailPage() {
                       <div
                         key={plan.id}
                         onClick={() => setSelectedPlan(plan)}
-                        className={`p-6 rounded-[28px] border-2 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden ${
+                        className={`p-6 rounded-[28px] border transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden ${
                           isSelected
-                            ? 'bg-[#0d0d0e] text-white border-[#0d0d0e] shadow-lg scale-[1.02]'
-                            : 'bg-[#fafafa] text-[#0d0d0e] border-slate-200 hover:border-slate-400'
+                            ? 'bg-[#161820] text-white border-emerald-500/50 shadow-lg ring-1 ring-emerald-500/30'
+                            : 'bg-[#161820]/70 text-slate-200 border-white/10 hover:border-white/20'
                         }`}
                       >
                         {plan.billingType === 'YEARLY' && (
-                          <span className="absolute top-3 right-3 text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500 text-white uppercase tracking-wider">
+                          <span className="absolute top-3 right-3 text-[9px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500 text-[#08090b] uppercase tracking-wider">
                             Recommended
                           </span>
                         )}
 
                         <div>
-                          <div className={`text-xs font-mono font-bold uppercase tracking-wider mb-2 ${isSelected ? 'text-sky-400' : 'text-slate-500'}`}>
+                          <div className={`text-xs font-mono font-bold uppercase tracking-wider mb-2 ${isSelected ? 'text-emerald-400' : 'text-slate-400'}`}>
                             {plan.billingType}
                           </div>
 
-                          <h3 className="text-lg font-black mb-1">{plan.name}</h3>
-                          <p className={`text-xs leading-normal mb-4 ${isSelected ? 'text-slate-300' : 'text-slate-600'}`}>
+                          <h3 className="text-lg font-black text-white mb-1">{plan.name}</h3>
+                          <p className={`text-xs leading-normal mb-4 ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
                             {plan.description}
                           </p>
                         </div>
 
                         <div>
-                          <div className="text-2xl font-black mb-2">
+                          <div className="text-2xl font-black text-white mb-2">
                             {isTrial ? 'FREE' : formatInr(plan.price)}
                           </div>
 
-                          <div className={`text-[11px] font-mono mb-4 space-y-1 ${isSelected ? 'text-slate-400' : 'text-slate-500'}`}>
+                          <div className={`text-[11px] font-mono mb-4 space-y-1 ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
                             <div>• Duration: {plan.durationDays || 30} Days</div>
                             <div>• Device Limit: {plan.activationLimit || 1} Device(s)</div>
                             {isTrial && <div>• Trial Days: {plan.trialDays || 14} Days</div>}
@@ -693,8 +695,8 @@ export default function ProductDetailPage() {
                             }}
                             className={`w-full py-2.5 rounded-full font-mono font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                               isSelected
-                                ? 'bg-emerald-500 text-white hover:bg-emerald-600'
-                                : 'bg-white border border-slate-300 text-slate-800 hover:bg-slate-100'
+                                ? 'bg-emerald-500 text-[#08090b] hover:bg-emerald-400'
+                                : 'bg-white/10 border border-white/10 text-white hover:bg-white/15'
                             }`}
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -712,7 +714,7 @@ export default function ProductDetailPage() {
             <div
               id="amount-payment-section"
               ref={amountSectionRef}
-              className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-6 sm:p-10 shadow-sm scroll-mt-24 transition-all"
+              className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-6 sm:p-10 shadow-2xl scroll-mt-24 transition-all"
             >
               {purchaseSuccess ? (
                 <ProductPurchaseSuccessSection
@@ -735,14 +737,14 @@ export default function ProductDetailPage() {
                 /* IN-PAGE CHECKOUT FORM (ALL ₹ INR & DEMO DETAILS) */
                 <div className="space-y-8">
                   {/* Section Title */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-2">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-600 uppercase tracking-wider mb-1">
+                      <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider mb-1">
                         <Zap className="w-3.5 h-3.5" /> SECURE CHECKOUT &amp; INSTANT ACTIVATION
                       </div>
-                      <h2 className="text-2xl font-black text-[#0d0d0e]">Amount &amp; Payment Section (₹ INR)</h2>
+                      <h2 className="text-2xl font-black text-white">Amount &amp; Payment Section (₹ INR)</h2>
                     </div>
-                    <div className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    <div className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                       ⚡ Demo Processing Mode • Real Key Generation
                     </div>
                   </div>
@@ -751,37 +753,37 @@ export default function ProductDetailPage() {
                     
                     {/* Left Column: What You Ordered & Financial Breakdown (100% ₹ INR) */}
                     <div className="lg:col-span-5 space-y-6">
-                      <div className="p-6 rounded-[28px] bg-slate-50 border-2 border-slate-200 space-y-4">
-                        <div className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+                      <div className="p-6 rounded-[28px] bg-[#161820] border border-white/10 space-y-4">
+                        <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
                           Package Breakdown
                         </div>
 
                         <div>
-                          <h3 className="text-lg font-black text-[#0d0d0e]">{product.name}</h3>
-                          <div className="inline-block text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 uppercase tracking-wider mt-1">
+                          <h3 className="text-lg font-black text-white">{product.name}</h3>
+                          <div className="inline-block text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase tracking-wider mt-1">
                             {selectedPlan ? selectedPlan.name : 'Standard Commercial License'} ({selectedPlan?.billingType || 'PERPETUAL'})
                           </div>
                         </div>
 
                         {/* Interactive Quantity Control */}
                         {selectedPlan?.billingType !== 'FREE_TRIAL' && selectedPlan?.billingType !== 'ENTERPRISE' && (
-                          <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
-                            <span className="text-xs font-mono font-bold text-slate-700 uppercase">Licenses / Seats:</span>
+                          <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                            <span className="text-xs font-mono font-bold text-slate-300 uppercase">Licenses / Seats:</span>
                             <div className="flex items-center gap-2">
                               <button
                                 type="button"
                                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                                className="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center font-bold text-slate-700 hover:border-slate-400 cursor-pointer"
+                                className="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center font-bold text-white hover:bg-white/10 cursor-pointer transition-colors"
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
-                              <span className="w-8 text-center text-sm font-extrabold text-[#0d0d0e]">
+                              <span className="w-8 text-center text-sm font-extrabold text-white">
                                 {quantity}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => setQuantity((q) => q + 1)}
-                                className="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center font-bold text-slate-700 hover:border-slate-400 cursor-pointer"
+                                className="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center font-bold text-white hover:bg-white/10 cursor-pointer transition-colors"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                               </button>
@@ -790,37 +792,37 @@ export default function ProductDetailPage() {
                         )}
 
                         {/* Financial Ledger (Strictly ₹ INR) */}
-                        <div className="pt-4 border-t border-slate-200 space-y-2 text-xs font-mono">
-                          <div className="flex items-center justify-between text-slate-600">
+                        <div className="pt-4 border-t border-white/10 space-y-2 text-xs font-mono">
+                          <div className="flex items-center justify-between text-slate-300">
                             <span>Base Unit Price:</span>
-                            <span className="font-bold text-slate-900">{formatInr(activePrice)}</span>
+                            <span className="font-bold text-white">{formatInr(activePrice)}</span>
                           </div>
-                          <div className="flex items-center justify-between text-slate-600">
+                          <div className="flex items-center justify-between text-slate-300">
                             <span>Subtotal ({quantity} Seat{quantity > 1 ? 's' : ''}):</span>
-                            <span className="font-bold text-slate-900">{formatInr(activePrice * quantity)}</span>
+                            <span className="font-bold text-white">{formatInr(activePrice * quantity)}</span>
                           </div>
-                          <div className="flex items-center justify-between text-slate-600">
+                          <div className="flex items-center justify-between text-slate-300">
                             <span>GST (18% Indian Tax Invoice):</span>
-                            <span className="font-medium text-emerald-700">Included in Price</span>
+                            <span className="font-medium text-emerald-400">Included in Price</span>
                           </div>
-                          <div className="pt-3 border-t-2 border-slate-200 flex items-center justify-between text-base font-black text-[#0d0d0e]">
+                          <div className="pt-3 border-t border-white/10 flex items-center justify-between text-base font-black text-white">
                             <span>Total Payable (₹ INR):</span>
-                            <span className="text-2xl text-emerald-600">{formatInr(activePrice * quantity)}</span>
+                            <span className="text-2xl text-emerald-400">{formatInr(activePrice * quantity)}</span>
                           </div>
                         </div>
 
                         {/* Entitlements Included */}
-                        <div className="pt-3 border-t border-slate-200 space-y-2 text-[11px] font-medium text-slate-600">
+                        <div className="pt-3 border-t border-white/10 space-y-2 text-[11px] font-medium text-slate-300">
                           <div className="flex items-center gap-2">
-                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>Cryptographic Key (`OHO-XXXX-XXXX`) Issued on Verification</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>Device Seat Limit: {selectedPlan?.activationLimit || 1} PC/Workstation(s)</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>Subscription Status: Instant ACTIVE on Startup Handshake</span>
                           </div>
                         </div>
@@ -831,10 +833,10 @@ export default function ProductDetailPage() {
                     <div className="lg:col-span-7 space-y-6">
                       
                       {/* Demo Customer Details Box */}
-                      <div className="p-6 rounded-[28px] bg-[#fafafa] border-2 border-slate-200 space-y-4">
+                      <div className="p-6 rounded-[28px] bg-[#161820] border border-white/10 space-y-4">
                         <div className="flex items-center justify-between">
-                          <div className="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                            <Building2 className="w-3.5 h-3.5 text-sky-600" />
+                          <div className="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                            <Building2 className="w-3.5 h-3.5 text-emerald-400" />
                             <span>Demo Customer Details (Pre-filled for Testing)</span>
                           </div>
                           <button
@@ -842,11 +844,11 @@ export default function ProductDetailPage() {
                             onClick={() => {
                               setDemoCustomerName('Demo Customer');
                               setDemoCustomerEmail('customer@demo.ohotechn.com');
-                              setDemoContactPhone('+91 76840 54872');
+                              setDemoContactPhone(siteConfig.contact.phone);
                               setDemoShippingAddress('Demo Software Hub, Block 4, Tech Enclave, Bhubaneswar, Odisha - 751024');
                               showToast('Demo details reset', 'info');
                             }}
-                            className="text-[10px] font-mono font-bold text-sky-600 hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-[10px] font-mono font-bold text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             <RefreshCw className="w-3 h-3" /> Reset Demo Info
                           </button>
@@ -854,50 +856,50 @@ export default function ProductDetailPage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                           <div>
-                            <label className="block font-mono text-[10px] font-bold text-slate-500 uppercase mb-1">
+                            <label className="block font-mono text-[10px] font-bold text-slate-400 uppercase mb-1">
                               Customer Name
                             </label>
                             <input
                               type="text"
                               value={demoCustomerName}
                               onChange={(e) => setDemoCustomerName(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 font-medium text-slate-900 focus:outline-none focus:border-sky-500"
+                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#111216] border border-white/10 font-medium text-white focus:outline-none focus:border-emerald-500"
                             />
                           </div>
 
                           <div>
-                            <label className="block font-mono text-[10px] font-bold text-slate-500 uppercase mb-1">
+                            <label className="block font-mono text-[10px] font-bold text-slate-400 uppercase mb-1">
                               Customer Email (Used for PC Login)
                             </label>
                             <input
                               type="email"
                               value={demoCustomerEmail}
                               onChange={(e) => setDemoCustomerEmail(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 font-medium text-slate-900 focus:outline-none focus:border-sky-500"
+                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#111216] border border-white/10 font-medium text-white focus:outline-none focus:border-emerald-500"
                             />
                           </div>
 
                           <div>
-                            <label className="block font-mono text-[10px] font-bold text-slate-500 uppercase mb-1">
+                            <label className="block font-mono text-[10px] font-bold text-slate-400 uppercase mb-1">
                               Contact Phone (+91)
                             </label>
                             <input
                               type="text"
                               value={demoContactPhone}
                               onChange={(e) => setDemoContactPhone(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 font-medium text-slate-900 focus:outline-none focus:border-sky-500"
+                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#111216] border border-white/10 font-medium text-white focus:outline-none focus:border-emerald-500"
                             />
                           </div>
 
                           <div>
-                            <label className="block font-mono text-[10px] font-bold text-slate-500 uppercase mb-1">
+                            <label className="block font-mono text-[10px] font-bold text-slate-400 uppercase mb-1">
                               Deployment City / Address
                             </label>
                             <input
                               type="text"
                               value={demoShippingAddress}
                               onChange={(e) => setDemoShippingAddress(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 font-medium text-slate-900 focus:outline-none focus:border-sky-500"
+                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#111216] border border-white/10 font-medium text-white focus:outline-none focus:border-emerald-500"
                             />
                           </div>
                         </div>
@@ -905,7 +907,7 @@ export default function ProductDetailPage() {
 
                       {/* Payment Method Selector */}
                       <div className="space-y-3">
-                        <label className="block text-xs font-mono font-bold text-slate-700 uppercase tracking-wider">
+                        <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider">
                           Select Payment Method (₹ INR)
                         </label>
                         
@@ -913,17 +915,17 @@ export default function ProductDetailPage() {
                           <button
                             type="button"
                             onClick={() => setPaymentMethod('DEMO')}
-                            className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+                            className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                               paymentMethod === 'DEMO'
-                                ? 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm'
-                                : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                                ? 'bg-emerald-500/10 border-emerald-500 text-white shadow-sm ring-1 ring-emerald-500/30'
+                                : 'bg-[#161820] border-white/10 text-slate-300 hover:border-white/20'
                             }`}
                           >
                             <div className="flex items-center justify-between mb-1">
                               <span className="text-xs font-mono font-bold uppercase">⚡ Demo Pay</span>
-                              {paymentMethod === 'DEMO' && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
+                              {paymentMethod === 'DEMO' && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
                             </div>
-                            <div className="text-[11px] text-slate-600 font-medium">
+                            <div className="text-[11px] text-slate-400 font-medium">
                               Instant 1-Click test checkout &amp; key generation.
                             </div>
                           </button>
@@ -931,17 +933,17 @@ export default function ProductDetailPage() {
                           <button
                             type="button"
                             onClick={() => setPaymentMethod('UPI')}
-                            className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+                            className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                               paymentMethod === 'UPI'
-                                ? 'bg-sky-50 border-sky-500 text-sky-950 shadow-sm'
-                                : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                                ? 'bg-sky-500/10 border-sky-500 text-white shadow-sm ring-1 ring-sky-500/30'
+                                : 'bg-[#161820] border-white/10 text-slate-300 hover:border-white/20'
                             }`}
                           >
                             <div className="flex items-center justify-between mb-1">
                               <span className="text-xs font-mono font-bold uppercase">📱 UPI / QR</span>
-                              {paymentMethod === 'UPI' && <CheckCircle2 className="w-4 h-4 text-sky-600" />}
+                              {paymentMethod === 'UPI' && <CheckCircle2 className="w-4 h-4 text-sky-400" />}
                             </div>
-                            <div className="text-[11px] text-slate-600 font-medium">
+                            <div className="text-[11px] text-slate-400 font-medium">
                               Dynamic Indian Rupee QR intent &amp; UTR verification.
                             </div>
                           </button>
@@ -949,17 +951,17 @@ export default function ProductDetailPage() {
                           <button
                             type="button"
                             onClick={() => setPaymentMethod('RAZORPAY')}
-                            className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer ${
+                            className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                               paymentMethod === 'RAZORPAY'
-                                ? 'bg-purple-50 border-purple-500 text-purple-950 shadow-sm'
-                                : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                                ? 'bg-purple-500/10 border-purple-500 text-white shadow-sm ring-1 ring-purple-500/30'
+                                : 'bg-[#161820] border-white/10 text-slate-300 hover:border-white/20'
                             }`}
                           >
                             <div className="flex items-center justify-between mb-1">
                               <span className="text-xs font-mono font-bold uppercase">💳 Razorpay</span>
-                              {paymentMethod === 'RAZORPAY' && <CheckCircle2 className="w-4 h-4 text-purple-600" />}
+                              {paymentMethod === 'RAZORPAY' && <CheckCircle2 className="w-4 h-4 text-purple-400" />}
                             </div>
-                            <div className="text-[11px] text-slate-600 font-medium">
+                            <div className="text-[11px] text-slate-400 font-medium">
                               Cards, NetBanking, and UPI gateway.
                             </div>
                           </button>
@@ -968,19 +970,19 @@ export default function ProductDetailPage() {
 
                       {/* UPI QR Display if UPI mode is active */}
                       {paymentMethod === 'UPI' && upiQrUrl && (
-                        <div className="p-6 rounded-2xl bg-sky-50/50 border border-sky-200 flex flex-col sm:flex-row items-center gap-6 animate-in fade-in duration-300">
+                        <div className="p-6 rounded-2xl bg-[#161820] border border-white/10 flex flex-col sm:flex-row items-center gap-6 animate-in fade-in duration-300">
                           <img
                             src={upiQrUrl}
                             alt="UPI QR Code"
                             className="w-40 h-40 rounded-xl bg-white p-2 border border-slate-300 shadow-sm"
                           />
                           <div className="space-y-3 flex-1 text-xs">
-                            <div className="font-mono font-bold text-slate-900">
+                            <div className="font-mono font-bold text-white">
                               Scan with PhonePe / GPay / Paytm / BHIM
                             </div>
-                            <div className="text-[11px] text-slate-600 space-y-1 font-mono">
+                            <div className="text-[11px] text-slate-300 space-y-1 font-mono">
                               <div>• Merchant: KAMPA INFRA AND RENEWABLE ENERGY DEVELOPERS PVT L</div>
-                              <div>• Amount: <span className="font-bold text-slate-900">{formatInr(activePrice * quantity)}</span></div>
+                              <div>• Amount: <span className="font-bold text-white">{formatInr(activePrice * quantity)}</span></div>
                               <div>• VPA: {upiData?.upiId || 'ohotech@okaxis'}</div>
                             </div>
 
@@ -990,13 +992,13 @@ export default function ProductDetailPage() {
                                 placeholder="Enter 12-digit UTR (Optional in Demo)"
                                 value={utrNumber}
                                 onChange={(e) => setUtrNumber(e.target.value)}
-                                className="flex-1 px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs font-mono"
+                                className="flex-1 px-3 py-2 rounded-lg bg-[#111216] border border-white/10 text-xs font-mono text-white placeholder-slate-500"
                               />
                               <button
                                 type="button"
                                 onClick={handleVerifyUpiPayment}
                                 disabled={isSubmittingUtr}
-                                className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-mono font-bold text-xs uppercase cursor-pointer disabled:opacity-50"
+                                className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-mono font-bold text-xs uppercase cursor-pointer disabled:opacity-50 transition-colors"
                               >
                                 {isSubmittingUtr ? 'Verifying...' : '⚡ Confirm UPI'}
                               </button>
@@ -1007,7 +1009,7 @@ export default function ProductDetailPage() {
 
                       {/* Payment Error Alert */}
                       {paymentError && (
-                        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+                        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center gap-2">
                           <AlertCircle className="w-4 h-4 shrink-0" />
                           <span>{paymentError}</span>
                         </div>
@@ -1019,7 +1021,7 @@ export default function ProductDetailPage() {
                           type="button"
                           onClick={handleConfirmPurchase}
                           disabled={isProcessingPayment || isGeneratingUpi}
-                          className="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                          className="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                           {isProcessingPayment || isGeneratingUpi ? (
                             <>
@@ -1035,8 +1037,8 @@ export default function ProductDetailPage() {
                         </button>
                       )}
 
-                      <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-mono text-slate-500">
-                        <div className="flex items-center gap-1 text-emerald-600 font-bold">
+                      <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-mono text-slate-400">
+                        <div className="flex items-center gap-1 text-emerald-400 font-bold">
                           <ShieldCheck className="w-3.5 h-3.5" /> 256-Bit SSL Encrypted
                         </div>
                         <div>• Strictly Indian Rupees (₹ INR)</div>
@@ -1064,6 +1066,18 @@ export default function ProductDetailPage() {
         )}
 
       </main>
+
+      {/* Sticky Contextual Bottom CTA Bar */}
+      {product && (
+        <StickyContextualCTA
+          title={product.name}
+          price={formatInr(product.price || 35000)}
+          badge={product.serviceType || 'ENTERPRISE SYSTEM'}
+          onOpenDemo={handleOpenLiveDemo}
+          buyUrl={`/products/${product.id}#amount-payment-section`}
+          quoteUrl={`/get-quote?product=${encodeURIComponent(product.name)}`}
+        />
+      )}
 
       {/* Interactive Quick View / Test-Drive Live Demo Modal */}
       {activeQuickViewProduct && (

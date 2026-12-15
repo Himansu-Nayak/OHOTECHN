@@ -231,10 +231,10 @@ export default function AdminConsolePage() {
 
   if (isLoading || !user) {
     return (
-      <div className="min-h-screen bg-[#f8f9fa] flex items-center justify-center text-xs text-slate-500 font-sans">
-        <div className="flex items-center gap-2 bg-white px-4 py-3 rounded-xl border border-slate-200 shadow-sm">
-          <RefreshCw className="w-4 h-4 animate-spin text-slate-800" />
-          <span className="font-medium text-slate-700">Verifying administrator credentials...</span>
+      <div className="min-h-screen bg-[#08090b] flex items-center justify-center text-xs text-slate-400 font-sans">
+        <div className="flex items-center gap-2 bg-[#111216] px-4 py-3 rounded-xl border border-white/10 shadow-sm">
+          <RefreshCw className="w-4 h-4 animate-spin text-emerald-400" />
+          <span className="font-medium text-slate-200">Verifying administrator credentials...</span>
         </div>
       </div>
     );
@@ -274,15 +274,15 @@ export default function AdminConsolePage() {
         {/* Central Viewport */}
         <main className="flex-1 overflow-x-hidden transition-all duration-300 min-w-0 p-4 sm:p-6 lg:p-8">
           {/* Mobile Navigation Trigger */}
-          <div className="lg:hidden flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+          <div className="lg:hidden flex items-center justify-between pb-4 mb-4 border-b border-white/10">
             <button
               onClick={() => setIsMobileSidebarOpen(true)}
-              className="p-2 rounded-lg bg-white border border-slate-200 text-slate-700 flex items-center gap-2 text-xs font-semibold shadow-sm cursor-pointer"
+              className="p-2 rounded-lg bg-[#161820] border border-white/10 text-slate-200 flex items-center gap-2 text-xs font-semibold shadow-sm cursor-pointer"
             >
               <Menu className="w-4 h-4" />
               <span>Navigation Menu</span>
             </button>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">{activeTab}</span>
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">{activeTab}</span>
           </div>
 
           {/* PILLAR 1: OVERVIEW */}

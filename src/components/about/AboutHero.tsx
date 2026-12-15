@@ -137,7 +137,7 @@ export function AboutHero() {
 
       {/* Lead Narrative */}
       <p className="text-base sm:text-xl text-slate-300 font-normal leading-relaxed max-w-4xl mb-12">
-        Under the leadership of Founder &amp; Director Japabandhu Kampa, OHO TECH engineers high-performance enterprise software platforms, bespoke digital architectures, and omnichannel growth engines with 100% code sovereignty and zero vendor lock-in.
+        OHO TECH, operated by <strong className="text-white">COGNISOFTO TECHNOLOGIES PRIVATE LIMITED</strong> under the leadership of Founder &amp; Director Japabandhu Kampa, engineers enterprise software platforms, turnkey business applications, and digital growth systems with full code ownership and zero vendor lock-in.
       </p>
 
       {/* Visual Editorial Showcase Hero Photo */}

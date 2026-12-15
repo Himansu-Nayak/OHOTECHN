@@ -101,39 +101,39 @@ export default async function PricingPage() {
   ]);
 
   return (
-    <div className="bg-[#f7f7f5] text-[#0d0d0e] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#0d0d0e] selection:text-white">
+    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
       <JsonLd data={breadcrumbs} />
       <main className="max-w-[1536px] w-full mx-auto" id="pricing-main">
         
         {/* Header Hero Section */}
-        <section className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-sm text-center mb-10 relative overflow-hidden grid-pattern-light" id="pricing-hero">
-          <div className="max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-mono text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-sky-600" />
+        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-2xl text-center mb-10 relative overflow-hidden" id="pricing-hero">
+          <div className="max-w-4xl mx-auto relative z-10">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
               TRANSPARENT ENGAGEMENT MODELS
             </div>
-            <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0d0d0e] mb-6 leading-[1.08]">
+            <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white mb-6 leading-[1.08]">
               Transparent Software &amp; Growth Models.
             </h1>
-            <p className="text-base sm:text-lg lg:text-xl text-slate-600 font-normal max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed">
               We offer structured project-based quotes, dedicated engineering teams, and performance marketing retainers tailored to your business stage.
             </p>
           </div>
         </section>
 
         {/* Engagement Models Grid */}
-        <section className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-sm mb-10" id="engagement-models-section">
+        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-2xl mb-10" id="engagement-models-section">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 pb-6 border-b border-slate-200">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 pb-6 border-b border-white/10">
             <div>
-              <div className="inline-block text-xs font-mono font-bold text-sky-600 uppercase tracking-widest mb-2">
+              <div className="inline-block text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest mb-2">
                 ENGAGEMENT OPTIONS
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-[#0d0d0e] tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
                 How We Partner With You
               </h2>
             </div>
-            <p className="text-xs font-mono text-slate-500">
+            <p className="text-xs font-mono text-slate-400">
               No Hidden Fees • Milestone Based Delivery
             </p>
           </div>
@@ -145,58 +145,56 @@ export default async function PricingPage() {
               return (
                 <div
                   key={model.id}
-                  className={`p-8 rounded-3xl border-2 flex flex-col justify-between transition-all duration-300 ${
+                  className={`p-8 rounded-3xl border flex flex-col justify-between transition-all duration-300 ${
                     model.highlighted
-                      ? 'bg-[#0d0d0e] text-white border-slate-700 shadow-2xl ring-2 ring-sky-400/30'
-                      : 'bg-[#fafafa] text-[#0d0d0e] border-slate-200 hover:border-sky-500 hover:shadow-lg'
+                      ? 'bg-[#1a1c26] text-white border-emerald-500/50 shadow-2xl ring-1 ring-emerald-500/30'
+                      : 'bg-[#161820] text-white border-white/10 hover:border-emerald-500/40 hover:shadow-xl'
                   }`}
                 >
                   <div>
                     {/* Header */}
                     <div className="flex items-center justify-between mb-4">
                       <span className={`text-[10px] font-mono font-bold px-3 py-1 rounded-full border uppercase tracking-wider ${
-                        model.highlighted ? 'text-sky-300 bg-sky-500/10 border-sky-500/20' : 'text-sky-700 bg-sky-50 border-sky-200'
+                        model.highlighted ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20' : 'text-sky-400 bg-sky-500/10 border-sky-500/20'
                       }`}>
                         {model.tag}
                       </span>
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                        model.highlighted ? 'bg-white/10 text-white' : 'bg-sky-50 text-sky-600 border border-sky-100'
+                        model.highlighted ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/5 text-slate-300 border border-white/10'
                       }`}>
                         <Icon className="w-5 h-5" />
                       </div>
                     </div>
 
-                    <h3 className="text-2xl font-black mb-2">{model.name}</h3>
+                    <h3 className="text-2xl font-black text-white mb-2">{model.name}</h3>
 
                     {/* Transparent Starting Price */}
-                    <div className="mb-4 pb-3 border-b border-slate-200/40">
+                    <div className="mb-4 pb-3 border-b border-white/10">
                       <div className="flex items-baseline gap-1.5">
-                        <span className={`text-3xl font-black ${model.highlighted ? 'text-sky-400' : 'text-[#0d0d0e]'}`}>
+                        <span className={`text-3xl font-black ${model.highlighted ? 'text-emerald-400' : 'text-white'}`}>
                           {model.startingPrice}
                         </span>
-                        <span className={`text-[11px] font-mono ${model.highlighted ? 'text-slate-400' : 'text-slate-500'}`}>
+                        <span className="text-[11px] font-mono text-slate-400">
                           {model.billingCycle}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono text-emerald-500 font-bold">
+                      <span className="text-[10px] font-mono text-emerald-400 font-bold">
                         Transparent milestone scope • No hidden fees
                       </span>
                     </div>
-                    <p className={`text-xs leading-relaxed mb-6 ${model.highlighted ? 'text-slate-300' : 'text-slate-600'}`}>
+                    <p className="text-xs leading-relaxed mb-6 text-slate-300">
                       {model.description}
                     </p>
 
                     {/* Features list */}
-                    <div className="pt-4 border-t border-slate-200/40 space-y-3 mb-8">
-                      <div className={`text-[11px] font-mono font-bold uppercase tracking-wider mb-2 ${
-                        model.highlighted ? 'text-slate-400' : 'text-slate-500'
-                      }`}>
+                    <div className="pt-4 border-t border-white/10 space-y-3 mb-8">
+                      <div className="text-[11px] font-mono font-bold uppercase tracking-wider mb-2 text-slate-400">
                         KEY DELIVERABLES &amp; INCLUSIONS
                       </div>
                       {model.features.map((feature, fIdx) => (
                         <div key={fIdx} className="flex items-start gap-2.5 text-xs font-medium">
-                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${model.highlighted ? 'text-sky-400' : 'text-sky-600'}`} />
-                          <span className={model.highlighted ? 'text-slate-200' : 'text-slate-700'}>{feature}</span>
+                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${model.highlighted ? 'text-emerald-400' : 'text-emerald-400'}`} />
+                          <span className="text-slate-200">{feature}</span>
                         </div>
                       ))}
                     </div>
@@ -207,8 +205,8 @@ export default async function PricingPage() {
                     href={model.href}
                     className={`w-full py-4 rounded-full text-center font-extrabold text-xs uppercase tracking-wider transition-all shadow-md inline-flex items-center justify-center gap-2 ${
                       model.highlighted
-                        ? 'bg-white hover:bg-sky-400 text-[#0d0d0e]'
-                        : 'bg-[#0d0d0e] hover:bg-sky-600 text-white'
+                        ? 'bg-emerald-500 hover:bg-emerald-400 text-[#08090b]'
+                        : 'bg-white/10 hover:bg-white/15 text-white border border-white/10'
                     }`}
                   >
                     <span>{model.cta}</span>
@@ -222,22 +220,22 @@ export default async function PricingPage() {
         </section>
 
         {/* FAQs Section */}
-        <section className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-sm" id="faqs-section">
+        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-2xl" id="faqs-section">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <div className="inline-block text-xs font-mono font-bold text-sky-600 uppercase tracking-widest mb-2">
+              <div className="inline-block text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest mb-2">
                 FREQUENTLY ASKED QUESTIONS
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#0d0d0e] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
                 Clear Answers to Common Questions
               </h2>
             </div>
 
             <div className="space-y-6">
               {faqs.map((faq, index) => (
-                <div key={index} className="p-7 bg-[#fafafa] border-2 border-slate-200 rounded-3xl">
-                  <h3 className="text-lg font-bold text-[#0d0d0e] mb-2">{faq.question}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+                <div key={index} className="p-7 bg-[#161820] border border-white/10 rounded-3xl">
+                  <h3 className="text-lg font-bold text-white mb-2">{faq.question}</h3>
+                  <p className="text-xs text-slate-300 leading-relaxed">{faq.answer}</p>
                 </div>
               ))}
             </div>

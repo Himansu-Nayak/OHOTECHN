@@ -38,7 +38,7 @@ export interface ScrollRevealProps extends React.HTMLAttributes<HTMLDivElement> 
  */
 export function ScrollReveal({
   children,
-  distance = 24,
+  distance = 16,
   yOffset,
   from = 'bottom',
   duration = MOTION_TOKENS.duration.medium,

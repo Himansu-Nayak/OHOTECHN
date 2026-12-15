@@ -3,6 +3,7 @@ import { services } from '@/config/services';
 import { industries } from '@/config/industries';
 import { WORK_PROJECTS } from '@/config/work';
 import { INSIGHT_ARTICLES } from '@/config/insights';
+import { softwareDemos } from '@/config/demos';
 import { siteConfig } from '@/config/site';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url || 'https://ohotechn.com';
@@ -173,11 +174,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  // 6. Dynamic Turnkey Software Product Pages
+  const productRoutes: MetadataRoute.Sitemap = softwareDemos.map((demo) => ({
+    url: `${BASE_URL}/products/${demo.id}`,
+    lastModified: currentDate,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
   return [
     ...staticRoutes,
     ...workRoutes,
     ...insightsRoutes,
     ...serviceRoutes,
     ...industryRoutes,
+    ...productRoutes,
   ];
 }

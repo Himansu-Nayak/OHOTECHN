@@ -98,7 +98,7 @@ export default function RootLayout({
         <JsonLd data={getOrganizationJsonLd()} />
         <JsonLd data={getWebSiteJsonLd()} />
       </head>
-      <body className="min-h-screen bg-[#f7f7f5] text-[#0d0d0e] font-sans antialiased selection:bg-[#0d0d0e] selection:text-white">
+      <body className="min-h-screen bg-[#08090b] text-[#f8fafc] font-sans antialiased selection:bg-[#10b981] selection:text-[#08090b]">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

@@ -390,25 +390,25 @@ export function AdminCommandPalette({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div 
-        className="w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-[24px] border border-slate-200/90 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden flex flex-col max-h-[75vh] animate-in zoom-in-95 duration-200"
+        className="w-full max-w-2xl bg-[#111216] text-white backdrop-blur-md rounded-[24px] border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[75vh] animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Search Input Bar */}
-        <div className="relative flex items-center px-5 py-4 border-b border-slate-100 bg-slate-50/50">
-          <Search className="w-5 h-5 text-slate-400 mr-3 flex-shrink-0" />
+        <div className="relative flex items-center px-5 py-4 border-b border-white/10 bg-[#161820]/60">
+          <Search className="w-5 h-5 text-slate-500 mr-3 flex-shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a command, customer name, order ID, or jump to a tab..."
-            className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
           />
           {isSearchingRemote && (
             <RefreshCw className="w-4 h-4 text-slate-400 animate-spin mr-2" />
@@ -416,23 +416,23 @@ export function AdminCommandPalette({
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="p-1 text-slate-400 hover:text-slate-600 rounded-lg mr-1 cursor-pointer"
+              className="p-1 text-slate-400 hover:text-white rounded-lg mr-1 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-slate-200 rounded-md shadow-xs">
+          <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-semibold text-slate-400 bg-white/5 border border-white/10 rounded-md shadow-xs">
             ESC
           </kbd>
         </div>
 
         {/* Results List */}
-        <div className="flex-1 overflow-y-auto p-2 divide-y divide-transparent scrollbar-thin">
+        <div className="flex-1 overflow-y-auto p-2 divide-y divide-transparent scrollbar-thin scrollbar-thumb-white/10">
           {combinedItems.length === 0 ? (
             <div className="py-12 text-center">
-              <Command className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-              <p className="text-sm font-semibold text-slate-700">No matching commands or records found</p>
-              <p className="text-xs text-slate-400 mt-1">Try typing &apos;orders&apos;, &apos;support&apos;, or a customer&apos;s email.</p>
+              <Command className="w-8 h-8 text-slate-500 mx-auto mb-2" />
+              <p className="text-sm font-semibold text-slate-300">No matching commands or records found</p>
+              <p className="text-xs text-slate-500 mt-1">Try typing &apos;orders&apos;, &apos;support&apos;, or a customer&apos;s email.</p>
             </div>
           ) : (
             <div className="space-y-1">
@@ -448,35 +448,35 @@ export function AdminCommandPalette({
                     className={cn(
                       'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left transition-colors duration-150 cursor-pointer active:scale-[0.99]',
                       isSelected 
-                        ? 'bg-indigo-50/80 text-indigo-950 border border-indigo-200/60 shadow-xs' 
-                        : 'text-slate-700 hover:bg-slate-50'
+                        ? 'bg-emerald-500/15 text-white border border-emerald-500/30 shadow-xs' 
+                        : 'text-slate-300 hover:bg-white/5'
                     )}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className={cn(
                         'w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors',
-                        isSelected ? 'bg-white shadow-xs' : 'bg-slate-100'
+                        isSelected ? 'bg-white/10 shadow-xs' : 'bg-white/5'
                       )}>
-                        <Icon className={cn('w-4 h-4', item.iconColor || 'text-slate-600')} />
+                        <Icon className={cn('w-4 h-4', item.iconColor || 'text-slate-400')} />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold text-slate-900 truncate">
+                          <span className="text-xs font-semibold text-white truncate">
                             {item.title}
                           </span>
                           {item.badge && (
                             <span className={cn(
                               'text-[9px] font-bold px-1.5 py-0.2 rounded-full uppercase tracking-wider',
                               item.badge === 'Gemini' || item.badge === 'AI Powered'
-                                ? 'bg-amber-100 text-amber-800'
-                                : 'bg-slate-200/80 text-slate-700'
+                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                                : 'bg-white/10 text-slate-300'
                             )}>
                               {item.badge}
                             </span>
                           )}
                         </div>
                         {item.subtitle && (
-                          <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                          <p className="text-[11px] text-slate-400 truncate mt-0.5">
                             {item.subtitle}
                           </p>
                         )}
@@ -485,7 +485,7 @@ export function AdminCommandPalette({
 
                     <div className="flex items-center gap-2 flex-shrink-0 ml-3">
                       {isSelected && (
-                        <span className="text-[10px] font-medium text-indigo-600 flex items-center gap-1">
+                        <span className="text-[10px] font-medium text-emerald-400 flex items-center gap-1">
                           Jump <ArrowRight className="w-3 h-3" />
                         </span>
                       )}
@@ -498,19 +498,19 @@ export function AdminCommandPalette({
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-5 py-2.5 bg-slate-50/90 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+        <div className="px-5 py-2.5 bg-[#161820]/60 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[9px] font-mono shadow-2xs">↑</kbd>
-              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[9px] font-mono shadow-2xs">↓</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] font-mono text-slate-300">↑</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] font-mono text-slate-300">↓</kbd>
               <span>to navigate</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[9px] font-mono shadow-2xs">↵</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] font-mono text-slate-300">↵</kbd>
               <span>to select</span>
             </span>
           </div>
-          <span className="font-medium text-slate-400">
+          <span className="font-medium text-slate-500 font-mono text-[10px]">
             OHO Command · V15
           </span>
         </div>

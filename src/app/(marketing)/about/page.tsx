@@ -20,10 +20,11 @@ import { CultureAndPhilosophy } from '@/components/about/CultureAndPhilosophy';
 
 import { buildMetadata, getBreadcrumbJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'About Us & Leadership',
-  description: 'Learn about OHO TECH, Founder & Director Japabandhu Kampa, our engineering methodology, core values, and digital infrastructure capabilities.',
+  title: 'About Us & Corporate Identity',
+  description: 'Learn about OHO TECH, operated by COGNISOFTO TECHNOLOGIES PRIVATE LIMITED, our software products, engineering services, and leadership.',
   path: '/about',
   image: '/hero_workspace_editorial.jpg',
 });
@@ -46,6 +47,61 @@ export default async function AboutPage() {
         
         {/* ── 1. HERO SECTION WITH EDITORIAL TYPOGRAPHY & STATS ── */}
         <AboutHero />
+
+        {/* ── 1.5 CORPORATE IDENTITY, BUSINESS PURPOSE & PRODUCTS/SERVICES OVERVIEW ── */}
+        <section
+          aria-labelledby="corporate-identity-heading"
+          className="mb-20 sm:mb-24 rounded-3xl bg-[#111216]/95 border border-white/15 p-6 sm:p-10 shadow-2xl"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider">
+                <Building2 className="w-3.5 h-3.5" />
+                <span>CORPORATE IDENTITY &amp; BUSINESS OVERVIEW</span>
+              </div>
+              <h2 id="corporate-identity-heading" className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                {siteConfig.name} — Operated by {siteConfig.legalName}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                <strong className="text-white">{siteConfig.name}</strong> is the software technology brand owned and operated by{' '}
+                <strong className="text-white">{siteConfig.legalName}</strong>. Our business focuses on designing, developing, licensing, and supporting commercial software products and custom digital engineering systems for organizations across healthcare, education, retail, hospitality, finance, and enterprise operations.
+              </p>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Through our <Link href="/products" className="text-emerald-400 hover:underline font-medium">pre-engineered software product catalog</Link> (including hospital EMR, campus ERP, retail POS, and business management modules) and our <Link href="/services" className="text-emerald-400 hover:underline font-medium">custom engineering &amp; digital growth services</Link>, we help businesses modernize operations, manage workflows securely, and scale reliably.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 p-6 rounded-2xl bg-[#0a0b0f] border border-white/10 space-y-3 text-xs font-mono">
+              <div className="text-emerald-400 font-bold uppercase tracking-wider pb-2 border-b border-white/10">
+                VERIFIED BUSINESS DETAILS
+              </div>
+              <div>
+                <span className="text-slate-500 block text-[10px]">BRAND NAME</span>
+                <span className="text-white font-bold">{siteConfig.name}</span>
+              </div>
+              <div>
+                <span className="text-slate-500 block text-[10px]">LEGAL ENTITY</span>
+                <span className="text-white font-bold">{siteConfig.legalName}</span>
+              </div>
+              <div>
+                <span className="text-slate-500 block text-[10px]">OFFICIAL EMAIL</span>
+                <a href={`mailto:${siteConfig.contact.email}`} className="text-emerald-400 hover:underline break-all">
+                  {siteConfig.contact.email}
+                </a>
+              </div>
+              <div>
+                <span className="text-slate-500 block text-[10px]">CONTACT NUMBER</span>
+                <a href={`tel:${siteConfig.contact.phoneHref}`} className="text-emerald-400 hover:underline">
+                  {siteConfig.contact.phone}
+                </a>
+              </div>
+              <div>
+                <span className="text-slate-500 block text-[10px]">OPERATING LOCATION</span>
+                <span className="text-slate-200">{siteConfig.contact.address}</span>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* ── 2. COMPANY STORY & ORIGINS ── */}
         <CompanyStory />
@@ -94,7 +150,7 @@ export default async function AboutPage() {
                     Japabandhu Kampa
                   </h3>
                   <p className="text-xs font-mono text-teal-400 font-bold uppercase tracking-wider mt-1">
-                    Founder &amp; Director
+                    Founder &amp; Managing Director
                   </p>
                   <p className="text-xs text-slate-400 mt-3 leading-relaxed">
                     Visionary tech leader driving software architecture, SaaS product innovation, and high-impact commercial growth.
@@ -190,7 +246,7 @@ export default async function AboutPage() {
                       Himansu Nayak
                     </h3>
                     <p className="text-xs font-mono text-teal-400 font-bold uppercase tracking-wider mt-1">
-                      Full-Stack Developer (MCA)
+                      Head of Technology &amp; Systems Architecture (MCA)
                     </p>
                     <p className="text-xs text-slate-400 mt-3 leading-relaxed">
                       Architecting modern web applications, high-performance API endpoints, and fluid user experiences.

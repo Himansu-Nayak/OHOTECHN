@@ -6,6 +6,7 @@ import { Bot, Send, User, CheckCircle2, RefreshCw, ShieldCheck, ChevronRight, Al
 import { cn } from '@/lib/utils';
 import { chatWithAi } from '@/api/ai';
 import { ProductDto } from '@/api/types';
+import { siteConfig } from '@/config/site';
 
 function renderInlineStyles(text: string): React.ReactNode {
   const parts: React.ReactNode[] = [];
@@ -128,7 +129,7 @@ function formatAiErrorMessage(error: any): string {
   if (msg.includes('network') || msg.includes('fetch') || msg.includes('failed to fetch')) {
     return 'Our AI advisor is temporarily unavailable. Please try again in a moment.';
   }
-  return "I couldn't complete that request. You can also contact the OHO TECH team for assistance at hello@ohotechn.com.";
+  return `I couldn't complete that request. You can also contact the OHO TECH team for assistance at ${siteConfig.contact.email}.`;
 }
 
 export function AIChatSection() {

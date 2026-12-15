@@ -146,41 +146,41 @@ function ForgotPasswordContent() {
     }
   };
 
-  const inputClass = 'w-full px-4 py-3.5 rounded-2xl bg-[#fafafa] border-2 border-slate-200 text-xs font-medium text-[#0d0d0e] placeholder:text-slate-400 focus:outline-none focus:border-sky-500 transition-colors';
-  const labelClass = 'block text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2';
+  const inputClass = 'w-full px-4 py-3.5 rounded-2xl bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-all';
+  const labelClass = 'block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-2';
 
   return (
-    <div className="bg-[#f7f7f5] text-[#0d0d0e] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#0d0d0e] selection:text-white">
+    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
       <main className="max-w-md w-full mx-auto" id="forgot-password-main">
         
-        <div className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-8 sm:p-10 shadow-sm relative overflow-hidden">
+        <div className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[40px] p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] relative overflow-hidden">
           
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
-              <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-[11px] font-bold uppercase tracking-wider mb-3">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               PASSWORD RESET SERVICE
             </div>
             
-            <h1 className="text-2xl sm:text-3xl font-black text-[#0d0d0e] tracking-tight mb-2">
+            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
               Forgot Password
             </h1>
             
-            <p className="text-xs text-slate-500 font-mono">
+            <p className="text-xs text-slate-400 font-mono">
               Secure single-use Email OTP verification for account password recovery
             </p>
           </div>
 
           {/* Feedback Banners */}
           {errorMsg && (
-            <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+            <div className="mb-6 p-4 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-rose-300 text-xs font-mono flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-mono flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+            <div className="mb-6 p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs font-mono flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
               <span>{successMsg}</span>
             </div>
           )}
@@ -206,7 +206,7 @@ function ForgotPasswordContent() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 <span>{isLoading ? 'Sending Request...' : 'Send Password Reset OTP'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -223,14 +223,14 @@ function ForgotPasswordContent() {
                   type="email"
                   value={email}
                   disabled
-                  className={`${inputClass} opacity-70 bg-slate-100 cursor-not-allowed`}
+                  className={`${inputClass} opacity-70 bg-[#0d0e12] border-white/5 cursor-not-allowed text-slate-400`}
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className={labelClass}>6-Digit Reset Code</label>
-                  <span className="text-[11px] font-mono text-slate-500">10 Min Expiry</span>
+                  <span className="text-[11px] font-mono text-slate-400">10 Min Expiry</span>
                 </div>
                 <div className="relative">
                   <KeyRound className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
@@ -254,7 +254,7 @@ function ForgotPasswordContent() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 <span>{isLoading ? 'Verifying...' : 'Verify OTP Code'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -265,7 +265,7 @@ function ForgotPasswordContent() {
                   type="button"
                   onClick={handleResendOtp}
                   disabled={cooldownSeconds > 0 || isResending}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-sky-600 hover:text-sky-700 disabled:text-slate-400 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-400 hover:text-emerald-300 disabled:text-slate-500 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isResending ? 'animate-spin' : ''}`} />
                   <span>
@@ -299,7 +299,7 @@ function ForgotPasswordContent() {
                   <button
                     type="button"
                     onClick={() => setShowNewPassword(!showNewPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
                   >
                     {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -322,7 +322,7 @@ function ForgotPasswordContent() {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer"
                   >
                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -332,7 +332,7 @@ function ForgotPasswordContent() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.3)] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 <span>{isLoading ? 'Updating Password...' : 'Set New Password'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -343,16 +343,16 @@ function ForgotPasswordContent() {
           {/* Step 4: Success Confirmation */}
           {step === 4 && (
             <div className="text-center space-y-6">
-              <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/30">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <p className="text-xs text-slate-600 font-mono">
+              <p className="text-xs text-slate-300 font-mono">
                 Your password has been changed successfully. You can now log in using your new credentials.
               </p>
               <button
                 type="button"
                 onClick={() => router.push('/login')}
-                className="w-full py-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-extrabold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                className="w-full py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] cursor-pointer"
               >
                 Return To Sign In
               </button>
@@ -360,9 +360,9 @@ function ForgotPasswordContent() {
           )}
 
           {/* Back to Login link */}
-          <div className="mt-8 pt-6 border-t border-slate-200 text-center font-mono text-xs text-slate-500 flex items-center justify-center gap-2">
+          <div className="mt-8 pt-6 border-t border-white/10 text-center font-mono text-xs text-slate-400 flex items-center justify-center gap-2">
             <ArrowLeft className="w-3.5 h-3.5 text-slate-400" />
-            <Link href="/login" className="font-bold text-sky-600 hover:text-sky-700 underline">
+            <Link href="/login" className="font-bold text-emerald-400 hover:text-emerald-300 underline">
               Back to Login
             </Link>
           </div>
@@ -376,7 +376,7 @@ function ForgotPasswordContent() {
 
 export default function ForgotPasswordPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f7f7f5]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#08090b]" />}>
       <ForgotPasswordContent />
     </Suspense>
   );

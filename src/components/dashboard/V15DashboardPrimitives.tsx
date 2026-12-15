@@ -15,14 +15,12 @@ export interface DashboardShellProps {
   theme?: 'light' | 'dark';
 }
 
-export function DashboardShell({ children, className, theme = 'light' }: DashboardShellProps) {
+export function DashboardShell({ children, className, theme = 'dark' }: DashboardShellProps) {
   return (
     <div
       className={cn(
-        'min-h-screen w-full transition-colors duration-200 antialiased selection:bg-orange-100 selection:text-orange-950',
-        theme === 'light'
-          ? 'bg-[#f8f9fe] text-slate-900 bg-[radial-gradient(ellipse_80%_60%_at_5%_-5%,rgba(224,219,254,0.55),transparent),radial-gradient(ellipse_60%_50%_at_95%_0%,rgba(254,226,236,0.55),transparent),radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(243,232,255,0.35),transparent)]'
-          : 'bg-[#0b0c0e] text-slate-100 selection:bg-orange-500/20 selection:text-orange-200',
+        'min-h-screen w-full transition-colors duration-200 antialiased selection:bg-emerald-500 selection:text-slate-950',
+        'bg-[#08090b] text-white',
         className
       )}
     >
@@ -116,21 +114,21 @@ export function V15MetricCard({
   const shouldReduceMotion = useReducedMotion();
 
   const accentStyles = {
-    orange: 'bg-orange-50 text-orange-600 border-orange-100 group-hover:bg-orange-100/80',
-    emerald: 'bg-emerald-50 text-emerald-600 border-emerald-100 group-hover:bg-emerald-100/80',
-    blue: 'bg-sky-50 text-sky-600 border-sky-100 group-hover:bg-sky-100/80',
-    purple: 'bg-purple-50 text-purple-600 border-purple-100 group-hover:bg-purple-100/80',
-    rose: 'bg-rose-50 text-rose-600 border-rose-100 group-hover:bg-rose-100/80',
-    amber: 'bg-amber-50 text-amber-600 border-amber-100 group-hover:bg-amber-100/80',
-    neutral: 'bg-slate-50 text-slate-700 border-slate-100 group-hover:bg-slate-100/80',
+    orange: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 group-hover:bg-emerald-500/20',
+    emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 group-hover:bg-emerald-500/20',
+    blue: 'bg-sky-500/10 text-sky-400 border-sky-500/20 group-hover:bg-sky-500/20',
+    purple: 'bg-purple-500/10 text-purple-400 border-purple-500/20 group-hover:bg-purple-500/20',
+    rose: 'bg-rose-500/10 text-rose-400 border-rose-500/20 group-hover:bg-rose-500/20',
+    amber: 'bg-amber-500/10 text-amber-400 border-amber-500/20 group-hover:bg-amber-500/20',
+    neutral: 'bg-white/5 text-slate-300 border-white/10 group-hover:bg-white/10',
   };
 
   const cardBody = (
     <div
       onClick={onClick}
       className={cn(
-        'group relative bg-white/95 backdrop-blur-sm border border-slate-200/80 rounded-[22px] p-3.5 sm:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02),inset_0_1px_0_rgba(255,255,255,0.7)] transition-[box-shadow,border-color,transform] duration-200 ease-out min-w-0',
-        onClick && 'cursor-pointer hover:border-slate-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.05)] active:scale-[0.98]',
+        'group relative bg-[#111216] border border-white/10 rounded-[22px] p-3.5 sm:p-5 shadow-2xl transition-[box-shadow,border-color,transform] duration-200 ease-out min-w-0',
+        onClick && 'cursor-pointer hover:border-white/20 hover:shadow-2xl active:scale-[0.98]',
         className
       )}
     >
@@ -141,7 +139,7 @@ export function V15MetricCard({
         {Icon && (
           <div
             className={cn(
-              'p-2.5 rounded-xl border transition-colors shrink-0 shadow-2xs',
+              'p-2.5 rounded-xl border transition-colors shrink-0',
               accentStyles[accentColor]
             )}
           >
@@ -151,16 +149,16 @@ export function V15MetricCard({
       </div>
 
       <div className="mt-3.5 flex items-baseline justify-between gap-2">
-        <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+        <div className="text-2xl sm:text-3xl font-black text-white tracking-tight">
           {value}
         </div>
         {trend && (
           <span
             className={cn(
-              'inline-flex items-center gap-0.5 text-xs font-semibold px-2 py-0.5 rounded-full border shadow-2xs',
-              trend.direction === 'up' && 'text-emerald-700 bg-emerald-50 border-emerald-200',
-              trend.direction === 'down' && 'text-rose-700 bg-rose-50 border-rose-200',
-              trend.direction === 'neutral' && 'text-slate-600 bg-slate-50 border-slate-200'
+              'inline-flex items-center gap-0.5 text-xs font-semibold px-2 py-0.5 rounded-full border',
+              trend.direction === 'up' && 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+              trend.direction === 'down' && 'text-rose-400 bg-rose-500/10 border-rose-500/20',
+              trend.direction === 'neutral' && 'text-slate-400 bg-white/5 border-white/10'
             )}
           >
             {trend.direction === 'up' && <ArrowUpRight className="w-3.5 h-3.5" />}
@@ -172,7 +170,7 @@ export function V15MetricCard({
       </div>
 
       {subvalue && (
-        <p className="text-[11px] text-slate-500 mt-1 font-medium truncate">
+        <p className="text-[11px] text-slate-400 mt-1 font-medium truncate">
           {subvalue}
         </p>
       )}
@@ -324,25 +322,25 @@ export function V15Card({
   return (
     <div
       className={cn(
-        'bg-white/95 backdrop-blur-sm border border-slate-200/80 rounded-[22px] shadow-[0_4px_20px_rgba(0,0,0,0.02),inset_0_1px_0_rgba(255,255,255,0.7)] overflow-hidden transition-[box-shadow,border-color] duration-200 ease-out',
+        'bg-[#111216] border border-white/10 rounded-[22px] shadow-2xl overflow-hidden transition-[box-shadow,border-color] duration-200 ease-out text-white',
         className
       )}
     >
       {(title || actions) && (
         <div
           className={cn(
-            'px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/40',
+            'px-5 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#161820]/40',
             headerClassName
           )}
         >
           <div>
             {title && (
-              <h3 className="text-sm font-bold text-slate-900 tracking-tight">
+              <h3 className="text-sm font-bold text-white tracking-tight">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 {subtitle}
               </p>
             )}
@@ -783,10 +781,10 @@ export function V15CalendarWidget({
   const blanks = Array.from({ length: firstDayIndex }, (_, i) => i);
 
   return (
-    <div className={cn('bg-white/95 backdrop-blur-sm p-4 rounded-[22px] border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.02)]', className)}>
-      <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
-        <span className="text-xs font-bold text-slate-800 tracking-tight">{currentMonthName}</span>
-        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+    <div className={cn('bg-[#111216] p-4 rounded-[22px] border border-white/10 shadow-2xl text-white', className)}>
+      <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+        <span className="text-xs font-bold text-white tracking-tight">{currentMonthName}</span>
+        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
           Live
         </span>
       </div>
@@ -813,13 +811,13 @@ export function V15CalendarWidget({
               className={cn(
                 'h-6 w-6 mx-auto rounded-full flex items-center justify-center text-[10px] font-mono transition-colors relative cursor-default',
                 isToday
-                  ? 'bg-orange-500 text-white font-bold shadow-xs'
-                  : 'text-slate-700 hover:bg-slate-100'
+                  ? 'bg-emerald-500 text-slate-950 font-bold shadow-xs'
+                  : 'text-slate-300 hover:bg-white/5'
               )}
             >
               <span>{d}</span>
               {hasEvent && !isToday && (
-                <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-orange-500" />
+                <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-emerald-400" />
               )}
             </div>
           );
@@ -870,22 +868,22 @@ export function V15ActivityTimeline({
             <li key={item.id} className="relative pb-6">
               {!isLast && (
                 <span
-                  className="absolute left-3.5 top-4 -ml-px h-full w-0.5 bg-slate-100"
+                  className="absolute left-3.5 top-4 -ml-px h-full w-0.5 bg-white/10"
                   aria-hidden="true"
                 />
               )}
               <div className="relative flex items-start space-x-3">
-                <div className="relative flex h-7 w-7 items-center justify-center rounded-full bg-slate-50 border border-slate-200/90 shadow-2xs">
+                <div className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#161820] border border-white/10 shadow-2xs">
                   {Icon ? (
-                    <Icon className={cn('h-3.5 w-3.5', item.iconColor || 'text-slate-600')} />
+                    <Icon className={cn('h-3.5 w-3.5', item.iconColor || 'text-slate-400')} />
                   ) : (
-                    <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   )}
                 </div>
                 <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div>
-                    <p className="text-xs font-semibold text-slate-900">{item.title}</p>
-                    <p className="text-[11px] text-slate-500">{item.subtitle}</p>
+                    <p className="text-xs font-semibold text-white">{item.title}</p>
+                    <p className="text-[11px] text-slate-400">{item.subtitle}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {item.badge}
@@ -1004,7 +1002,7 @@ export function V15CircularGauge({
               cx={size / 2}
               cy={size / 2}
               r={radius}
-              stroke="#f1f5f9"
+              stroke="rgba(255, 255, 255, 0.08)"
               strokeWidth={strokeWidth}
               fill="none"
             />
@@ -1023,7 +1021,7 @@ export function V15CircularGauge({
           </svg>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-2xl font-black text-slate-900 tracking-tight leading-none">
+            <span className="text-2xl font-black text-white tracking-tight leading-none">
               {displayValue != null ? displayValue : `${clamped}%`}
             </span>
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">
@@ -1033,7 +1031,7 @@ export function V15CircularGauge({
         </div>
 
         {metrics && metrics.length > 0 && (
-          <div className="grid grid-cols-2 gap-3 w-full mt-4 pt-3 border-t border-slate-100">
+          <div className="grid grid-cols-2 gap-3 w-full mt-4 pt-3 border-t border-white/10">
             {metrics.map((m, idx) => (
               <div key={idx} className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: m.color }} />
@@ -1041,7 +1039,7 @@ export function V15CircularGauge({
                   <span className="text-[10px] font-bold text-slate-400 block uppercase truncate">
                     {m.label}
                   </span>
-                  <span className="text-xs font-black text-slate-800">
+                  <span className="text-xs font-black text-slate-200">
                     {m.value}
                   </span>
                 </div>

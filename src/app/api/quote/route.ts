@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { siteConfig } from '@/config/site';
 
 const resendApiKey = process.env.RESEND_API_KEY;
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
@@ -64,7 +65,7 @@ export async function POST(request: Request) {
     if (resend) {
       const { data, error } = await resend.emails.send({
         from: fromEmail,
-        to: ['kampainfraa@gmail.com'],
+        to: [process.env.QUOTE_RECIPIENT_EMAIL || siteConfig.contact.email],
         replyTo: email.trim(),
         subject: `[OHO TECH] ${escapeHtml(finalSubject)} from ${escapeHtml(name)}`,
         html: `

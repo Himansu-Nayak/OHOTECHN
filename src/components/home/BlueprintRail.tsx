@@ -240,14 +240,16 @@ export function BlueprintRail() {
                 </p>
 
                 {/* Tech Stack Pills */}
-                <div className="flex flex-wrap gap-1.5 mb-6">
+                <div className="flex flex-wrap gap-1.5 mb-6" aria-label={`Tech stack: ${bp.techStack.join(', ')}`}>
                   {bp.techStack.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[10px] text-slate-300 group-hover:border-white/20 transition-colors"
-                    >
-                      {tech}
-                    </span>
+                    <React.Fragment key={i}>
+                      <span
+                        className="px-2 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-[10px] text-slate-300 group-hover:border-white/20 transition-colors"
+                      >
+                        {tech}
+                      </span>
+                      {' '}
+                    </React.Fragment>
                   ))}
                 </div>
               </div>

@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import NextImage from 'next/image';
-import { ArrowRight, Check, Copy, ExternalLink, Key, Search, ShieldCheck, Sparkles, MonitorPlay, ShoppingBag, Loader2, AlertCircle, ChevronLeft, ChevronRight, Eye, Zap } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, Key, Search, ShieldCheck, Sparkles, MonitorPlay, ShoppingBag, Loader2, AlertCircle, ChevronLeft, ChevronRight, Eye, Zap, Scale } from 'lucide-react';
 import { softwareDemos } from '@/config/demos';
 import { cn } from '@/lib/utils';
 import { getProductsApi, getCategoriesApi } from '@/api/products';
@@ -11,6 +11,8 @@ import { ProductDto } from '@/api/types';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
 import { ProductQuickViewModal, isValidLiveDemoUrl } from '@/components/products/ProductQuickViewModal';
+import { ProductComparisonDrawer } from '@/components/products/ProductComparisonDrawer';
+import { DemoIcon } from '@/components/products/DemoIcon';
 import { Product } from '@/config/industries';
 
 interface CategoryFilterItem {
@@ -48,6 +50,25 @@ export default function ProductsCatalogPage() {
   // Quick View Modal state
   const [activeQuickViewProduct, setActiveQuickViewProduct] = React.useState<Product | null>(null);
   const [activeQuickViewCategory, setActiveQuickViewCategory] = React.useState<string>('software');
+
+  // Side-by-Side Comparison Drawer state
+  const [comparedProducts, setComparedProducts] = React.useState<ProductDto[]>([]);
+
+  const handleToggleCompare = (productDto: ProductDto) => {
+    setComparedProducts((prev) => {
+      const exists = prev.some((p) => p.id === productDto.id);
+      if (exists) {
+        showToast(`Removed ${productDto.name} from comparison`, 'info');
+        return prev.filter((p) => p.id !== productDto.id);
+      }
+      if (prev.length >= 3) {
+        showToast('You can compare a maximum of 3 software platforms simultaneously.', 'info');
+        return prev;
+      }
+      showToast(`Added ${productDto.name} to comparison dock`, 'success');
+      return [...prev, productDto];
+    });
+  };
 
   // Load dynamic categories from backend
   React.useEffect(() => {
@@ -177,29 +198,29 @@ export default function ProductsCatalogPage() {
   };
 
   return (
-    <div className="bg-[#f7f7f5] text-[#0d0d0e] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#0d0d0e] selection:text-white">
+    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
       <main className="max-w-[1536px] w-full mx-auto" id="products-catalog-main">
         
         {/* Header Hero Section */}
-        <section className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-sm text-center mb-10 relative overflow-hidden grid-pattern-light" id="products-hero">
+        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-[0_20px_50px_rgba(0,0,0,0.85)] text-center mb-10 relative overflow-hidden grid-pattern-dark" id="products-hero">
           <div className="max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
               TURNKEY SOFTWARE PRODUCTS &amp; ENTERPRISE SOLUTIONS ⚡
             </div>
             
-            <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0d0d0e] mb-6 leading-[1.08]">
+            <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white mb-6 leading-[1.08]">
               Software Products &amp; Live Solution Catalog
             </h1>
             
-            <p className="text-base sm:text-lg lg:text-xl text-slate-600 font-normal max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-slate-400 font-normal max-w-3xl mx-auto leading-relaxed">
               Explore turnkey cloud applications, ERP systems, and enterprise software solutions backed by live API integrations and custom deployment support.
             </p>
           </div>
         </section>
 
         {/* 3-Step Buyer Journey Banner */}
-        <section className="bg-[#0d0d0e] text-white border-2 border-slate-800 rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 mb-10 shadow-2xl relative overflow-hidden grid-pattern-dark">
+        <section className="bg-[#0d0e12] text-white border border-white/10 rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 mb-10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] relative overflow-hidden grid-pattern-dark">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
             <div className="max-w-xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
@@ -214,15 +235,15 @@ export default function ProductsCatalogPage() {
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono shrink-0 max-w-2xl">
-              <div className="p-3.5 rounded-2xl bg-[#141416] border border-white/10">
+              <div className="p-3.5 rounded-2xl bg-[#161820] border border-white/10">
                 <span className="text-emerald-400 font-extrabold block mb-1">1. Test-Drive</span>
                 <p className="text-[11px] text-slate-300">Click "Quick View" to copy 1-click admin credentials and test live demo.</p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#141416] border border-white/10">
+              <div className="p-3.5 rounded-2xl bg-[#161820] border border-white/10">
                 <span className="text-emerald-400 font-extrabold block mb-1">2. Review</span>
                 <p className="text-[11px] text-slate-300">Explore admin panels &amp; workflows to confirm exact suitability.</p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#141416] border border-white/10">
+              <div className="p-3.5 rounded-2xl bg-[#161820] border border-white/10">
                 <span className="text-emerald-400 font-extrabold block mb-1">3. Purchase</span>
                 <p className="text-[11px] text-slate-300">Pay to receive full source code &amp; production deployment SLA.</p>
               </div>
@@ -231,9 +252,9 @@ export default function ProductsCatalogPage() {
         </section>
 
         {/* Search & Filter Section */}
-        <section className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-6 sm:p-8 shadow-sm mb-10" id="products-filter-section">
+        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.85)] mb-10" id="products-filter-section">
           
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 pb-6 border-b border-slate-200">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 pb-6 border-b border-white/10">
             {/* Search Input */}
             <div className="relative w-full lg:w-96">
               <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
@@ -242,7 +263,7 @@ export default function ProductsCatalogPage() {
                 placeholder="Search products by title or keywords..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 rounded-full bg-[#fafafa] border-2 border-slate-200 text-xs font-medium text-[#0d0d0e] placeholder:text-slate-400 focus:outline-none focus:border-sky-500 transition-colors"
+                className="w-full pl-11 pr-4 py-3 rounded-full bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-colors"
               />
             </div>
 
@@ -253,10 +274,10 @@ export default function ProductsCatalogPage() {
                   key={cat.id}
                   onClick={() => handleCategorySelect(cat.id)}
                   className={cn(
-                    "px-4 py-2 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all border-2",
+                    "px-4 py-2 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all border",
                     selectedCategory === cat.id
-                      ? "bg-[#0d0d0e] text-white border-[#0d0d0e] shadow-sm"
-                      : "bg-[#fafafa] text-slate-700 border-slate-200 hover:border-slate-400"
+                      ? "bg-emerald-500 text-black border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.3)]"
+                      : "bg-[#161820] text-slate-300 border-white/10 hover:border-white/25 hover:text-white"
                   )}
                 >
                   {cat.label}
@@ -265,12 +286,12 @@ export default function ProductsCatalogPage() {
             </div>
           </div>
 
-          <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-slate-500">
+          <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-slate-400">
             <span>
               {loading ? 'Loading catalog...' : `Displaying ${products.length} of ${totalElements} Cloud Products`}
             </span>
-            <span className="flex items-center gap-1.5 text-emerald-600 font-bold">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+            <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
               Production SLA &amp; 1-Click Demo Ready
             </span>
           </div>
@@ -278,14 +299,14 @@ export default function ProductsCatalogPage() {
         </section>
 
         {error && (
-          <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono flex items-center justify-between gap-4">
+          <div className="mb-6 p-4 rounded-2xl bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
               <span>{error}</span>
             </div>
             <button
               onClick={() => fetchProducts()}
-              className="px-3 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-900 font-bold transition-colors cursor-pointer"
+              className="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold transition-colors cursor-pointer border border-amber-500/30"
             >
               Retry Sync
             </button>
@@ -298,23 +319,23 @@ export default function ProductsCatalogPage() {
             {[1, 2, 3, 4, 5, 6].map((idx) => (
               <div
                 key={idx}
-                className="bg-white border-2 border-slate-200 rounded-[32px] p-7 animate-pulse space-y-4"
+                className="bg-[#111216] border border-white/10 rounded-[32px] p-7 animate-pulse space-y-4"
               >
-                <div className="h-44 bg-slate-100 rounded-2xl w-full" />
-                <div className="h-6 bg-slate-100 rounded-lg w-3/4" />
-                <div className="h-4 bg-slate-100 rounded-lg w-full" />
-                <div className="h-16 bg-slate-50 rounded-2xl border border-slate-100" />
+                <div className="h-44 bg-[#161820] rounded-2xl w-full" />
+                <div className="h-6 bg-[#161820] rounded-lg w-3/4" />
+                <div className="h-4 bg-[#161820] rounded-lg w-full" />
+                <div className="h-16 bg-[#161820] rounded-2xl border border-white/5" />
               </div>
             ))}
           </div>
         ) : products.length === 0 ? (
           /* Empty Search / Filter State */
-          <section className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-6 sm:p-12 shadow-sm text-center" id="products-empty-section">
-            <div className="w-16 h-16 rounded-3xl bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto mb-4 text-slate-400">
+          <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-6 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.85)] text-center" id="products-empty-section">
+            <div className="w-16 h-16 rounded-3xl bg-[#161820] border border-white/10 flex items-center justify-center mx-auto mb-4 text-slate-400">
               <Search className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-black text-[#0d0d0e] mb-2 tracking-tight">No Products Found</h3>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-6 leading-relaxed">
+            <h3 className="text-2xl font-black text-white mb-2 tracking-tight">No Products Found</h3>
+            <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-6 leading-relaxed">
               We couldn't find any software solutions matching your current category filter or search query.
             </p>
             <button
@@ -323,14 +344,14 @@ export default function ProductsCatalogPage() {
                 setSearchQuery('');
                 setPage(0);
               }}
-              className="px-6 py-3 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
+              className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.3)]"
             >
               Reset All Filters
             </button>
           </section>
         ) : (
           /* Products Grid */
-          <section className="bg-white border-2 border-slate-300 rounded-[32px] sm:rounded-[44px] p-4 sm:p-8 lg:p-12 shadow-sm" id="products-grid-section">
+          <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-4 sm:p-8 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.85)]" id="products-grid-section">
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {products.map((product) => {
@@ -344,7 +365,7 @@ export default function ProductsCatalogPage() {
                 return (
                   <div
                     key={product.id}
-                    className="bg-[#fafafa] border-2 border-slate-200 hover:border-emerald-500 rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 transition-all duration-300 flex flex-col justify-between hover:shadow-2xl relative overflow-hidden group"
+                    className="bg-[#161820] border border-white/10 hover:border-emerald-500/40 rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 transition-all duration-300 flex flex-col justify-between shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.9)] hover:-translate-y-1 relative overflow-hidden group"
                   >
                     <div>
                       {/* Product Header Image Visual Card */}
@@ -360,8 +381,9 @@ export default function ProductsCatalogPage() {
 
                         {/* Top Badges Overlaid on Image */}
                         <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                          <span className="text-[10px] font-mono font-extrabold px-3 py-1 rounded-full bg-[#0d0d0e]/80 text-emerald-400 border border-emerald-500/40 backdrop-blur-md uppercase tracking-wider shadow-sm">
-                            {product.serviceType || product.categoryName || 'Software Module'}
+                          <span className="text-[10px] font-mono font-extrabold px-3 py-1 rounded-full bg-[#0d0d0e]/80 text-emerald-400 border border-emerald-500/40 backdrop-blur-md uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                            <DemoIcon slug={product.name} category={product.categoryName} size={11} className="text-emerald-400" />
+                            <span>{product.serviceType || product.categoryName || 'Software Module'}</span>
                           </span>
                           <span className="text-[10px] font-mono text-white/80 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
                             #PROD-0{product.id}
@@ -370,38 +392,55 @@ export default function ProductsCatalogPage() {
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-xl font-extrabold text-[#0d0d0e] mb-2 leading-tight group-hover:text-emerald-700 transition-colors">
+                      <h3 className="text-xl font-extrabold tracking-[-0.025em] text-white mb-2 leading-tight group-hover:text-emerald-400 transition-colors">
                         {product.name}
                       </h3>
 
                       {/* Description */}
-                      <p className="text-xs text-slate-600 leading-relaxed mb-5 line-clamp-3">
+                      <p className="text-xs text-slate-400 leading-relaxed mb-5 line-clamp-3">
                         {product.description}
                       </p>
 
                       {/* Price & Stock Badge */}
-                      <div className="mb-6 p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between shadow-xs">
+                      <div className="mb-4 p-4 rounded-2xl bg-[#111216] border border-white/10 flex items-center justify-between">
                         <div>
                           <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Starting Price</div>
-                          <div className="text-lg font-black text-[#0d0d0e]">{priceFormatted}</div>
+                          <div className="text-lg font-black tracking-[-0.03em] text-white">{priceFormatted}</div>
                         </div>
 
                         <div className="text-right">
-                          <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Availability</div>
-                          <div className="text-xs font-extrabold text-emerald-600 flex items-center gap-1 justify-end">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                            In Stock ({product.stock || 50})
+                          <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Licensing Status</div>
+                          <div className="text-xs font-extrabold text-emerald-400 flex items-center gap-1 justify-end">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                            Instant License • Ready
                           </div>
                         </div>
+                      </div>
+
+                      {/* Compare Toggle Pill */}
+                      <div className="mb-5 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleCompare(product)}
+                          className={cn(
+                            "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer border",
+                            comparedProducts.some((p) => p.id === product.id)
+                              ? "bg-emerald-500 text-black border-emerald-500 font-extrabold"
+                              : "bg-[#111216] hover:bg-white/5 text-slate-300 border-white/10"
+                          )}
+                        >
+                          <Scale className="w-3 h-3" />
+                          <span>{comparedProducts.some((p) => p.id === product.id) ? 'Comparing' : 'Compare Platform'}</span>
+                        </button>
                       </div>
                     </div>
 
                     {/* Card Action Buttons */}
-                    <div className="relative z-10 pt-4 border-t border-slate-200/80 space-y-2">
+                    <div className="relative z-10 pt-4 border-t border-white/10 space-y-2">
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => openQuickView(product)}
-                          className="flex-1 py-3 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#0d0d0e] font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="flex-1 py-3 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(16,185,129,0.25)] flex items-center justify-center gap-1.5 cursor-pointer hover:-translate-y-0.5"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>Test-Drive Quick View</span>
@@ -410,7 +449,7 @@ export default function ProductsCatalogPage() {
                         <button
                           onClick={() => handleAddToCart(product.id)}
                           disabled={cartLoading}
-                          className="py-3 px-3.5 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-mono font-bold text-xs transition-all shadow-md shrink-0 cursor-pointer disabled:opacity-50"
+                          className="py-3 px-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono font-bold text-xs transition-all border border-white/10 shrink-0 cursor-pointer disabled:opacity-50 hover:-translate-y-0.5"
                           aria-label="Add to cart"
                         >
                           <ShoppingBag className="w-4 h-4" />
@@ -420,7 +459,7 @@ export default function ProductsCatalogPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <Link
                           href={`/products/${product.id}#amount-payment-section`}
-                          className="py-2.5 px-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center flex items-center justify-center gap-1 shadow-xs"
+                          className="py-2.5 px-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center flex items-center justify-center gap-1 shadow-2xs hover:-translate-y-0.5"
                         >
                           <Zap className="w-3 h-3" />
                           <span>Buy Now (₹ INR)</span>
@@ -428,7 +467,7 @@ export default function ProductsCatalogPage() {
 
                         <Link
                           href={`/get-quote?product=${encodeURIComponent(product.name)}`}
-                          className="py-2.5 px-3 rounded-full bg-white hover:bg-slate-100 text-slate-800 font-mono font-bold text-[10px] uppercase tracking-wider border border-slate-300 transition-all text-center truncate"
+                          className="py-2.5 px-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center truncate hover:-translate-y-0.5"
                         >
                           Request Quote
                         </Link>
@@ -441,23 +480,23 @@ export default function ProductsCatalogPage() {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="mt-12 pt-8 border-t border-slate-200 flex items-center justify-between">
+              <div className="mt-12 pt-8 border-t border-white/10 flex items-center justify-between">
                 <button
                   onClick={() => setPage((p) => Math.max(0, p - 1))}
                   disabled={page === 0}
-                  className="px-4 py-2 rounded-full border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 flex items-center gap-1"
+                  className="px-4 py-2 rounded-full border border-white/10 bg-[#161820] text-xs font-bold text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-40 flex items-center gap-1"
                 >
                   <ChevronLeft className="w-4 h-4" /> Previous
                 </button>
 
-                <div className="text-xs font-mono font-bold text-slate-600">
+                <div className="text-xs font-mono font-bold text-slate-400">
                   Page {page + 1} of {totalPages}
                 </div>
 
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
                   disabled={page >= totalPages - 1}
-                  className="px-4 py-2 rounded-full border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 flex items-center gap-1"
+                  className="px-4 py-2 rounded-full border border-white/10 bg-[#161820] text-xs font-bold text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-40 flex items-center gap-1"
                 >
                   Next <ChevronRight className="w-4 h-4" />
                 </button>
@@ -468,6 +507,14 @@ export default function ProductsCatalogPage() {
         )}
 
       </main>
+
+      {/* Side-by-Side Comparison Drawer */}
+      <ProductComparisonDrawer
+        selectedProducts={comparedProducts}
+        onRemove={(id) => setComparedProducts((prev) => prev.filter((p) => p.id !== id))}
+        onClear={() => setComparedProducts([])}
+        onOpenLiveDemo={(prod) => openQuickView(prod)}
+      />
 
       {/* Quick View Modal */}
       {activeQuickViewProduct && (

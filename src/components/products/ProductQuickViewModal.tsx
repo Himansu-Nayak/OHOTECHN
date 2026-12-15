@@ -3,7 +3,10 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { Product } from '@/config/industries';
-import { X, ExternalLink, Copy, Check, ShieldCheck, Sparkles, Box, Key, Mail, Lock, ShieldAlert, ArrowRight, AlertTriangle, ShoppingBag, Info } from 'lucide-react';
+import { softwareDemos } from '@/config/demos';
+import { useToast } from '@/context/ToastContext';
+import { X, ExternalLink, Copy, Check, ShieldCheck, Sparkles, Box, Key, Mail, Lock, ShieldAlert, ArrowRight, AlertTriangle, ShoppingBag, Info, UserCheck } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export function isValidLiveDemoUrl(url?: string): boolean {
   if (!url || typeof url !== 'string') return false;
@@ -20,11 +23,25 @@ interface ProductQuickViewModalProps {
 }
 
 export function ProductQuickViewModal({ product, industrySlug, onClose }: ProductQuickViewModalProps) {
+  const { showToast } = useToast();
   const [copiedField, setCopiedField] = React.useState<string | null>(null);
   const [demoNotice, setDemoNotice] = React.useState<string | null>(null);
   const [sandboxEmail, setSandboxEmail] = React.useState('');
   const [isSandboxUnlocked, setIsSandboxUnlocked] = React.useState(false);
   const [unlockError, setUnlockError] = React.useState('');
+  const [activeAccountIdx, setActiveAccountIdx] = React.useState<number>(0);
+
+  // Match demo from config to find multi-role accounts
+  const matchedDemo = React.useMemo(() => {
+    if (!product) return null;
+    return softwareDemos.find(
+      (d) =>
+        d.slug === product.slug ||
+        d.id === product.id ||
+        d.title.toLowerCase().trim() === product.name.toLowerCase().trim() ||
+        product.name.toLowerCase().includes(d.title.toLowerCase())
+    );
+  }, [product]);
 
   // Keyboard Escape listener
   React.useEffect(() => {
@@ -37,16 +54,31 @@ export function ProductQuickViewModal({ product, industrySlug, onClose }: Produc
 
   if (!product) return null;
 
+  const accounts = matchedDemo?.accounts && matchedDemo.accounts.length > 0
+    ? matchedDemo.accounts
+    : [
+        {
+          role: 'Administrator',
+          email: product.adminCredentials?.email || `admin@${product.slug}.ohotechn.com`,
+          password: product.adminCredentials?.password || 'Sandbox@2026',
+          url: product.demoUrl,
+        },
+      ];
+
+  const currentAccount = accounts[activeAccountIdx] || accounts[0];
+
   const copyToClipboard = (text: string, fieldName: string) => {
     navigator.clipboard.writeText(text);
     setCopiedField(fieldName);
+    showToast(`Copied ${fieldName} to clipboard!`, 'info');
     setTimeout(() => setCopiedField(null), 2000);
   };
 
-  const hasValidDemo = isValidLiveDemoUrl(product.demoUrl);
-  const demoUrl = hasValidDemo ? product.demoUrl : undefined;
-  const adminEmail = product.adminCredentials?.email || `admin@${product.slug}.ohotechn.com`;
-  const adminPassword = product.adminCredentials?.password || 'Sandbox@2026';
+  const activeDemoUrl = currentAccount.url || product.demoUrl || matchedDemo?.mainDemoUrl || matchedDemo?.frontendUrl;
+  const hasValidDemo = isValidLiveDemoUrl(activeDemoUrl);
+  const demoUrl = hasValidDemo ? activeDemoUrl : undefined;
+  const userIdentifier = currentAccount.email || currentAccount.username || product.adminCredentials?.email || `admin@${product.slug}.ohotechn.com`;
+  const userPassword = currentAccount.password || product.adminCredentials?.password || 'Sandbox@2026';
 
   const handleUnlockSandbox = (e: React.FormEvent) => {
     e.preventDefault();
@@ -203,19 +235,40 @@ export function ProductQuickViewModal({ product, industrySlug, onClose }: Produc
                   Ephemeral staging sandbox granted for: <span className="font-bold text-white">{sandboxEmail}</span>
                 </div>
 
-                {/* Admin Email */}
+                {/* Multi-Role Account Tabs */}
+                {accounts.length > 1 && (
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 pb-1">
+                    {accounts.map((acc, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveAccountIdx(idx)}
+                        className={cn(
+                          "px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase transition-all whitespace-nowrap border cursor-pointer",
+                          activeAccountIdx === idx
+                            ? "bg-emerald-500 text-slate-950 border-emerald-400 shadow-sm"
+                            : "bg-white/5 hover:bg-white/10 text-slate-300 border-white/10"
+                        )}
+                      >
+                        {acc.role}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Role Username / Email */}
                 <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono">
                   <div className="flex items-center gap-2.5 text-slate-300 truncate">
-                    <Mail className="w-4 h-4 text-slate-400 shrink-0" />
-                    <span className="text-slate-400">Sandbox User:</span>
-                    <span className="text-white font-bold truncate">{adminEmail}</span>
+                    <UserCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span className="text-slate-400">{currentAccount.role} Login:</span>
+                    <span className="text-white font-bold truncate">{userIdentifier}</span>
                   </div>
 
                   <button
-                    onClick={() => copyToClipboard(adminEmail, 'email')}
+                    onClick={() => copyToClipboard(userIdentifier, 'Username / Email')}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 hover:bg-emerald-500 hover:text-[#0d0d0e] text-slate-200 text-[11px] font-mono font-bold transition-all shrink-0 ml-2 cursor-pointer"
                   >
-                    {copiedField === 'email' ? (
+                    {copiedField === 'Username / Email' ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-300" />
                         <span>Copied!</span>
@@ -229,19 +282,19 @@ export function ProductQuickViewModal({ product, industrySlug, onClose }: Produc
                   </button>
                 </div>
 
-                {/* Admin Password */}
+                {/* Role Password */}
                 <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 text-xs font-mono">
                   <div className="flex items-center gap-2.5 text-slate-300 truncate">
                     <Lock className="w-4 h-4 text-slate-400 shrink-0" />
-                    <span className="text-slate-400">Sandbox Key:</span>
-                    <span className="text-white font-bold truncate">{adminPassword}</span>
+                    <span className="text-slate-400">Password:</span>
+                    <span className="text-white font-bold truncate">{userPassword}</span>
                   </div>
 
                   <button
-                    onClick={() => copyToClipboard(adminPassword, 'password')}
+                    onClick={() => copyToClipboard(userPassword, 'Password')}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 hover:bg-emerald-500 hover:text-[#0d0d0e] text-slate-200 text-[11px] font-mono font-bold transition-all shrink-0 ml-2 cursor-pointer"
                   >
-                    {copiedField === 'password' ? (
+                    {copiedField === 'Password' ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-300" />
                         <span>Copied!</span>

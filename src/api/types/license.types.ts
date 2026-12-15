@@ -21,6 +21,21 @@ export interface License {
   updatedAt?: string;
 }
 
+export interface LicensePublicDto {
+  id: number;
+  licenseKey: string;
+  status: LicenseStatus;
+  productId?: number;
+  productName?: string;
+  productSlug?: string;
+  planName?: string;
+  activationLimit: number;
+  activationCount: number;
+  issuedAt?: string;
+  expiresAt?: string;
+  revokedAt?: string;
+}
+
 export interface DeviceActivation {
   id: number;
   licenseId?: number;

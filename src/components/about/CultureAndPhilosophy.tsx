@@ -43,7 +43,7 @@ export function CultureAndPhilosophy() {
       num: '04',
       title: 'Integrated Commercial Velocity',
       subtitle: 'CODE × MARKET REACH',
-      desc: 'Clean architecture exists to power commercial growth. We couple robust backend systems with omnichannel growth engines, search optimization, and performance campaigns that reach hundreds of millions.',
+      desc: 'Clean architecture exists to power commercial growth. We couple robust backend systems with omnichannel growth engines, search optimization, and digital marketing campaigns tailored to client growth goals.',
       icon: Zap,
       accent: '#f59e0b'
     }
@@ -121,8 +121,8 @@ export function CultureAndPhilosophy() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-white/5 font-mono text-[10px] text-slate-400 uppercase flex items-center justify-between">
-                <span>COMMITMENT • SLA GUARANTEED</span>
-                <span className="text-emerald-400 font-bold">100% VERIFIED</span>
+                <span>COMMITMENT • SLA BACKED</span>
+                <span className="text-emerald-400 font-bold">ENGINEERING STANDARD</span>
               </div>
             </div>
           );

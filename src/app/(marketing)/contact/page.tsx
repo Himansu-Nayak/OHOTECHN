@@ -34,6 +34,8 @@ const PROJECT_TYPES = [
   { id: 'ai-automation', label: 'AI OCR & Document Pipeline' },
   { id: 'cloud-infrastructure', label: 'Cloud Scaling & Microservices' },
   { id: 'digital-growth', label: 'Digital Growth & Performance SEO' },
+  { id: 'billing-licensing', label: 'Product Licensing, Billing & Refund Support' },
+  { id: 'general-enquiry', label: 'General Business & Partnership Enquiry' },
 ];
 
 const BUDGET_TIERS = [
@@ -239,7 +241,8 @@ export default function ContactPage() {
           </h1>
 
           <p className="text-base sm:text-xl text-slate-300 font-normal leading-relaxed max-w-3xl">
-            Directly connect with Founder &amp; Director Japabandhu Kampa and lead system architects. We review operational bottlenecks, data schemas, and latency budgets with guaranteed 24-hour turnaround.
+            Connect with <strong className="text-white">{siteConfig.name}</strong>, operated by{' '}
+            <strong className="text-white">{siteConfig.legalName}</strong>, for custom software development, turnkey software product licensing, billing support, and enterprise enquiries.
           </p>
         </header>
 
@@ -550,7 +553,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-white">Japabandhu Kampa</div>
-                  <div className="text-[11px] font-mono text-teal-400">Founder &amp; Director, OHO TECH</div>
+                  <div className="text-[11px] font-mono text-teal-400">Founder &amp; Managing Director, OHO TECH</div>
                 </div>
               </div>
 
@@ -560,14 +563,14 @@ export default function ContactPage() {
                   <div className="w-12 h-12 rounded-full overflow-hidden relative border border-teal-400/40 shrink-0">
                     <Image
                       src="/himansu_nayak.png"
-                      alt="Himansu Nayak - Full-Stack Developer (MCA)"
+                      alt="Himansu Nayak - Head of Technology & Systems Architecture (MCA)"
                       fill
                       className="object-cover object-top"
                     />
                   </div>
                   <div>
                     <div className="text-xs font-bold text-white">Himansu Nayak</div>
-                    <div className="text-[11px] font-mono text-slate-400">Full-Stack Developer (MCA)</div>
+                    <div className="text-[11px] font-mono text-slate-400">Head of Technology &amp; Systems Architecture (MCA)</div>
                   </div>
                 </div>
 
@@ -583,47 +586,91 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Direct Coordinates */}
+            {/* Official Corporate Identity & Direct Coordinates */}
             <div className="rounded-3xl bg-[#111216]/90 border border-white/10 p-6 sm:p-8 space-y-6 shadow-xl">
-              <h3 className="text-sm font-mono font-bold text-emerald-400 uppercase tracking-wider">
-                COMMUNICATION COORDINATES
-              </h3>
+              <div>
+                <h3 className="text-sm font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                  OFFICIAL COMPANY &amp; CONTACT DETAILS
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">
+                  Verified business identity and direct enquiry channels.
+                </p>
+              </div>
 
               <div className="space-y-4 text-xs font-mono">
                 <div className="flex items-start gap-3 text-slate-300">
-                  <Mail className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Building2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-500 block text-[10px]">DIRECT EMAIL</span>
-                    <a href={`mailto:${siteConfig.contact.email}`} className="text-white hover:text-emerald-400 transition-colors">
+                    <span className="text-slate-500 block text-[10px]">BRAND &amp; LEGAL ENTITY</span>
+                    <div className="text-white font-bold">{siteConfig.name}</div>
+                    <div className="text-slate-300 mt-0.5">Operated by {siteConfig.legalName}</div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 text-slate-300">
+                  <Mail className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <span className="text-slate-500 block text-[10px]">OFFICIAL BUSINESS EMAIL</span>
+                    <a href={`mailto:${siteConfig.contact.email}`} className="text-white hover:text-emerald-400 transition-colors break-all underline decoration-white/20 underline-offset-2">
                       {siteConfig.contact.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 text-slate-300">
-                  <Phone className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Phone className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-500 block text-[10px]">PHONE / WHATSAPP</span>
-                    <a href={`tel:${siteConfig.contact.phone}`} className="text-white hover:text-emerald-400 transition-colors">
+                    <span className="text-slate-500 block text-[10px]">PHONE / BUSINESS SUPPORT</span>
+                    <a href={`tel:${siteConfig.contact.phoneHref}`} className="text-white hover:text-emerald-400 transition-colors underline decoration-white/20 underline-offset-2">
                       {siteConfig.contact.phone}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 text-slate-300">
-                  <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-500 block text-[10px]">HEADQUARTERS</span>
+                    <span className="text-slate-500 block text-[10px]">OPERATING LOCATION</span>
                     <span className="text-white">{siteConfig.contact.address}</span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3 text-slate-300">
-                  <Clock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <Clock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-500 block text-[10px]">STUDIO HOURS</span>
+                    <span className="text-slate-500 block text-[10px]">BUSINESS HOURS</span>
                     <span className="text-white">{siteConfig.contact.hours}</span>
                   </div>
+                </div>
+              </div>
+
+              {/* Business Enquiry Options */}
+              <div className="pt-4 border-t border-white/10 space-y-2.5">
+                <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+                  BUSINESS ENQUIRY CHANNELS
+                </div>
+                <div className="grid grid-cols-1 gap-2 text-xs">
+                  <a
+                    href={`mailto:${siteConfig.contact.email}?subject=Custom%20Software%20%26%20Project%20Enquiry`}
+                    className="p-3 rounded-xl bg-black/40 border border-white/10 hover:border-emerald-500/40 transition-colors flex items-center justify-between"
+                  >
+                    <span className="text-slate-200 font-medium">Project &amp; Custom Software Enquiries</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  </a>
+                  <a
+                    href={`mailto:${siteConfig.contact.email}?subject=Product%20Licensing%20%26%20Billing%20Support`}
+                    className="p-3 rounded-xl bg-black/40 border border-white/10 hover:border-emerald-500/40 transition-colors flex items-center justify-between"
+                  >
+                    <span className="text-slate-200 font-medium">Product Licensing, Billing &amp; Refunds</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  </a>
+                  <Link
+                    href="/book-demo"
+                    className="p-3 rounded-xl bg-black/40 border border-white/10 hover:border-emerald-500/40 transition-colors flex items-center justify-between"
+                  >
+                    <span className="text-slate-200 font-medium">Schedule a Live Product Demonstration</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  </Link>
                 </div>
               </div>
             </div>

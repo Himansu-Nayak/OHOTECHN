@@ -1,13 +1,15 @@
 export const siteConfig = {
   name: 'OHO TECH',
+  legalName: 'COGNISOFTO TECHNOLOGIES PRIVATE LIMITED',
   tagline: 'Software, Digital Platforms & Business Growth',
   description:
-    'OHO TECH designs and develops custom software applications, web platforms, mobile apps, ERP systems, and data-driven digital growth strategies for businesses.',
+    'OHO TECH, operated by COGNISOFTO TECHNOLOGIES PRIVATE LIMITED, designs and develops custom software applications, web platforms, mobile apps, ERP systems, and data-driven digital growth strategies for businesses.',
   url: 'https://ohotechn.com',
 
   contact: {
-    email: 'hello@ohotechn.com',
-    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+91 76840 54872',
+    email: 'cognisoftoho@gmail.com',
+    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || '+91 7077705885',
+    phoneHref: (process.env.NEXT_PUBLIC_CONTACT_PHONE || '+91 7077705885').replace(/\s+/g, ''),
     address: 'Bhubaneswar, Odisha, India',
     hours: 'Mon – Sat, 9:00 AM – 7:00 PM IST',
   },

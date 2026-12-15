@@ -1,6 +1,7 @@
 package com.ohotech.backend.service;
 
 import com.ohotech.backend.dto.DeviceActivationRequest;
+import com.ohotech.backend.dto.LicensePublicDto;
 import com.ohotech.backend.entity.*;
 import com.ohotech.backend.exception.BadRequestException;
 import com.ohotech.backend.exception.ResourceNotFoundException;
@@ -60,6 +61,30 @@ public class LicenseService {
                 .orElseThrow(() -> new ResourceNotFoundException("License", "licenseKey", licenseKey));
         checkAndUpdateExpiry(license);
         return license;
+    }
+
+    @Transactional
+    public LicensePublicDto getLicensePublicByKey(String licenseKey) {
+        License license = getLicenseByKey(licenseKey);
+        return mapToPublicDto(license);
+    }
+
+    public LicensePublicDto mapToPublicDto(License license) {
+        if (license == null) return null;
+        return LicensePublicDto.builder()
+                .id(license.getId())
+                .licenseKey(license.getLicenseKey())
+                .status(license.getStatus())
+                .productId(license.getProduct() != null ? license.getProduct().getId() : null)
+                .productName(license.getProduct() != null ? license.getProduct().getName() : null)
+                .productSlug(license.getProduct() != null ? license.getProduct().getSlug() : null)
+                .planName(license.getProductPlan() != null ? license.getProductPlan().getName() : null)
+                .activationLimit(license.getActivationLimit())
+                .activationCount(license.getActivationCount())
+                .issuedAt(license.getIssuedAt())
+                .expiresAt(license.getExpiresAt())
+                .revokedAt(license.getRevokedAt())
+                .build();
     }
 
     @Transactional

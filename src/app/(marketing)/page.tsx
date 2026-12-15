@@ -1,8 +1,10 @@
 'use client';
 
 import * as React from 'react';
+import { VelocityCircuitTracer } from '@/components/ui/VelocityCircuitTracer';
 import { HeroExperience } from '@/components/home/HeroExperience';
 import { InteractiveMarquee } from '@/components/ui/InteractiveMarquee';
+import { EnterpriseTrustStrip } from '@/components/home/EnterpriseTrustStrip';
 import { PlatformEnginesShowcase } from '@/components/home/PlatformEnginesShowcase';
 import { ProductDiscoveryBanner } from '@/components/home/ProductDiscoveryBanner';
 import { ServicesExperience } from '@/components/home/ServicesExperience';
@@ -31,11 +33,17 @@ export default function HomePage() {
   return (
     <div className="w-full bg-transparent text-[#e8e8e6] min-h-screen overflow-x-hidden">
       
+      {/* Bespoke MNC Velocity Reactive Data Pipeline Spine */}
+      <VelocityCircuitTracer />
+
       {/* 01. Hero Experience (Locked 2) */}
       <HeroExperience />
 
       {/* 02. Continuous Flowing Ecosystem Trust Ribbon */}
       <InteractiveMarquee />
+
+      {/* Enterprise Architecture & Security Trust Strip */}
+      <EnterpriseTrustStrip theme="dark" />
 
       {/* 03. ONE PLATFORM // THREE ENGINES (Locked 3 - Second Section) */}
       <PlatformEnginesShowcase />

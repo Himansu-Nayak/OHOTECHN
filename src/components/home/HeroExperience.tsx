@@ -3,7 +3,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Globe, ShieldCheck, Activity } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useMotion } from '@/components/experience/MotionContext';
@@ -222,8 +222,21 @@ export function HeroExperience() {
       {/* ======================================================== */}
       <div className="relative z-20 max-w-7xl mx-auto w-full min-h-[80vh] sm:min-h-[84vh] lg:min-h-[86vh] flex flex-col justify-center px-4 sm:px-8 lg:px-16 pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-12 pointer-events-auto">
         
+        {/* Enterprise Global Operations Status Bar */}
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 mb-4 sm:mb-6 font-mono text-[10px] sm:text-[11px] text-slate-300">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/10 backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-white font-bold">SYSTEM STATUS:</span>
+            <span className="text-emerald-400 font-bold">NOMINAL (99.999% SLA)</span>
+          </div>
+          <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/10 backdrop-blur-md text-slate-400">
+            <Globe className="w-3.5 h-3.5 text-sky-400" />
+            <span>PRIMARY REGION: ap-south-1</span>
+          </div>
+        </div>
+
         {/* Cinematic Kinetic Headline */}
-        <div className="space-y-1 sm:space-y-1.5 mb-4 sm:mb-6 select-none">
+        <h1 className="space-y-1 sm:space-y-1.5 mb-4 sm:mb-6 select-none">
           <div className="overflow-hidden py-0.5">
             <div 
               ref={headlineLine1Ref}
@@ -236,10 +249,13 @@ export function HeroExperience() {
           <div className="overflow-hidden py-0.5">
             <div 
               ref={headlineLine2Ref}
+              aria-label="DESIGN × ENGINEERING"
               className="will-change-transform text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl min-[1800px]:text-8xl font-black tracking-[-0.04em] text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 leading-[0.88] uppercase flex flex-wrap items-center gap-x-2 sm:gap-x-4 drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]"
             >
               <span>DESIGN</span>
-              <span className="text-white/40 font-mono text-xl sm:text-3xl lg:text-5xl font-light">×</span>
+              {' '}
+              <span className="text-white/40 font-mono text-xl sm:text-3xl lg:text-5xl font-light" aria-hidden="true">×</span>
+              {' '}
               <span>ENGINEERING</span>
             </div>
           </div>
@@ -252,7 +268,7 @@ export function HeroExperience() {
               INNOVATION.
             </div>
           </div>
-        </div>
+        </h1>
 
         {/* Supporting Editorial Statement */}
         <div className="max-w-2xl sm:max-w-3xl">

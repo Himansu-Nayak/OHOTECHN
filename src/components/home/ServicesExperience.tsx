@@ -264,14 +264,16 @@ export function ServicesExperience() {
                 </p>
 
                 {/* Technologies Tag Cloud */}
-                <div className="flex flex-wrap gap-2 pt-2">
+                <div className="flex flex-wrap gap-2 pt-2" aria-label={`Technologies: ${activeService.technologies.join(', ')}`}>
                   {activeService.technologies.map((tech, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-300"
-                    >
-                      {tech}
-                    </span>
+                    <React.Fragment key={tIdx}>
+                      <span
+                        className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-300"
+                      >
+                        {tech}
+                      </span>
+                      {' '}
+                    </React.Fragment>
                   ))}
                 </div>
 

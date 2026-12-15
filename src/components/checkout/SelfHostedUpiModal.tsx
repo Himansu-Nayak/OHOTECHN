@@ -19,6 +19,7 @@ import {
   cancelSelfHostedUpiApi
 } from '@/api/payments';
 import { UpiCheckoutResponseDto, UpiCheckoutStatusDto } from '@/api/types';
+import { siteConfig } from '@/config/site';
 
 interface SelfHostedUpiModalProps {
   isOpen: boolean;
@@ -34,7 +35,7 @@ export function SelfHostedUpiModal({
   onClose,
   orderId,
   amount,
-  initialPhone = '+91 76840 54872',
+  initialPhone = siteConfig.contact.phone,
   onPaymentSuccess,
 }: SelfHostedUpiModalProps) {
   const { showToast } = useToast();
@@ -56,7 +57,7 @@ export function SelfHostedUpiModal({
   // UPI Session State
   const [upiData, setUpiData] = React.useState<UpiCheckoutResponseDto | null>(null);
   const [qrCodeUrl, setQrCodeUrl] = React.useState<string>('');
-  const [remainingSeconds, setRemainingSeconds] = React.useState<number>(600);
+  const [remainingSeconds, setRemainingSeconds] = React.useState<number>(900);
   const [isExpired, setIsExpired] = React.useState(false);
   const [copiedField, setCopiedField] = React.useState<string | null>(null);
 
@@ -77,7 +78,7 @@ export function SelfHostedUpiModal({
       }
 
       setUpiData(res.data);
-      setRemainingSeconds(res.data.expiresInSeconds || 600);
+      setRemainingSeconds(res.data.expiresInSeconds || 900);
       setIsExpired(false);
       setPhase('QR_PAYMENT');
     } catch (err: any) {
@@ -295,17 +296,17 @@ export function SelfHostedUpiModal({
   const timeFormatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg bg-white rounded-[28px] shadow-2xl border border-slate-200 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+      <div className="relative w-full max-w-lg bg-[#111216] rounded-[28px] shadow-2xl border border-white/10 overflow-hidden text-white">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+        <div className="p-5 border-b border-white/10 flex items-center justify-between bg-[#161820]">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black shadow-xs">
-              <QrCode className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-emerald-500 text-[#08090b] flex items-center justify-center font-black shadow-xs">
+              <QrCode className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-black text-slate-900 tracking-tight">UPIHost — Self-Hosted UPI</h3>
-              <p className="text-[11px] text-slate-500 font-medium">Secure UPI payment with dynamic QR and real-time payment verification.</p>
+              <h3 className="text-base font-black text-white tracking-tight">UPIHost — Self-Hosted UPI</h3>
+              <p className="text-[11px] text-slate-400 font-medium">Secure UPI payment with dynamic QR and real-time payment verification.</p>
             </div>
           </div>
 
@@ -313,16 +314,16 @@ export function SelfHostedUpiModal({
             type="button"
             onClick={handleClose}
             disabled={isCancelling}
-            className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition disabled:opacity-50"
+            className="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition disabled:opacity-50 cursor-pointer"
             title="Cancel & Close"
           >
-            {isCancelling ? <Loader2 className="w-4 h-4 animate-spin text-slate-500" /> : <X className="w-4 h-4" />}
+            {isCancelling ? <Loader2 className="w-4 h-4 animate-spin text-slate-400" /> : <X className="w-4 h-4" />}
           </button>
         </div>
 
         {errorMessage && (
-          <div className="mx-6 mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-2.5 text-xs text-rose-700 font-semibold">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+          <div className="mx-6 mt-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center gap-2.5 text-xs text-rose-300 font-semibold">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
@@ -333,11 +334,11 @@ export function SelfHostedUpiModal({
           {/* ========================================================= */}
           {phase === 'PHONE_OTP' && (
             <div className="space-y-5">
-              <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <div className="text-xs text-emerald-900 leading-relaxed">
-                  <p className="font-bold">Two-Factor Mobile Protection</p>
-                  <p className="text-emerald-700 mt-0.5">
+              <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="text-xs text-slate-200 leading-relaxed">
+                  <p className="font-bold text-white">Two-Factor Mobile Protection</p>
+                  <p className="text-slate-300 mt-0.5">
                     We deliver a secure 6-digit verification code to your WhatsApp / Mobile number before reserving your dedicated bank settlement slot.
                   </p>
                 </div>
@@ -346,7 +347,7 @@ export function SelfHostedUpiModal({
               {!isOtpSent ? (
                 <form onSubmit={handleRequestOtp} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5 font-mono">
                       Customer Mobile Number
                     </label>
                     <input
@@ -354,7 +355,7 @@ export function SelfHostedUpiModal({
                       value={phoneNumber}
                       onChange={(e) => setPhoneNumber(e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      className="w-full px-4 py-3 rounded-xl border border-white/10 bg-[#161820] text-sm font-semibold text-white focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
                       required
                     />
                     <p className="text-[11px] text-slate-400 mt-1">Accepts 10-digit Indian numbers or international with country code.</p>
@@ -363,16 +364,16 @@ export function SelfHostedUpiModal({
                   <button
                     type="submit"
                     disabled={isSendingOtp}
-                    className="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                   >
                     {isSendingOtp ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
+                        <Loader2 className="w-4 h-4 animate-spin text-[#08090b]" />
                         <span>Dispatching Code...</span>
                       </>
                     ) : (
                       <>
-                        <Send className="w-4 h-4 text-emerald-400" />
+                        <Send className="w-4 h-4" />
                         <span>Send 6-Digit Verification Code</span>
                       </>
                     )}
@@ -382,13 +383,13 @@ export function SelfHostedUpiModal({
                 <form onSubmit={handleVerifyOtp} className="space-y-4">
                   <div>
                     <div className="flex justify-between items-center mb-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                      <label className="text-xs font-bold uppercase tracking-wider text-slate-300 font-mono">
                         Enter 6-Digit Code
                       </label>
                       <button
                         type="button"
                         onClick={() => setIsOtpSent(false)}
-                        className="text-[11px] text-emerald-600 hover:underline font-semibold"
+                        className="text-[11px] text-emerald-400 hover:underline font-semibold"
                       >
                         Change Phone
                       </button>
@@ -400,21 +401,21 @@ export function SelfHostedUpiModal({
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, ''))}
                       placeholder="e.g. 123456"
-                      className="w-full px-4 py-3 text-center tracking-[8px] font-mono font-black text-xl rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      className="w-full px-4 py-3 text-center tracking-[8px] font-mono font-black text-xl rounded-xl border border-white/10 bg-[#161820] text-white focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500"
                       required
                       autoFocus
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-slate-500">
+                  <div className="flex items-center justify-between text-xs text-slate-400">
                     <span>Didn&apos;t receive code?</span>
                     {otpCooldown > 0 ? (
-                      <span className="font-semibold text-slate-400">Resend in {otpCooldown}s</span>
+                      <span className="font-semibold text-slate-500">Resend in {otpCooldown}s</span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => handleRequestOtp()}
-                        className="font-bold text-emerald-600 hover:underline"
+                        className="font-bold text-emerald-400 hover:underline"
                       >
                         Resend Code
                       </button>
@@ -424,7 +425,7 @@ export function SelfHostedUpiModal({
                   <button
                     type="submit"
                     disabled={isVerifyingOtp}
-                    className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 disabled:opacity-50 shadow-md shadow-emerald-600/20"
+                    className="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 disabled:opacity-50 shadow-md shadow-emerald-500/20 cursor-pointer"
                   >
                     {isVerifyingOtp ? (
                       <>
@@ -450,12 +451,12 @@ export function SelfHostedUpiModal({
             <>
               {isLoadingSession && !upiData && (
                 <div className="py-12 text-center space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center mx-auto text-indigo-600">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto text-emerald-400">
                     <Loader2 className="w-6 h-6 animate-spin" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">Initiating UPIHost Session...</h4>
-                    <p className="text-xs text-slate-500 mt-1">Reserving dedicated NPCI dynamic settlement slot</p>
+                    <h4 className="text-sm font-bold text-white">Initiating UPIHost Session...</h4>
+                    <p className="text-xs text-slate-400 mt-1">Reserving dedicated NPCI dynamic settlement slot</p>
                   </div>
                 </div>
               )}
@@ -464,15 +465,15 @@ export function SelfHostedUpiModal({
                 <div className="py-10 text-center space-y-4">
                   <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">Unable to Initialize UPI Session</h4>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <h4 className="text-sm font-bold text-white">Unable to Initialize UPI Session</h4>
+                    <p className="text-xs text-slate-400 mt-1">
                       {errorMessage || 'A temporary connection issue occurred while acquiring a UPI slot.'}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => startUpiSession()}
-                    className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs"
+                    className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-bold text-xs cursor-pointer"
                   >
                     Retry Session Acquisition
                   </button>
@@ -482,33 +483,33 @@ export function SelfHostedUpiModal({
               {upiData && (
             <div className="space-y-5">
               {/* Slot & Timer Ribbon */}
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-100 border border-slate-200">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[#161820] border border-white/10">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                  <span className="text-xs font-bold text-slate-800">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                  <span className="text-xs font-bold text-white">
                     Slot #{upiData.slotNumber || 1} Reserved
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-slate-700">
+                <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-slate-300">
                   <Clock className="w-3.5 h-3.5 text-slate-400" />
-                  <span className={cn(remainingSeconds < 60 && "text-rose-600 font-black")}>
+                  <span className={cn(remainingSeconds < 60 && "text-rose-400 font-black")}>
                     {timeFormatted}
                   </span>
                 </div>
               </div>
 
               {isExpired ? (
-                <div className="p-6 text-center bg-rose-50 border border-rose-200 rounded-2xl space-y-3">
+                <div className="p-6 text-center bg-rose-500/10 border border-rose-500/20 rounded-2xl space-y-3">
                   <AlertCircle className="w-10 h-10 text-rose-500 mx-auto" />
-                  <h4 className="text-sm font-bold text-rose-900">Settlement Slot Expired</h4>
-                  <p className="text-xs text-rose-700">
-                    Your 10-minute reserved VPA slot has timed out. Please refresh to acquire an active slot.
+                  <h4 className="text-sm font-bold text-rose-300">Settlement Slot Expired</h4>
+                  <p className="text-xs text-slate-300">
+                    Your 15-minute reserved VPA slot has timed out. Please refresh to acquire an active slot.
                   </p>
                   <button
                     type="button"
                     onClick={() => startUpiSession(phoneProofToken || undefined)}
-                    className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs"
+                    className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer"
                   >
                     Acquire New Slot
                   </button>
@@ -516,7 +517,7 @@ export function SelfHostedUpiModal({
               ) : (
                 <>
                   {/* Dynamic QR & Payable details */}
-                  <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div className="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-[#161820] border border-white/10">
                     <div className="w-44 h-44 bg-white p-2 rounded-2xl border border-slate-200 flex items-center justify-center shrink-0 shadow-xs">
                       {qrCodeUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -529,7 +530,7 @@ export function SelfHostedUpiModal({
                     <div className="space-y-2.5 flex-1 w-full text-xs">
                       <div>
                         <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">Exact Amount</span>
-                        <span className="text-2xl font-black text-slate-900 font-mono">
+                        <span className="text-2xl font-black text-emerald-400 font-mono">
                           {formatInr(upiData.amount)}
                         </span>
                       </div>
@@ -537,22 +538,22 @@ export function SelfHostedUpiModal({
                       <div>
                         <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">Verified Merchant VPA</span>
                         <div className="flex items-center gap-1.5 mt-0.5">
-                          <code className="bg-white px-2 py-0.5 rounded border border-slate-200 font-mono text-[11px] font-bold text-slate-800 select-all truncate max-w-[170px]">
+                          <code className="bg-[#111216] px-2 py-0.5 rounded border border-white/10 font-mono text-[11px] font-bold text-white select-all truncate max-w-[170px]">
                             {upiData.merchantVpa}
                           </code>
                           <button
                             type="button"
                             onClick={() => handleCopy(upiData.merchantVpa, 'VPA')}
-                            className="p-1 rounded hover:bg-slate-200 text-slate-600 transition"
+                            className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition cursor-pointer"
                           >
-                            {copiedField === 'VPA' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                            {copiedField === 'VPA' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                           </button>
                         </div>
                       </div>
 
                       <div>
                         <span className="text-[10px] font-mono uppercase text-slate-400 font-bold block">Transaction Ref</span>
-                        <span className="font-mono text-[11px] text-slate-600 font-semibold">{upiData.transactionRef}</span>
+                        <span className="font-mono text-[11px] text-slate-300 font-semibold">{upiData.transactionRef}</span>
                       </div>
                     </div>
                   </div>
@@ -560,43 +561,43 @@ export function SelfHostedUpiModal({
                   {/* Mobile Quick Pay Intent Links */}
                   {upiData.intentLinks && (
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2 font-mono">
                         Mobile 1-Tap Quick Pay:
                       </span>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {upiData.intentLinks.gpay && (
                           <a
                             href={upiData.intentLinks.gpay}
-                            className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-bold text-xs text-slate-700 flex items-center justify-center gap-1.5 transition shadow-2xs"
+                            className="p-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 font-bold text-xs text-white flex items-center justify-center gap-1.5 transition shadow-2xs"
                           >
-                            <Smartphone className="w-3.5 h-3.5 text-blue-500" />
+                            <Smartphone className="w-3.5 h-3.5 text-blue-400" />
                             GPay
                           </a>
                         )}
                         {upiData.intentLinks.phonepe && (
                           <a
                             href={upiData.intentLinks.phonepe}
-                            className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-bold text-xs text-slate-700 flex items-center justify-center gap-1.5 transition shadow-2xs"
+                            className="p-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 font-bold text-xs text-white flex items-center justify-center gap-1.5 transition shadow-2xs"
                           >
-                            <Smartphone className="w-3.5 h-3.5 text-purple-600" />
+                            <Smartphone className="w-3.5 h-3.5 text-purple-400" />
                             PhonePe
                           </a>
                         )}
                         {upiData.intentLinks.paytm && (
                           <a
                             href={upiData.intentLinks.paytm}
-                            className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-bold text-xs text-slate-700 flex items-center justify-center gap-1.5 transition shadow-2xs"
+                            className="p-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 font-bold text-xs text-white flex items-center justify-center gap-1.5 transition shadow-2xs"
                           >
-                            <Smartphone className="w-3.5 h-3.5 text-sky-500" />
+                            <Smartphone className="w-3.5 h-3.5 text-sky-400" />
                             Paytm
                           </a>
                         )}
                         {upiData.intentLinks.bhim && (
                           <a
                             href={upiData.intentLinks.bhim}
-                            className="p-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-bold text-xs text-slate-700 flex items-center justify-center gap-1.5 transition shadow-2xs"
+                            className="p-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 font-bold text-xs text-white flex items-center justify-center gap-1.5 transition shadow-2xs"
                           >
-                            <Smartphone className="w-3.5 h-3.5 text-emerald-600" />
+                            <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
                             BHIM
                           </a>
                         )}
@@ -605,19 +606,19 @@ export function SelfHostedUpiModal({
                   )}
 
                   {/* Manual UTR Toggle & Input */}
-                  <div className="pt-2 border-t border-slate-100">
+                  <div className="pt-2 border-t border-white/10">
                     {!showUtrInput ? (
                       <button
                         type="button"
                         onClick={() => setShowUtrInput(true)}
-                        className="text-xs text-slate-500 hover:text-slate-800 font-semibold flex items-center gap-1.5"
+                        className="text-xs text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1.5 cursor-pointer"
                       >
                         <span>Paid from desktop or other app? Submit UTR directly</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     ) : (
                       <form onSubmit={handleSubmitUtr} className="space-y-2 pt-1">
-                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 font-mono">
                           12-Digit Banking Reference / UTR
                         </label>
                         <div className="flex gap-2">
@@ -626,13 +627,13 @@ export function SelfHostedUpiModal({
                             placeholder="e.g. 429381920192"
                             value={manualUtr}
                             onChange={(e) => setManualUtr(e.target.value)}
-                            className="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                            className="flex-1 px-3 py-2 rounded-xl border border-white/10 bg-[#161820] text-xs font-mono font-bold text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                             required
                           />
                           <button
                             type="submit"
                             disabled={isSubmittingUtr}
-                            className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs"
+                            className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-bold text-xs cursor-pointer"
                           >
                             {isSubmittingUtr ? 'Matching...' : 'Match UTR'}
                           </button>
@@ -652,11 +653,11 @@ export function SelfHostedUpiModal({
           {/* ========================================================= */}
           {phase === 'SETTLED' && (
             <div className="py-8 text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-sm">
+              <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center mx-auto shadow-sm">
                 <CheckCircle2 className="w-10 h-10 animate-bounce" />
               </div>
-              <h3 className="text-xl font-black text-slate-900 tracking-tight">Payment Settled Successfully!</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <h3 className="text-xl font-black text-white tracking-tight">Payment Settled Successfully!</h3>
+              <p className="text-xs text-slate-300 max-w-sm mx-auto">
                 Bank transaction verified &amp; matched. Your software license and download access have been activated.
               </p>
             </div>
@@ -665,13 +666,13 @@ export function SelfHostedUpiModal({
 
         {/* Footer actions for cancellation */}
         {phase === 'QR_PAYMENT' && (
-          <div className="p-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span className="text-slate-500 text-[11px]">Need to change payment option?</span>
+          <div className="p-4 bg-[#161820] border-t border-white/10 flex items-center justify-between text-xs">
+            <span className="text-slate-400 text-[11px]">Need to change payment option?</span>
             <button
               type="button"
               onClick={handleClose}
               disabled={isCancelling}
-              className="text-xs font-semibold text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-lg hover:bg-slate-200/60 transition disabled:opacity-50 cursor-pointer"
+              className="text-xs font-semibold text-slate-300 hover:text-white px-3 py-1.5 rounded-lg hover:bg-white/10 transition disabled:opacity-50 cursor-pointer"
             >
               {isCancelling ? 'Cancelling slot...' : 'Cancel & Choose Another Method'}
             </button>

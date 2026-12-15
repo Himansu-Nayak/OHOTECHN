@@ -14,6 +14,7 @@ import { getMyLicensesApi } from '@/api/licenses';
 import { getMySubscriptionsApi } from '@/api/subscriptions';
 import { ProductDto, License, Subscription, DeploymentDto } from '@/api/types';
 import { getMyDeploymentsApi } from '@/api/deployments';
+import { DeploymentProgressStepper } from '@/components/deployments/DeploymentProgressStepper';
 import { cn } from '@/lib/utils';
 
 function MyProductsContent() {
@@ -64,12 +65,12 @@ function MyProductsContent() {
 
   if (!user) {
     return (
-      <div className="bg-[#f7f7f5] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
-        <div className="max-w-md mx-auto bg-white border-2 border-slate-300 rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-sm">
-          <Package className="w-12 h-12 text-sky-600 mx-auto mb-4" />
-          <h1 className="text-2xl font-black text-[#0d0d0e] mb-2">Sign In Required</h1>
-          <p className="text-xs text-slate-500 mb-6">Please sign in to view your entitled products.</p>
-          <Link href="/login" className="px-6 py-3 rounded-full bg-[#0d0d0e] text-white text-xs font-bold uppercase tracking-wider inline-block hover:bg-slate-800 transition-colors">
+      <div className="bg-[#08090b] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
+        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
+          <Package className="w-12 h-12 text-sky-400 mx-auto mb-4" />
+          <h1 className="text-2xl font-black text-white mb-2">Sign In Required</h1>
+          <p className="text-xs text-slate-400 mb-6">Please sign in to view your entitled products.</p>
+          <Link href="/login" className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold uppercase tracking-wider inline-block transition-colors">
             Sign In
           </Link>
         </div>
@@ -83,7 +84,7 @@ function MyProductsContent() {
   const newestSub = newestLicense ? subscriptions.find(s => s.product?.id === newestLicense.product?.id) : null;
 
   return (
-    <div className="bg-[#f7f7f5] text-[#0d0d0e] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
+    <div className="bg-[#08090b] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
       <main className="max-w-5xl w-full mx-auto" id="my-products-main">
         
         {/* NEW PURCHASE CELEBRATION & AUTO-GENERATED KEY MODAL / BANNER */}
@@ -195,24 +196,24 @@ function MyProductsContent() {
         {/* Standard Page Header */}
         <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               SOFTWARE ENTITLEMENTS
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0d0d0e]">
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
               My Products &amp; Software Licenses
             </h1>
-            <p className="text-xs text-slate-600 mt-1 font-medium">
+            <p className="text-xs text-slate-400 mt-1 font-medium">
               View your purchased software products, cryptographic license keys, device seats, and subscription renewals.
             </p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <Link href="/downloads" className="px-4 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider hover:bg-emerald-700 transition-colors flex items-center gap-1.5 shadow-xs">
+            <Link href="/downloads" className="px-4 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-xs">
               <Download className="w-3.5 h-3.5" />
               Platform Downloads
             </Link>
-            <Link href="/licenses" className="px-4 py-2.5 rounded-full bg-[#0d0d0e] text-white text-xs font-bold uppercase tracking-wider hover:bg-sky-600 transition-colors flex items-center gap-1.5 shadow-xs">
+            <Link href="/licenses" className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/10 text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-xs">
               <Key className="w-3.5 h-3.5" />
               Manage Seats
             </Link>
@@ -222,25 +223,25 @@ function MyProductsContent() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2].map((idx) => (
-              <div key={idx} className="bg-white border-2 border-slate-200 rounded-[32px] p-6 animate-pulse space-y-3">
-                <div className="h-6 bg-slate-100 rounded-lg w-1/3" />
-                <div className="h-4 bg-slate-100 rounded-lg w-1/2" />
+              <div key={idx} className="bg-[#111216] border border-white/10 rounded-[32px] p-6 animate-pulse space-y-3">
+                <div className="h-6 bg-white/5 rounded-lg w-1/3" />
+                <div className="h-4 bg-white/5 rounded-lg w-1/2" />
               </div>
             ))}
           </div>
         ) : products.length === 0 ? (
-          <div className="bg-white border-2 border-slate-300 rounded-[32px] p-10 sm:p-14 text-center my-6 shadow-sm">
-            <Package className="w-14 h-14 text-slate-300 mx-auto mb-4" />
-            <h2 className="text-2xl font-black text-[#0d0d0e] mb-2">No Active Software Entitlements</h2>
-            <p className="text-xs text-slate-500 max-w-md mx-auto mb-6">
+          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-10 sm:p-14 text-center my-6 shadow-2xl">
+            <Package className="w-14 h-14 text-slate-600 mx-auto mb-4" />
+            <h2 className="text-2xl font-black text-white mb-2">No Active Software Entitlements</h2>
+            <p className="text-xs text-slate-400 max-w-md mx-auto mb-6">
               You do not have any active software entitlements yet. Purchasing a commercial license or starting a free trial immediately provisions an activation key.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <Link href="/products" className="px-6 py-3 rounded-full bg-[#0d0d0e] text-white text-xs font-bold uppercase tracking-wider hover:bg-sky-600 transition-colors inline-flex items-center gap-1.5 shadow-sm">
+              <Link href="/products" className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1.5 shadow-sm">
                 <span>Browse Products Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-              <Link href="/solutions" className="px-6 py-3 rounded-full bg-white border border-slate-300 text-slate-700 text-xs font-bold uppercase tracking-wider hover:bg-slate-100 transition-colors inline-block">
+              <Link href="/solutions" className="px-6 py-3 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors inline-block">
                 Industry Solutions
               </Link>
             </div>
@@ -253,57 +254,57 @@ function MyProductsContent() {
               const isCopied = matchedLicense && copiedKey === matchedLicense.licenseKey;
 
               return (
-                <div key={product.id} className="bg-white border-2 border-slate-300 rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 lg:p-8 shadow-sm">
+                <div key={product.id} className="bg-[#111216] border border-white/10 rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 lg:p-8 shadow-2xl">
                   
                   {/* Top Bar: Title & Primary Actions */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-100 gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-white/10 gap-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/20">
                           {product.categoryName || 'Enterprise Software'}
                         </span>
                         {product.licenseModel && (
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
                             {product.licenseModel}
                           </span>
                         )}
                         {product.supportModel && (
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
                             {product.supportModel.replace(/_/g, ' ')}
                           </span>
                         )}
                         {matchedLicense && (
                           <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
                             matchedLicense.status === 'ACTIVE' 
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-                              : 'bg-slate-100 text-slate-600 border-slate-300'
+                              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+                              : 'bg-white/5 text-slate-400 border-white/10'
                           }`}>
                             {matchedLicense.status}
                           </span>
                         )}
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-black text-[#0d0d0e]">{product.name}</h3>
-                      <p className="text-xs text-slate-500 mt-1 max-w-xl">{product.description}</p>
+                      <h3 className="text-xl sm:text-2xl font-black text-white">{product.name}</h3>
+                      <p className="text-xs text-slate-400 mt-1 max-w-xl">{product.description}</p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto pt-2 sm:pt-0">
                       <Link 
                         href={`/products/${product.id}`}
-                        className="min-h-[40px] py-2 px-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono font-bold text-xs transition-colors flex items-center gap-1.5"
+                        className="min-h-[40px] py-2 px-3.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-mono font-bold text-xs transition-colors flex items-center gap-1.5"
                       >
                         <span>Product Page</span>
                         <ChevronRight className="w-3.5 h-3.5" />
                       </Link>
                       <Link 
                         href="/downloads" 
-                        className="min-h-[40px] py-2 px-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-bold text-xs transition-colors flex items-center gap-1.5 shadow-2xs"
+                        className="min-h-[40px] py-2 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs transition-colors flex items-center gap-1.5 shadow-2xs"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Download</span>
                       </Link>
                       <Link 
                         href="/licenses" 
-                        className="min-h-[40px] py-2 px-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-mono font-bold text-xs transition-colors flex items-center gap-1.5 shadow-2xs"
+                        className="min-h-[40px] py-2 px-4 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/10 font-mono font-bold text-xs transition-colors flex items-center gap-1.5 shadow-2xs"
                       >
                         <Key className="w-3.5 h-3.5" />
                         <span>Manage Seats</span>
@@ -311,60 +312,23 @@ function MyProductsContent() {
                     </div>
                   </div>
 
-                  {/* Operational Deployment Tracking */}
+                  {/* Operational Deployment Tracking via Horizontal Stepper */}
                   {(() => {
                     const matchedDeployment = deployments.find((d) => d.productId === product.id);
                     if (!matchedDeployment) return null;
 
-                    const isLive = matchedDeployment.status === 'LIVE';
-
-                    return (
-                      <div className="mt-4 p-4 rounded-2xl bg-sky-50/70 border border-sky-200 text-xs">
-                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                          <div className="flex items-center gap-1.5 font-bold text-sky-950 uppercase tracking-wider text-[11px]">
-                            <span className={cn("w-2 h-2 rounded-full", isLive ? "bg-emerald-500" : "bg-sky-600 animate-pulse")} />
-                            Software Provisioning &amp; Environment
-                          </div>
-                          <span className={cn(
-                            "px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase",
-                            isLive
-                              ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                              : "bg-amber-100 text-amber-800 border border-amber-300"
-                          )}>
-                            Status: {matchedDeployment.status}
-                          </span>
-                        </div>
-
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                          <div className="text-slate-600 text-[11px] leading-relaxed">
-                            {matchedDeployment.customerNotes || 'Your dedicated instance is undergoing automated environment configuration and security testing.'}
-                          </div>
-
-                          {isLive && matchedDeployment.accessUrl && (
-                            <a
-                              href={matchedDeployment.accessUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition-colors shrink-0 shadow-xs"
-                            >
-                              <ExternalLink className="w-3.5 h-3.5" />
-                              <span>Launch Cloud Console</span>
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    );
+                    return <DeploymentProgressStepper deployment={matchedDeployment} />;
                   })()}
 
                   {/* License & Subscription Cards */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-5 text-xs font-mono">
                     
                     {/* License Box */}
-                    <div className="p-4 rounded-2xl bg-[#fafafa] border border-slate-200 flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl bg-[#161820] border border-white/10 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                          <span className="flex items-center gap-1 text-emerald-700">
-                            <Key className="w-3 h-3 text-emerald-600" />
+                          <span className="flex items-center gap-1 text-emerald-400">
+                            <Key className="w-3 h-3 text-emerald-400" />
                             License Activation Key
                           </span>
                           <span>{matchedLicense?.productPlan?.name || 'Perpetual Commercial'}</span>
@@ -372,29 +336,29 @@ function MyProductsContent() {
 
                         {matchedLicense ? (
                           <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200 font-mono text-xs text-slate-900">
+                            <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#08090b] border border-white/10 font-mono text-xs text-white">
                               <span className="truncate select-all font-bold break-all">{matchedLicense.licenseKey}</span>
                               <button
                                 type="button"
                                 onClick={() => handleCopyKey(matchedLicense.licenseKey)}
-                                className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors shrink-0 cursor-pointer"
+                                className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/10 text-slate-400 hover:text-white transition-colors shrink-0 cursor-pointer"
                                 title="Copy Key"
                               >
-                                {isCopied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                                {isCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                               </button>
                             </div>
-                            <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                            <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
                               <span className="flex items-center gap-1">
                                 <Laptop className="w-3 h-3 text-slate-400" />
                                 {matchedLicense.activationCount} / {matchedLicense.activationLimit} Device Seats
                               </span>
-                              <Link href="/licenses" className="font-bold text-sky-600 hover:underline">
+                              <Link href="/licenses" className="font-bold text-sky-400 hover:underline">
                                 Hardware IDs →
                               </Link>
                             </div>
                           </div>
                         ) : (
-                          <div className="text-slate-500 text-xs py-2">
+                          <div className="text-slate-400 text-xs py-2">
                             Authoritative license included with order entitlement.
                           </div>
                         )}
@@ -402,11 +366,11 @@ function MyProductsContent() {
                     </div>
 
                     {/* Subscription / Support SLA Box */}
-                    <div className="p-4 rounded-2xl bg-[#fafafa] border border-slate-200 flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl bg-[#161820] border border-white/10 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                          <span className="flex items-center gap-1 text-purple-700">
-                            <Repeat className="w-3 h-3 text-purple-600" />
+                          <span className="flex items-center gap-1 text-purple-400">
+                            <Repeat className="w-3 h-3 text-purple-400" />
                             Entitlement Status
                           </span>
                           <span>{matchedSub ? matchedSub.status : 'Perpetual SLA'}</span>
@@ -414,28 +378,28 @@ function MyProductsContent() {
 
                         {matchedSub ? (
                           <div className="space-y-2">
-                            <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800">
-                              <div className="font-bold">{matchedSub.productPlan?.name || 'Active Plan'}</div>
-                              <div className="text-[11px] text-slate-500 mt-0.5">
+                            <div className="p-2.5 rounded-xl bg-[#08090b] border border-white/10 text-xs text-slate-200">
+                              <div className="font-bold text-white">{matchedSub.productPlan?.name || 'Active Plan'}</div>
+                              <div className="text-[11px] text-slate-400 mt-0.5">
                                 Expiry: {matchedSub.expiryDate ? new Date(matchedSub.expiryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Lifetime / Continuous'}
                               </div>
                             </div>
-                            <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                            <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
                               <span>Auto-Renew: {matchedSub.autoRenew ? 'Enabled' : 'Manual'}</span>
-                              <Link href="/subscriptions" className="font-bold text-purple-600 hover:underline">
+                              <Link href="/subscriptions" className="font-bold text-purple-400 hover:underline">
                                 Plan Details →
                               </Link>
                             </div>
                           </div>
                         ) : (
                           <div className="space-y-2">
-                            <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800">
-                              <div className="font-bold">Lifetime Commercial Access</div>
-                              <div className="text-[11px] text-slate-500 mt-0.5">Standard 12-month SLA maintenance included.</div>
+                            <div className="p-2.5 rounded-xl bg-[#08090b] border border-white/10 text-xs text-slate-200">
+                              <div className="font-bold text-white">Lifetime Commercial Access</div>
+                              <div className="text-[11px] text-slate-400 mt-0.5">Standard 12-month SLA maintenance included.</div>
                             </div>
-                            <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                              <span className="text-emerald-600 font-bold">No Recurring Royalties</span>
-                              <Link href="/support" className="font-bold text-amber-600 hover:underline flex items-center gap-1">
+                            <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                              <span className="text-emerald-400 font-bold">No Recurring Royalties</span>
+                              <Link href="/support" className="font-bold text-amber-400 hover:underline flex items-center gap-1">
                                 <Headphones className="w-3 h-3" />
                                 Engineering Desk
                               </Link>
@@ -461,7 +425,7 @@ function MyProductsContent() {
 export default function MyProductsPage() {
   return (
     <React.Suspense fallback={
-      <div className="min-h-screen bg-[#f7f7f5] pt-32 text-center text-xs text-slate-500">
+      <div className="min-h-screen bg-[#08090b] pt-32 text-center text-xs text-slate-400">
         Loading software entitlements...
       </div>
     }>

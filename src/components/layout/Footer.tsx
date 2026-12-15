@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { Cpu, ShieldCheck, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Cpu, ShieldCheck, Sparkles, ArrowUpRight, Phone, Mail, Building2 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siteConfig } from '@/config/site';
@@ -100,7 +100,7 @@ export default function Footer() {
       ref={footerRef}
       id="footer"
       aria-label="OHO TECH Ecosystem & Footer"
-      className="w-full bg-[#07080c] text-slate-400 pt-20 sm:pt-32 pb-12 font-sans text-xs relative overflow-hidden select-none border-t border-white/5"
+      className="w-full bg-[#07080c] text-slate-400 pt-20 sm:pt-32 pb-24 font-sans text-xs relative overflow-hidden border-t border-white/5"
     >
       {/* Ambient Emerald & Cyan Spotlight Glows */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[300px] bg-emerald-500/10 blur-[140px] pointer-events-none rounded-full" />
@@ -176,20 +176,55 @@ export default function Footer() {
         {/* 5-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
           
-          {/* Column 1: OHO TECH Brand & Social Links */}
+          {/* Column 1: OHO TECH Brand, Legal Entity, Contact Info & Social Links */}
           <div className="lg:col-span-1 space-y-4">
-            <div className="mb-4">
+            <div className="mb-2">
               <Link
                 href="/"
                 className="text-xs font-mono font-bold text-white uppercase tracking-wider hover:text-emerald-400 transition-colors inline-flex items-center gap-2"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>OHO TECH</span>
+                <span>{siteConfig.name}</span>
               </Link>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
               {siteConfig.description}
             </p>
+
+            {/* Official Legal Entity & Contact Details */}
+            <address className="not-italic p-3.5 rounded-xl bg-[#0e1014]/90 border border-white/10 space-y-2 text-[11px] leading-relaxed">
+              <div className="font-mono font-bold text-white uppercase tracking-wide">
+                {siteConfig.name}
+              </div>
+              <div className="flex items-start gap-2 text-slate-200 font-semibold">
+                <Building2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Operated by {siteConfig.legalName}</span>
+              </div>
+              <div className="flex items-center gap-2 text-slate-300">
+                <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+                <span>
+                  Phone:{' '}
+                  <a
+                    href={`tel:${siteConfig.contact.phoneHref}`}
+                    className="text-white font-mono hover:text-emerald-400 transition-colors underline decoration-white/20 underline-offset-2"
+                  >
+                    {siteConfig.contact.phone}
+                  </a>
+                </span>
+              </div>
+              <div className="flex items-start gap-2 text-slate-300">
+                <Mail className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="break-words">
+                  Email:{' '}
+                  <a
+                    href={`mailto:${siteConfig.contact.email}`}
+                    className="text-white font-mono hover:text-emerald-400 transition-colors underline decoration-white/20 underline-offset-2 whitespace-nowrap"
+                  >
+                    {siteConfig.contact.email}
+                  </a>
+                </span>
+              </div>
+            </address>
 
             {/* Social Media Links with Accessible Vector SVGs */}
             <div className="pt-2 flex items-center gap-3 text-slate-400">
@@ -351,15 +386,18 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 font-mono">
-          <div>
-            © {new Date().getFullYear()} OHO TECH. All rights reserved.
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-400 font-mono">
+          <div className="text-center md:text-left">
+            © {new Date().getFullYear()} {siteConfig.name} — Operated by {siteConfig.legalName}. All rights reserved.
           </div>
 
-          <div className="flex items-center gap-6">
-            <Link href="/privacy-policy" className="hover:text-slate-300">Privacy</Link>
-            <Link href="/terms-and-conditions" className="hover:text-slate-300">Terms</Link>
-            <Link href="/cookie-policy" className="hover:text-slate-300">Cookies</Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href="/about" className="hover:text-white transition-colors">About Us</Link>
+            <Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link>
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">Terms &amp; Conditions</Link>
+            <Link href="/refund-cancellation" className="hover:text-white transition-colors">Refund &amp; Cancellation</Link>
+            <Link href="/cookie-policy" className="hover:text-white transition-colors">Cookies</Link>
           </div>
         </div>
 

@@ -11,6 +11,7 @@ export type SoftwareDemo = {
   title: string;
   slug: string;
   emoji: string;
+  iconName?: string;
   category: 'education' | 'healthcare' | 'erp' | 'real-estate' | 'retail' | 'ecommerce' | 'services' | 'finance';
   description: string;
   frontendUrl?: string;
@@ -145,12 +146,12 @@ export const softwareDemos: SoftwareDemo[] = [
     slug: 'gym-fitness-center-management',
     emoji: '🏋️',
     category: 'services',
-    description: 'Membership management for gyms, fitness clubs, trainer scheduling, automated WhatsApp renewal alerts, and biometric attendance.',
+    description: 'Comprehensive fitness club & gym management with biometric turnstile integration, RFID member check-in, automated WhatsApp subscription renewals, personal trainer commission splits, and POS supplement billing.',
     mainDemoUrl: 'https://gym.flyfusion.in/users/login',
     accounts: [
       { role: 'Admin Login', url: 'https://gym.flyfusion.in/users/login', username: 'tausif', password: '123456' },
     ],
-    features: ['Membership Expiry Alerts', 'Trainer Slot Booking', 'Diet & Workout Planner', 'POS Supplement Store'],
+    features: ['Biometric & QR Access Turnstile', 'Automated WhatsApp Renewal Invoicing', 'Trainer Split Commission & Schedule', 'POS Supplement Counter & Diet Plans'],
     badgeColor: 'emerald',
   },
   {
@@ -417,14 +418,14 @@ export const softwareDemos: SoftwareDemo[] = [
     id: 28,
     title: 'Hostel Management Software',
     slug: 'hostel-management-software',
-    emoji: '𛈏',
+    emoji: '🛏️',
     category: 'education',
-    description: 'Hostel accommodation software for room allocation, mess management, gate pass logging, and monthly hostel fee receipts.',
+    description: 'Institutional student hostel ERP with automated room/bed matrix allocation, biometric mess gate-pass management, visitor attendance logging, and recurring fee receipt generation.',
     mainDemoUrl: 'https://hostel.flyfusion.co.in/login',
     accounts: [
       { role: 'Hostel Warden / Admin', url: 'https://hostel.flyfusion.co.in/login', username: 'admin@gmail.com', password: '123456' },
     ],
-    features: ['Room & Bed Allocation', 'Mess Fee & Menu Management', 'Student Gate Pass Logger', 'Monthly Fee Receipts'],
+    features: ['Automated Bed Matrix Allocation', 'Biometric Mess & Gate-Pass Sync', 'Night Attendance & Visitor Ledger', 'Automated Fee Invoices & SMS Alerts'],
     badgeColor: 'indigo',
   },
 ];

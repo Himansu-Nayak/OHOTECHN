@@ -8,6 +8,7 @@ import { useToast } from '@/context/ToastContext';
 import { getMyLicensesApi, activateDeviceApi, deactivateDeviceApi, getLicenseDevicesApi } from '@/api/licenses';
 import { License, DeviceActivation } from '@/api/types';
 import { StatusBadge } from '@/components/ui/StatusBadge';
+import { cn } from '@/lib/utils';
 
 export default function LicensesPage() {
   const { user } = useAuth();
@@ -107,12 +108,12 @@ export default function LicensesPage() {
 
   if (!user) {
     return (
-      <div className="bg-[#f7f7f5] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
-        <div className="max-w-md mx-auto bg-white border-2 border-slate-300 rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-sm">
-          <Key className="w-12 h-12 text-emerald-600 mx-auto mb-4" />
-          <h1 className="text-2xl font-black text-[#0d0d0e] mb-2">Sign In Required</h1>
-          <p className="text-xs text-slate-500 mb-6">Please sign in to view your software licenses.</p>
-          <Link href="/login" className="px-6 py-3 rounded-full bg-[#0d0d0e] text-white text-xs font-bold uppercase tracking-wider inline-block">
+      <div className="bg-[#08090b] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
+        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
+          <Key className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
+          <h1 className="text-2xl font-black text-white mb-2">Sign In Required</h1>
+          <p className="text-xs text-slate-400 mb-6">Please sign in to view your software licenses.</p>
+          <Link href="/login" className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold uppercase tracking-wider inline-block transition-colors">
             Sign In
           </Link>
         </div>
@@ -121,18 +122,18 @@ export default function LicensesPage() {
   }
 
   return (
-    <div className="bg-[#f7f7f5] text-[#0d0d0e] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
+    <div className="bg-[#08090b] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
       <main className="max-w-5xl w-full mx-auto" id="licenses-main">
         
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             CRYPTOGRAPHIC LICENSE KEYS
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0d0d0e]">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
             Software Licenses &amp; Device Activations
           </h1>
-          <p className="text-xs text-slate-600 mt-1 font-medium">
+          <p className="text-xs text-slate-400 mt-1 font-medium">
             Manage your unique software keys (`OHO-XXXX-XXXX-XXXX-XXXX`) and device activation limits.
           </p>
         </div>
@@ -140,80 +141,112 @@ export default function LicensesPage() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2].map((idx) => (
-              <div key={idx} className="bg-white border-2 border-slate-200 rounded-[32px] p-6 animate-pulse space-y-3">
-                <div className="h-6 bg-slate-100 rounded-lg w-1/3" />
-                <div className="h-4 bg-slate-100 rounded-lg w-1/2" />
+              <div key={idx} className="bg-[#111216] border border-white/10 rounded-[32px] p-6 animate-pulse space-y-3">
+                <div className="h-6 bg-white/5 rounded-lg w-1/3" />
+                <div className="h-4 bg-white/5 rounded-lg w-1/2" />
               </div>
             ))}
           </div>
         ) : licenses.length === 0 ? (
-          <div className="bg-white border-2 border-slate-300 rounded-[32px] p-12 text-center my-6 shadow-sm">
-            <Key className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-            <h2 className="text-xl font-extrabold text-[#0d0d0e] mb-2">No Active Licenses Found</h2>
-            <p className="text-xs text-slate-500 max-w-md mx-auto mb-6">
+          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-12 text-center my-6 shadow-2xl">
+            <Key className="w-12 h-12 text-slate-600 mx-auto mb-4" />
+            <h2 className="text-xl font-extrabold text-white mb-2">No Active Licenses Found</h2>
+            <p className="text-xs text-slate-400 max-w-md mx-auto mb-6">
               You do not have any active software license keys. Purchase a product or start a free trial.
             </p>
-            <Link href="/products" className="px-6 py-3 rounded-full bg-[#0d0d0e] text-white text-xs font-bold uppercase tracking-wider hover:bg-sky-600 transition-colors inline-block">
+            <Link href="/products" className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold uppercase tracking-wider transition-colors inline-block">
               Browse Products
             </Link>
           </div>
         ) : (
           <div className="space-y-6">
-            {licenses.map((license) => (
-              <div key={license.id} className="bg-white border-2 border-slate-300 rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 lg:p-8 shadow-sm">
-                
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-4">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs font-mono font-bold text-slate-400 uppercase">
-                      {license.product?.name || 'Software Product'}
+            {licenses.map((license) => {
+              const seatPercent = Math.min(100, Math.round(((license.activationCount || 0) / (license.activationLimit || 1)) * 100));
+              const isSeatsFull = (license.activationCount || 0) >= (license.activationLimit || 1);
+
+              return (
+                <div
+                  key={license.id}
+                  className="bg-[#111216] border border-white/10 rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 shadow-2xl space-y-4"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-4">
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
+                        {license.product?.name || 'Enterprise Software Platform'}
+                      </div>
+                      <div className="flex items-center gap-2 sm:gap-3 mt-1.5 flex-wrap sm:flex-nowrap">
+                        <span className="text-sm sm:text-base md:text-lg font-black font-mono text-white tracking-wider break-all bg-[#08090b] px-3 py-1 rounded-xl border border-white/10">
+                          {license.licenseKey}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyKey(license.licenseKey)}
+                          className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-white/10"
+                          title="Copy Key"
+                          aria-label="Copy license key"
+                        >
+                          {copiedKey === license.licenseKey ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                        </button>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 sm:gap-3 mt-1.5 flex-wrap sm:flex-nowrap">
-                      <span className="text-sm sm:text-base md:text-lg font-black font-mono text-[#0d0d0e] tracking-wider break-all">
-                        {license.licenseKey}
-                      </span>
+
+                    <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-0 border-white/10">
+                      <StatusBadge status={license.status} showDot size="sm" />
+
                       <button
                         type="button"
-                        onClick={() => handleCopyKey(license.licenseKey)}
-                        className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                        title="Copy Key"
-                        aria-label="Copy license key"
+                        onClick={() => handleOpenDevices(license)}
+                        className="min-h-[44px] py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/10 font-mono font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs hover:-translate-y-0.5"
                       >
-                        {copiedKey === license.licenseKey ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                        <Laptop className="w-3.5 h-3.5" />
+                        <span>Registered Devices ({license.activationCount}/{license.activationLimit})</span>
                       </button>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-0 border-slate-100">
-                    <StatusBadge status={license.status} showDot size="sm" />
+                  {/* Seat-Usage Progress Bar */}
+                  <div className="p-3.5 rounded-2xl bg-[#161820] border border-white/10 space-y-1.5 font-mono text-xs">
+                    <div className="flex justify-between items-center text-[11px] text-slate-400">
+                      <span className="font-bold flex items-center gap-1.5 text-slate-300">
+                        <Laptop className="w-3.5 h-3.5 text-slate-400" />
+                        Device Seat Allocation
+                      </span>
+                      <span className={cn("font-bold", isSeatsFull ? "text-rose-400" : "text-emerald-400")}>
+                        {license.activationCount} of {license.activationLimit} Seats Used ({seatPercent}%)
+                      </span>
+                    </div>
+                    <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+                      <div
+                        className={cn(
+                          "h-full transition-all duration-500 rounded-full",
+                          isSeatsFull
+                            ? "bg-rose-500"
+                            : seatPercent >= 80
+                            ? "bg-amber-400"
+                            : "bg-emerald-500"
+                        )}
+                        style={{ width: `${Math.max(6, seatPercent)}%` }}
+                      />
+                    </div>
+                  </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleOpenDevices(license)}
-                      className="min-h-[44px] py-2.5 px-4 rounded-full bg-[#0d0d0e] hover:bg-sky-600 text-white font-mono font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
-                    >
-                      <Laptop className="w-3.5 h-3.5" />
-                      <span>Devices ({license.activationCount}/{license.activationLimit})</span>
-                    </button>
+                  <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-slate-400">
+                    <div>
+                      <span className="font-bold text-slate-400 uppercase block text-[10px]">Issued Date</span>
+                      {license.issuedAt ? new Date(license.issuedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'N/A'}
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-400 uppercase block text-[10px]">Expiration</span>
+                      {license.expiresAt ? new Date(license.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Lifetime Perpetual'}
+                    </div>
+                    <div>
+                      <span className="font-bold text-slate-400 uppercase block text-[10px]">Licensing Tier</span>
+                      {license.productPlan?.name || 'Perpetual Commercial'}
+                    </div>
                   </div>
                 </div>
-
-                <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono text-slate-600">
-                  <div>
-                    <span className="font-bold text-slate-400 uppercase block text-[10px]">Issued Date</span>
-                    {license.issuedAt ? new Date(license.issuedAt).toLocaleDateString() : 'N/A'}
-                  </div>
-                  <div>
-                    <span className="font-bold text-slate-400 uppercase block text-[10px]">Expiration</span>
-                    {license.expiresAt ? new Date(license.expiresAt).toLocaleDateString() : 'Lifetime Access'}
-                  </div>
-                  <div>
-                    <span className="font-bold text-slate-400 uppercase block text-[10px]">Plan Type</span>
-                    {license.productPlan?.name || 'Standard License'}
-                  </div>
-                </div>
-
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
 
@@ -221,15 +254,15 @@ export default function LicensesPage() {
 
       {/* Devices Modal */}
       {selectedLicense && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white border-2 border-slate-300 rounded-[32px] p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
+          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
             
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div>
-                <h3 className="text-lg font-black text-[#0d0d0e]">Registered Devices</h3>
-                <p className="text-xs text-slate-500 font-mono">{selectedLicense.licenseKey}</p>
+                <h3 className="text-lg font-black text-white">Registered Devices</h3>
+                <p className="text-xs text-slate-400 font-mono">{selectedLicense.licenseKey}</p>
               </div>
-              <button onClick={() => setSelectedLicense(null)} className="p-2 rounded-full hover:bg-slate-100 text-slate-500">
+              <button onClick={() => setSelectedLicense(null)} className="p-2 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -241,15 +274,15 @@ export default function LicensesPage() {
                 <div className="text-center py-4 text-xs text-slate-400 font-medium">No devices registered for this license key yet.</div>
               ) : (
                 devices.map((dev) => (
-                  <div key={dev.id} className="p-3.5 rounded-2xl bg-[#fafafa] border border-slate-200 flex items-center justify-between text-xs font-mono">
+                  <div key={dev.id} className="p-3.5 rounded-2xl bg-[#161820] border border-white/10 flex items-center justify-between text-xs font-mono">
                     <div>
-                      <div className="font-bold text-[#0d0d0e]">{dev.deviceName || 'PC Device'} ({dev.operatingSystem})</div>
-                      <div className="text-[10px] text-slate-500">ID: {dev.deviceIdentifier}</div>
+                      <div className="font-bold text-white">{dev.deviceName || 'PC Device'} ({dev.operatingSystem})</div>
+                      <div className="text-[10px] text-slate-400">ID: {dev.deviceIdentifier}</div>
                     </div>
                     {dev.active ? (
                       <button
                         onClick={() => handleDeactivateDevice(dev.deviceIdentifier)}
-                        className="py-1 px-3 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[10px] border border-rose-200 transition-colors"
+                        className="py-1 px-3 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-bold text-[10px] border border-rose-500/20 transition-colors"
                       >
                         Deactivate
                       </button>
@@ -263,34 +296,34 @@ export default function LicensesPage() {
 
             {/* Activate New Device Form */}
             {showActivateForm ? (
-              <form onSubmit={handleActivateDevice} className="pt-4 border-t border-slate-100 space-y-3">
-                <div className="text-xs font-bold text-[#0d0d0e]">Register New Device</div>
+              <form onSubmit={handleActivateDevice} className="pt-4 border-t border-white/10 space-y-3">
+                <div className="text-xs font-bold text-white">Register New Device</div>
                 <input
                   type="text"
                   placeholder="Device Hardware Identifier (UUID/MAC)"
                   value={deviceIdentifier}
                   onChange={(e) => setDeviceIdentifier(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#161820] border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
                 />
                 <input
                   type="text"
                   placeholder="Device Name (e.g. Workstation PC)"
                   value={deviceName}
                   onChange={(e) => setDeviceName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#161820] border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
                 />
                 <div className="flex justify-end gap-2 pt-2">
-                  <button type="button" onClick={() => setShowActivateForm(false)} className="px-4 py-2 rounded-full border border-slate-300 text-xs font-bold">Cancel</button>
-                  <button type="submit" className="px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">Confirm Activation</button>
+                  <button type="button" onClick={() => setShowActivateForm(false)} className="px-4 py-2 rounded-full border border-white/10 hover:bg-white/5 text-slate-300 text-xs font-bold">Cancel</button>
+                  <button type="submit" className="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">Confirm Activation</button>
                 </div>
               </form>
             ) : (
-              <div className="pt-4 border-t border-slate-100 text-right">
+              <div className="pt-4 border-t border-white/10 text-right">
                 <button
                   onClick={() => setShowActivateForm(true)}
                   disabled={selectedLicense.activationCount >= selectedLicense.activationLimit}
-                  className="py-2.5 px-4 rounded-full bg-[#0d0d0e] hover:bg-emerald-600 text-white font-mono font-bold text-xs transition-colors flex items-center gap-1.5 ml-auto cursor-pointer disabled:opacity-40"
+                  className="py-2.5 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs transition-colors flex items-center gap-1.5 ml-auto cursor-pointer disabled:opacity-40"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Activate New Device
