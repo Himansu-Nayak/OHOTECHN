@@ -309,6 +309,11 @@ public class PaymentService {
             throw new BadRequestException("Order amount must be greater than zero!");
         }
 
+        Payment existingPayment = paymentRepository.findByOrderId(orderId).orElse(null);
+        if (existingPayment != null && existingPayment.getStatus() == PaymentStatus.SUCCESSFUL) {
+            throw new BadRequestException("Order #" + orderId + " is already paid.");
+        }
+
         var sessionResult = cashfreeGateway.createCashfreeOrderSession(order, order.getContactPhone());
 
         Payment payment = paymentRepository.findByOrderId(orderId)

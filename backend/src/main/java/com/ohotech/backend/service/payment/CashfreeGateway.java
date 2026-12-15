@@ -62,7 +62,7 @@ public class CashfreeGateway implements PaymentGateway {
     @Value("${cashfree.webhook-secret:${CASHFREE_WEBHOOK_SECRET:}}")
     private String webhookSecret;
 
-    @Value("${cashfree.environment:${CASHFREE_ENVIRONMENT:SANDBOX}}")
+    @Value("${cashfree.environment:${CASHFREE_ENVIRONMENT:${CASHFREE_ENV:SANDBOX}}}")
     private String environment;
 
     @Value("${cashfree.api-version:${CASHFREE_API_VERSION:2025-01-01}}")
@@ -83,7 +83,60 @@ public class CashfreeGateway implements PaymentGateway {
     private LocalDateTime lastHealthCheckAt;
     private Long lastHealthLatencyMs;
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private RestTemplate restTemplate = new RestTemplate();
+
+    void setRestTemplate(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
+
+    private HttpHeaders buildCashfreeHeaders(boolean includeContentType) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setAccept(List.of(MediaType.APPLICATION_JSON));
+        if (includeContentType) {
+            headers.setContentType(MediaType.APPLICATION_JSON);
+        }
+        headers.set("x-client-id", clientId != null ? clientId.trim() : "");
+        headers.set("x-client-secret", clientSecret != null ? clientSecret.trim() : "");
+        String ver = (apiVersion != null && !apiVersion.isBlank()) ? apiVersion.trim() : "2025-01-01";
+        headers.set("x-api-version", ver);
+        return headers;
+    }
+
+    private void validateCredentialsForEnvironment() {
+        if (!enabled) {
+            throw new BadRequestException("Cashfree payment gateway is currently disabled.");
+        }
+        if (!isConfigured()) {
+            throw new BadRequestException("Cashfree payment gateway credentials are not configured.");
+        }
+        String cleanId = clientId.trim();
+        String cleanSecret = clientSecret.trim();
+        if (isProduction() && (cleanSecret.startsWith("cfsk_ma_test_") || cleanId.startsWith("TEST"))) {
+            log.error("Cashfree environment mismatch: Sandbox credentials configured with PRODUCTION environment.");
+            throw new BadRequestException("Cashfree configuration mismatch: Sandbox credentials cannot be used in Production mode.");
+        }
+        if (!isProduction() && cleanSecret.startsWith("cfsk_ma_prod_")) {
+            log.error("Cashfree environment mismatch: Production credentials configured with SANDBOX environment.");
+            throw new BadRequestException("Cashfree configuration mismatch: Production credentials cannot be used in Sandbox mode.");
+        }
+    }
+
+    private String extractCashfreeErrorMessage(String responseBody) {
+        if (responseBody == null || responseBody.isBlank()) {
+            return "";
+        }
+        try {
+            JSONObject errJson = new JSONObject(responseBody);
+            String msg = errJson.optString("message", "");
+            String code = errJson.optString("code", "");
+            if (!msg.isBlank() && !code.isBlank()) {
+                return msg + " (" + code + ")";
+            }
+            return msg;
+        } catch (Exception ignored) {
+            return "";
+        }
+    }
 
     @Override
     public String getProviderId() {
@@ -649,22 +702,20 @@ public class CashfreeGateway implements PaymentGateway {
         String currency = "INR";
         String env = isProduction() ? "production" : "sandbox";
 
-        if (!isConfigured() || testMode) {
+        if (testMode) {
             String mockSession = "session_test_cf_" + order.getId() + "_" + UUID.randomUUID().toString().replace("-", "").substring(0, 16);
-            log.info("Test/Unconfigured mode active: Generated simulated Cashfree session {} for order #{}", mockSession, order.getId());
+            log.info("Test mode active: Generated simulated Cashfree session {} for order #{}", mockSession, order.getId());
             return new CashfreeSessionResult(cfOrderId, mockSession, env, amount, currency);
         }
 
+        validateCredentialsForEnvironment();
+
         try {
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.set("x-client-id", clientId.trim());
-            headers.set("x-client-secret", clientSecret.trim());
-            headers.set("x-api-version", apiVersion.trim());
+            HttpHeaders headers = buildCashfreeHeaders(true);
 
             JSONObject req = new JSONObject();
             req.put("order_id", cfOrderId);
-            req.put("order_amount", amount.doubleValue());
+            req.put("order_amount", amount);
             req.put("order_currency", currency);
 
             JSONObject cust = new JSONObject();
@@ -702,9 +753,20 @@ public class CashfreeGateway implements PaymentGateway {
             }
         } catch (BadRequestException bre) {
             throw bre;
+        } catch (org.springframework.web.client.HttpStatusCodeException hsce) {
+            int code = hsce.getStatusCode().value();
+            String cfMsg = extractCashfreeErrorMessage(hsce.getResponseBodyAsString());
+            log.error("Cashfree POST /pg/orders failed with HTTP {} for order #{}: {}", code, order.getId(), cfMsg.isBlank() ? hsce.getStatusText() : cfMsg);
+            if (code == 401 || code == 403) {
+                throw new BadRequestException("Cashfree payment gateway authentication failed. Please verify merchant API credentials or contact support.");
+            }
+            if (code == 400 || code == 422) {
+                throw new BadRequestException(cfMsg.isBlank() ? "Cashfree rejected the payment order request." : "Cashfree order error: " + cfMsg);
+            }
+            throw new BadRequestException("Cashfree payment gateway is temporarily unavailable. Please try again shortly.");
         } catch (Exception e) {
-            log.error("Failed to create Cashfree order on gateway: {}", e.getMessage(), e);
-            throw new BadRequestException("Could not initiate Cashfree payment: " + e.getMessage());
+            log.error("Failed to create Cashfree order on gateway for order #{}: {}", order.getId(), e.getMessage(), e);
+            throw new BadRequestException("Could not initiate Cashfree payment. Please try again.");
         }
     }
 
@@ -712,16 +774,15 @@ public class CashfreeGateway implements PaymentGateway {
      * Query payment status directly from Cashfree PG via GET /pg/orders/{order_id}/payments.
      */
     public CashfreePaymentStatusResult fetchCashfreePaymentStatus(String cashfreeOrderId) {
-        if (!isConfigured() || testMode) {
+        if (testMode) {
             log.info("Test mode active: simulating SUCCESS payment verification for Cashfree order {}", cashfreeOrderId);
             return new CashfreePaymentStatusResult("SUCCESS", "cf_pay_test_" + (System.currentTimeMillis() % 1000000), null, "INR", null);
         }
 
+        validateCredentialsForEnvironment();
+
         try {
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("x-client-id", clientId.trim());
-            headers.set("x-client-secret", clientSecret.trim());
-            headers.set("x-api-version", apiVersion.trim());
+            HttpHeaders headers = buildCashfreeHeaders(false);
             HttpEntity<Void> entity = new HttpEntity<>(headers);
 
             String url = getBaseUrl() + "/orders/" + cashfreeOrderId + "/payments";
@@ -802,12 +863,10 @@ public class CashfreeGateway implements PaymentGateway {
                     .build();
         }
 
-        // Test credentials by hitting Cashfree health / test endpoint
+        // Test credentials by hitting Cashfree order lookup endpoint
         try {
-            HttpHeaders headers = new HttpHeaders();
-            headers.set("x-client-id", clientId);
-            headers.set("x-client-secret", clientSecret);
-            headers.set("x-api-version", apiVersion);
+            validateCredentialsForEnvironment();
+            HttpHeaders headers = buildCashfreeHeaders(false);
             HttpEntity<Void> entity = new HttpEntity<>(headers);
 
             // Fetch a dummy / non-existent order to verify API auth

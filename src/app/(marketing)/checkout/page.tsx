@@ -195,6 +195,7 @@ export default function CheckoutPage() {
 
   const handleCreateOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLoading) return;
     if (!shippingAddress.trim()) {
       setErrorMsg('Deployment / Shipping address is required');
       return;
