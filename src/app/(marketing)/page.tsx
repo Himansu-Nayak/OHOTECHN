@@ -13,6 +13,7 @@ import { InsightsAndPartnershipSection } from '@/components/home/InsightsAndPart
 import { DirectorSection } from '@/components/home/DirectorSection';
 import { FinalCTA } from '@/components/home/FinalCTA';
 import { SystemEstimateModal } from '@/components/home/SystemEstimateModal';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 /**
  * OHO TECH Streamlined Homepage Architecture (Section-Locked & Narrative Driven):
@@ -47,25 +48,37 @@ export default function HomePage() {
       <EnterpriseTrustStrip theme="dark" />
 
       {/* 03. ONE PLATFORM // THREE ENGINES (Locked 3 - Second Section) */}
-      <PlatformEnginesShowcase />
+      <ScrollReveal>
+        <PlatformEnginesShowcase />
+      </ScrollReveal>
 
       {/* 04. Core Offering: Ready Commercial Software (28 Turnkey Products) */}
       <ProductDiscoveryBanner />
 
       {/* 05. Core Offering: Custom Software & Digital Engineering Services */}
-      <ServicesExperience />
+      <ScrollReveal>
+        <ServicesExperience />
+      </ScrollReveal>
 
       {/* 06. Proof: Documented Case Studies Carousel */}
-      <ProofWall />
+      <ScrollReveal>
+        <ProofWall />
+      </ScrollReveal>
 
       {/* 06B. Published Engineering Insights & Partnership Engagement */}
-      <InsightsAndPartnershipSection />
+      <ScrollReveal>
+        <InsightsAndPartnershipSection />
+      </ScrollReveal>
 
       {/* 07. Leadership: Executive & Technical Director Governance (Locked 4) */}
-      <DirectorSection />
+      <ScrollReveal>
+        <DirectorSection />
+      </ScrollReveal>
 
       {/* 08. Final Conversion: Instant Scope Input & Dual Action CTAs (Locked 5) */}
-      <FinalCTA onOpenEstimate={() => setIsEstimateOpen(true)} />
+      <ScrollReveal>
+        <FinalCTA onOpenEstimate={() => setIsEstimateOpen(true)} />
+      </ScrollReveal>
 
       {/* Interactive Architecture System Estimate Modal */}
       <SystemEstimateModal

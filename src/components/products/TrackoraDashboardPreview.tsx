@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Activity,
   Monitor,
@@ -34,10 +35,19 @@ const SAMPLE_DEVICES = [
   { id: 'CORP-LNX-0094', os: 'Ubuntu 24.04 LTS', policy: 'DevOps Policy', state: 'Idle (Screen Locked)' },
 ];
 
+const CONSOLE_VIEWS = [
+  { id: 'all', label: 'Overview' },
+  { id: 'activity', label: 'Activity & Apps' },
+  { id: 'devices', label: 'Device Governance' },
+] as const;
+
 export function TrackoraDashboardPreview() {
+  const prefersReduced = useReducedMotion();
+  const [consoleView, setConsoleView] = React.useState<(typeof CONSOLE_VIEWS)[number]['id']>('all');
+
   return (
     <div className="rounded-3xl bg-[#181818] border border-[#33302C] shadow-2xl overflow-hidden">
-      {/* Top Bar + Mandatory Demonstration Data Label */}
+      {/* Top Bar + Interactive View Switcher + Mandatory Demonstration Data Label */}
       <div className="px-5 py-3.5 bg-[#111111] border-b border-[#33302C] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <TrackoraLogo variant="compact" theme="dark" size="sm" />
@@ -45,9 +55,37 @@ export function TrackoraDashboardPreview() {
             Enterprise Console Preview
           </span>
         </div>
-        <span className="px-3 py-1 rounded-full bg-[#E9A23B]/15 border border-[#E9A23B]/30 text-[#E9A23B] font-mono text-[10px] font-bold uppercase tracking-wider">
-          Illustrative Demo UI · Sample Data Only
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <div role="tablist" aria-label="TRACKORA console views" className="inline-flex rounded-full bg-[#181818] border border-[#292724] p-0.5">
+            {CONSOLE_VIEWS.map((view) => {
+              const active = consoleView === view.id;
+              return (
+                <button
+                  key={view.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setConsoleView(view.id)}
+                  className={`relative px-3 py-1 rounded-full text-[10px] font-mono font-semibold transition-colors cursor-pointer ${
+                    active ? 'text-[#111111]' : 'text-[#C5BDB2] hover:text-[#F8F6F2]'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="trackora-console-tab"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#FF9B36]"
+                    />
+                  )}
+                  <span className="relative z-10">{view.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="px-3 py-1 rounded-full bg-[#E9A23B]/15 border border-[#E9A23B]/30 text-[#E9A23B] font-mono text-[10px] font-bold uppercase tracking-wider">
+            Illustrative Demo UI · Sample Data Only
+          </span>
+        </div>
       </div>
 
       {/* Main Preview Grid */}
@@ -92,7 +130,16 @@ export function TrackoraDashboardPreview() {
         </div>
 
         {/* Middle 2-Column Preview */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <AnimatePresence mode="wait">
+          {(consoleView === 'all' || consoleView === 'activity') && (
+            <motion.div
+              key="activity-panel"
+              initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.18 }}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-5"
+            >
           {/* Activity Timeline */}
           <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-[#111111] border border-[#292724] space-y-3">
             <div className="flex items-center justify-between">
@@ -140,15 +187,25 @@ export function TrackoraDashboardPreview() {
                     <span className="font-mono font-bold text-[#F8F6F2]">{app.share}</span>
                   </div>
                   <div className="h-2 rounded-full bg-[#242424] overflow-hidden">
-                    <div className={`h-full rounded-full bg-[#FF9B36] ${app.width}`} />
+                    <motion.div
+                      initial={prefersReduced ? false : { scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ transformOrigin: 'left' }}
+                      className={`h-full rounded-full bg-[#FF9B36] ${app.width}`}
+                    />
                   </div>
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Bottom Managed Devices & Policy Notice */}
+        {(consoleView === 'all' || consoleView === 'devices') && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-8 p-4 rounded-2xl bg-[#111111] border border-[#292724]">
             <div className="text-[11px] font-mono font-bold text-[#918A80] uppercase tracking-wider mb-3">
@@ -181,6 +238,7 @@ export function TrackoraDashboardPreview() {
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

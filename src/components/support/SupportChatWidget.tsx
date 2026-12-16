@@ -98,7 +98,7 @@ export function SupportChatWidget() {
           <button
           onClick={() => setIsOpen(true)}
           className="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full bg-[#111111] text-[#F8F6F2] border border-[#33302C] shadow-2xl hover:border-[#FF9B36]/60 hover:bg-[#181818] transition-all duration-300 group cursor-pointer"
-          aria-label="Open OHO TECH Support Assistance"
+          aria-label="Support Desk — Open OHO TECH Support Assistance"
           aria-expanded={false}
         >
           <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-[#D97719] to-[#FF9B36] flex items-center justify-center text-[#0B0B0B] shadow-inner shrink-0">

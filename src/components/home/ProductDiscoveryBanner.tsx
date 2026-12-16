@@ -3,10 +3,12 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Play } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { softwareDemos, SoftwareDemo } from '@/config/demos';
 import { LiveDemoModal } from '@/components/products/LiveDemoModal';
 import { TrackoraLogo } from '@/components/brand/TrackoraLogo';
 import { HorizontalCarousel } from '@/components/ui/HorizontalCarousel';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 const PRODUCT_CATEGORIES = [
   { id: 'all', name: 'Featured Systems' },
@@ -20,6 +22,7 @@ const PRODUCT_CATEGORIES = [
 export function ProductDiscoveryBanner() {
   const [selectedCategory, setSelectedCategory] = React.useState<string>('all');
   const [activeDemoModal, setActiveDemoModal] = React.useState<SoftwareDemo | null>(null);
+  const prefersReduced = useReducedMotion();
 
   const filteredDemos = React.useMemo(() => {
     if (selectedCategory === 'all') {
@@ -39,7 +42,7 @@ export function ProductDiscoveryBanner() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E5DFD5]">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#D97719] font-semibold">
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#9A4D00] font-semibold">
               Software Portfolio
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#111111]">
@@ -50,7 +53,7 @@ export function ProductDiscoveryBanner() {
           <div className="flex flex-wrap items-center gap-4 text-xs shrink-0">
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#111111] hover:text-[#D97719] transition-colors"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#111111] hover:text-[#9A4D00] transition-colors"
             >
               <span>Browse software catalog</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -66,7 +69,8 @@ export function ProductDiscoveryBanner() {
         </div>
 
         {/* Asymmetric Featured Product Spotlight: TRACKORA */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-[#111111] text-[#F8F6F2] p-6 sm:p-10">
+        <ScrollReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-[#111111] text-[#F8F6F2] p-6 sm:p-10 shadow-[0_20px_50px_rgba(17,17,17,0.14)]">
           <div className="lg:col-span-8 space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <TrackoraLogo variant="horizontal" theme="dark" size="sm" />
@@ -77,8 +81,8 @@ export function ProductDiscoveryBanner() {
             <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F8F6F2]">
               Track Smarter. Protect Better.
             </h3>
-            <p className="text-sm text-[#C5BDB2] leading-relaxed max-w-2xl">
-              Workplace activity intelligence and managed-device governance—built for transparent work-hours visibility, application insights, and 1,000-user enterprise deployments.
+            <p className="text-sm text-[#C5BDB2] leading-relaxed max-w-xl">
+              Workplace activity intelligence and device governance for enterprise teams.
             </p>
           </div>
 
@@ -98,6 +102,7 @@ export function ProductDiscoveryBanner() {
             </Link>
           </div>
         </div>
+        </ScrollReveal>
 
         {/* Category Filter Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -108,13 +113,20 @@ export function ProductDiscoveryBanner() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap border ${
+                className={`relative px-4 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap border ${
                   isActive
-                    ? 'bg-[#111111] text-[#F8F6F2] border-[#111111]'
+                    ? 'text-[#F8F6F2] border-[#111111]'
                     : 'bg-white text-[#68635D] border-[#E5DFD5] hover:border-[#111111] hover:text-[#111111]'
                 }`}
               >
-                {cat.name}
+                {isActive && (
+                  <motion.span
+                    layoutId="product-category-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#111111]"
+                  />
+                )}
+                <span className="relative z-10">{cat.name}</span>
               </button>
             );
           })}
@@ -127,13 +139,15 @@ export function ProductDiscoveryBanner() {
           itemClassName="w-[86%] sm:w-[48%] lg:w-[32%]"
         >
           {filteredDemos.map((demo) => (
-            <div
+            <motion.div
               key={demo.id}
-              className="h-full p-6 rounded-2xl bg-white border border-[#E5DFD5] hover:border-[#111111] transition-colors flex flex-col justify-between gap-4"
+              whileHover={prefersReduced ? undefined : { y: -4 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="group h-full p-6 rounded-2xl bg-white border border-[#E5DFD5] hover:border-[#111111] hover:shadow-[0_14px_34px_rgba(17,17,17,0.08)] transition-all flex flex-col justify-between gap-4"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-xs text-[#68635D]">
-                  <span className="capitalize font-semibold text-[#D97719]">
+                  <span className="capitalize font-semibold text-[#9A4D00]">
                     {demo.category.replace('-', ' ')}
                   </span>
                   {demo.features && demo.features[0] && (
@@ -153,22 +167,22 @@ export function ProductDiscoveryBanner() {
               <div className="flex items-center justify-between gap-4 text-xs pt-3 border-t border-[#EFECE6]">
                 <Link
                   href={`/products/${demo.id}`}
-                  className="font-semibold text-[#111111] hover:text-[#D97719] transition-colors inline-flex items-center gap-1"
+                  className="font-semibold text-[#111111] hover:text-[#9A4D00] transition-colors inline-flex items-center gap-1"
                 >
                   <span>Learn more</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </Link>
 
                 <button
                   type="button"
                   onClick={() => setActiveDemoModal(demo)}
-                  className="inline-flex items-center gap-1.5 text-[#D97719] hover:text-[#111111] font-medium cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[#9A4D00] hover:text-[#111111] font-medium cursor-pointer transition-colors"
                 >
                   <Play className="w-3 h-3" />
                   <span>Live demo</span>
                 </button>
               </div>
-            </div>
+            </motion.div>
           ))}
         </HorizontalCarousel>
       </div>

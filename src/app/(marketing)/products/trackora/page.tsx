@@ -21,12 +21,18 @@ import { trackoraConfig } from '@/config/trackora';
 import { TrackoraLogo } from '@/components/brand/TrackoraLogo';
 import { TrackoraDashboardPreview } from '@/components/products/TrackoraDashboardPreview';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'TRACKORA — Track Smarter. Protect Better. | Workplace Activity Intelligence',
-  description:
-    'TRACKORA by OHO TECH (COGNISOFTO TECHNOLOGIES PRIVATE LIMITED) is an enterprise workplace activity intelligence and managed-device governance platform.',
-  path: '/products/trackora',
-});
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: 'TRACKORA — Track Smarter. Protect Better. | Workplace Activity Intelligence',
+    description:
+      'TRACKORA by OHO TECH (COGNISOFTO TECHNOLOGIES PRIVATE LIMITED) is an enterprise workplace activity intelligence and managed-device governance platform.',
+    path: '/products/trackora',
+  }),
+  icons: {
+    icon: '/trackora-favicon.png',
+    shortcut: '/trackora-favicon.png',
+  },
+};
 
 const PILLAR_ICONS = [Activity, Globe, HardDrive, FileSpreadsheet];
 

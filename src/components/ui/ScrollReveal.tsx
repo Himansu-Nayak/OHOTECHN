@@ -83,11 +83,12 @@ export function ScrollReveal({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { opacity: 0, x: initialX, y: initialY },
+        { opacity: 0.96, x: initialX, y: initialY, scale: 0.988 },
         {
           opacity: 1,
           x: 0,
           y: 0,
+          scale: 1,
           duration,
           delay,
           ease: 'power3.out',

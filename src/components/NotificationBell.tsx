@@ -135,12 +135,12 @@ export function NotificationBell() {
       {/* Trigger Bell Button */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className="relative p-2.5 rounded-full hover:bg-white/10 transition-colors text-slate-300 focus:outline-none cursor-pointer"
+        className="relative p-2.5 rounded-full hover:bg-[#F5F2EC] transition-colors text-[#4A4640] hover:text-[#111111] focus:outline-none cursor-pointer"
         aria-label="Notifications"
       >
-        <Bell className="w-5 h-5 text-white" />
+        <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 px-1.5 py-0.5 min-w-5 h-5 rounded-full bg-rose-500 text-white font-mono font-black text-[10px] flex items-center justify-center border-2 border-[#08090b] shadow-sm animate-pulse">
+          <span className="absolute top-1 right-1 px-1.5 py-0.5 min-w-5 h-5 rounded-full bg-rose-500 text-white font-mono font-black text-[10px] flex items-center justify-center border-2 border-white shadow-sm animate-pulse">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}

@@ -57,7 +57,7 @@ export function ProofWall() {
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-[#C5BDB2] leading-relaxed line-clamp-3">
+                <p className="text-sm text-[#C5BDB2] leading-relaxed line-clamp-2">
                   {project.summary}
                 </p>
 

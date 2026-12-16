@@ -1,0 +1,21 @@
+# PHASE 24.1 — GIT RELEASE FORENSIC AUDIT
+
+- **Branch:** `feat/ohotech-obsidian-amber-transformation`
+- **Current Production Baseline Commit:** `2c506a9`
+- **Backend Diff Since `2c506a9`:** `0` files modified (`git diff --stat 2c506a9 -- backend/` is empty).
+- **Modified Frontend Files (13):**
+  - `src/app/(marketing)/page.tsx`
+  - `src/app/(marketing)/products/trackora/page.tsx`
+  - `src/components/NotificationBell.tsx`
+  - `src/components/brand/TrackoraLogo.tsx`
+  - `src/components/home/DirectorSection.tsx`
+  - `src/components/home/HeroExperience.tsx`
+  - `src/components/home/ProductDiscoveryBanner.tsx`
+  - `src/components/home/ProofWall.tsx`
+  - `src/components/layout/Header.tsx`
+  - `src/components/products/TrackoraDashboardPreview.tsx`
+  - `src/components/support/SupportChatWidget.tsx`
+  - `src/components/ui/ScrollReveal.tsx`
+  - `src/config/navigation.ts`
+- **New Static Assets:** `public/oho_tech_hero_bg.webp` (`208 KB`), `public/oho_tech_dev_team_background.webp`, `public/trackora-logo.png`, `public/trackora-logo.webp`, `public/trackora-favicon.png`.
+- **Secret Exposure Check:** Zero `.env*`, private keys, or credential files staged or untracked.

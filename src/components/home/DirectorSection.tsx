@@ -31,7 +31,7 @@ export function DirectorSection() {
             <h3 className="font-display text-xl font-bold text-[#111111]">
               Japabandhu Kampa
             </h3>
-            <p className="text-xs font-mono text-[#D97719] font-semibold mt-0.5">
+            <p className="text-xs font-mono text-[#9A4D00] font-semibold mt-0.5">
               Founder &amp; Managing Director
             </p>
             <p className="text-xs text-[#68635D] mt-1">
@@ -42,7 +42,7 @@ export function DirectorSection() {
 
         {/* Statement */}
         <div className="lg:col-span-8 space-y-6">
-          <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#D97719] font-semibold">
+          <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#9A4D00] font-semibold">
             Leadership
           </p>
 
@@ -57,7 +57,7 @@ export function DirectorSection() {
           <div className="pt-2">
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#111111] hover:text-[#D97719] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#111111] hover:text-[#9A4D00] transition-colors"
             >
               <span>About OHO TECH &amp; leadership</span>
               <ArrowRight className="w-3.5 h-3.5" />

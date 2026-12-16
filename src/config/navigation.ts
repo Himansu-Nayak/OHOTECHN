@@ -11,13 +11,13 @@ export interface NavGroup {
 }
 
 export const softwareNav: NavLink[] = [
-  { name: 'All Software Products', href: '/products', description: 'Explore business-ready software systems & live demos.' },
-  { name: 'TRACKORA', href: '/products/trackora', description: 'Workplace activity intelligence & managed-device governance.' },
-  { name: 'Education & Campus ERP', href: '/solutions/education', description: 'School, college, and university administration platforms.' },
-  { name: 'Healthcare & Hospital EMR', href: '/solutions/healthcare', description: 'OPD/IPD, clinical workflows, pharmacy & diagnostics.' },
-  { name: 'Enterprise ERP & HRMS', href: '/solutions/business-enterprise', description: 'Payroll, attendance, ledger & multi-branch operations.' },
-  { name: 'Retail POS & Billing', href: '/solutions/retail-ecommerce', description: 'Barcode billing, GST invoicing & multi-store inventory.' },
-  { name: 'Pricing & Licensing', href: '/pricing', description: 'Commercial licensing models & enterprise packages.' },
+  { name: 'All Software Products', href: '/products', description: 'Business software & live demos.' },
+  { name: 'TRACKORA', href: '/products/trackora', description: 'Workplace activity intelligence.' },
+  { name: 'Education & Campus ERP', href: '/solutions/education', description: 'School & university platforms.' },
+  { name: 'Healthcare & Hospital EMR', href: '/solutions/healthcare', description: 'Clinical, OPD/IPD & billing.' },
+  { name: 'Enterprise ERP & HRMS', href: '/solutions/business-enterprise', description: 'Payroll, ledger & operations.' },
+  { name: 'Retail POS & Billing', href: '/solutions/retail-ecommerce', description: 'Barcode billing & inventory.' },
+  { name: 'Pricing & Licensing', href: '/pricing', description: 'Licensing & enterprise plans.' },
 ];
 
 export const solutionsNav: NavLink[] = [
