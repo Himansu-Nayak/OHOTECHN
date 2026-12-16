@@ -20,6 +20,7 @@ export function MarketingLayoutShell({ children }: MarketingLayoutShellProps) {
 
   const isDashboardRoute =
     pathname?.startsWith('/admin') ||
+    pathname?.startsWith('/employee') ||
     pathname?.startsWith('/developer') ||
     pathname?.startsWith('/dashboard') ||
     pathname?.startsWith('/support');

@@ -147,8 +147,14 @@ function LoginContent() {
   const redirectAfterLogin = (userRole?: string) => {
     if (userRole === 'ROLE_ADMIN' || userRole === 'ADMIN') {
       router.push('/admin');
+    } else if (userRole === 'ROLE_MANAGER' || userRole === 'MANAGER') {
+      router.push('/admin/workforce');
+    } else if (userRole === 'ROLE_EMPLOYEE' || userRole === 'EMPLOYEE') {
+      router.push('/employee');
     } else if (userRole === 'ROLE_DEVELOPER' || userRole === 'DEVELOPER') {
       router.push('/developer');
+    } else if (userRole === 'ROLE_SUPPORT' || userRole === 'SUPPORT') {
+      router.push('/support');
     } else {
       router.push('/products');
     }

@@ -338,16 +338,21 @@ export function Header() {
                     )}
 
                     <div className="py-1 space-y-0.5" role="menu">
-                      {[
-                        { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-                        { href: '/my-products', label: 'My Products', icon: Package },
-                        { href: '/orders', label: 'Orders', icon: CreditCard },
-                        { href: '/licenses', label: 'Licenses & Devices', icon: Key },
-                        { href: '/downloads', label: 'Downloads', icon: Download },
-                        { href: '/subscriptions', label: 'Subscriptions', icon: Repeat },
-                        { href: '/support', label: 'Help & Support', icon: Headphones },
-                        { href: '/profile', label: 'Account Profile', icon: User },
-                      ].map((item) => {
+                      {(['ROLE_ADMIN', 'ADMIN', 'ROLE_MANAGER', 'MANAGER', 'ROLE_EMPLOYEE', 'EMPLOYEE'].includes(user.role)
+                        ? [
+                            { href: '/profile', label: 'Account Profile', icon: User },
+                          ]
+                        : [
+                            { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+                            { href: '/my-products', label: 'My Products', icon: Package },
+                            { href: '/orders', label: 'Orders', icon: CreditCard },
+                            { href: '/licenses', label: 'Licenses & Devices', icon: Key },
+                            { href: '/downloads', label: 'Downloads', icon: Download },
+                            { href: '/subscriptions', label: 'Subscriptions', icon: Repeat },
+                            { href: '/support', label: 'Help & Support', icon: Headphones },
+                            { href: '/profile', label: 'Account Profile', icon: User },
+                          ]
+                      ).map((item) => {
                         const Icon = item.icon;
                         return (
                           <Link
