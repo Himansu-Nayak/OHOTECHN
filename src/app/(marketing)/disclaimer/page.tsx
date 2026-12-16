@@ -18,26 +18,26 @@ export default function DisclaimerPage() {
   ]);
 
   return (
-    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 px-4 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
+    <div className="bg-[#0B0B0B] text-[#F8F6F2] min-h-screen pb-16 pt-28 px-4 sm:px-6 lg:px-8 selection:bg-[#FF9B36] selection:text-[#111111]">
       <JsonLd data={breadcrumbs} />
       <div className="max-w-4xl mx-auto">
         
         {/* Header */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-4">
-            <AlertCircle className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF9B36]/10 border border-[#FF9B36]/25 text-[#FF9B36] font-mono text-xs font-bold uppercase tracking-wider mb-4">
+            <AlertCircle className="w-3.5 h-3.5 text-[#FF9B36]" />
             TERMS &amp; NOTICES
           </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-white mb-4">
+          <h1 className="text-3xl sm:text-5xl font-black text-[#F8F6F2] mb-4">
             Disclaimer
           </h1>
-          <p className="text-xs font-mono text-slate-400">
+          <p className="text-xs font-mono text-[#918A80]">
             Last Updated: December 2026 • {siteConfig.name} ({siteConfig.legalName})
           </p>
         </div>
 
         {/* Content Body */}
-        <div className="bg-[#111216] border border-white/10 rounded-3xl p-8 sm:p-12 space-y-8 text-sm text-slate-300 leading-relaxed shadow-2xl">
+        <div className="bg-[#181818] border border-[#33302C] rounded-3xl p-8 sm:p-12 space-y-8 text-sm text-[#C5BDB2] leading-relaxed shadow-2xl">
           <div>
             <h2 className="text-lg font-bold text-white mb-3">1. General Information Only</h2>
             <p>

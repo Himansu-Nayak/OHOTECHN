@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { AppProviders } from '@/components/providers/AppProviders';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getOrganizationJsonLd, getWebSiteJsonLd } from '@/lib/seo';
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
 
 const inter = Inter({
   subsets: ['latin'],
@@ -93,12 +99,12 @@ export default function RootLayout({
   children,
 }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetBrainsMono.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable}`}>
       <head>
         <JsonLd data={getOrganizationJsonLd()} />
         <JsonLd data={getWebSiteJsonLd()} />
       </head>
-      <body className="min-h-screen bg-[#08090b] text-[#f8fafc] font-sans antialiased selection:bg-[#10b981] selection:text-[#08090b]">
+      <body className="min-h-screen bg-[#0B0B0B] text-[#F8F6F2] font-sans antialiased selection:bg-[#FF9B36] selection:text-[#0B0B0B]">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

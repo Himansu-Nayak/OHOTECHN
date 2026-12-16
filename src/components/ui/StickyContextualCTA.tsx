@@ -44,24 +44,24 @@ export function StickyContextualCTA({
       aria-label="Contextual Quick Actions Bar"
       className="fixed bottom-4 inset-x-0 z-40 flex justify-center px-3 sm:px-6 pointer-events-none animate-in slide-in-from-bottom-4 duration-300"
     >
-      <div className="pointer-events-auto bg-[#0d0d0e]/95 backdrop-blur-xl border border-white/15 text-white rounded-full px-4 sm:px-6 py-2.5 sm:py-3 shadow-[0_16px_40px_rgba(0,0,0,0.45)] flex items-center justify-between gap-3 sm:gap-6 max-w-4xl w-full">
+      <div className="pointer-events-auto bg-[#111111]/95 backdrop-blur-xl border border-[#33302C] text-[#F8F6F2] rounded-full px-4 sm:px-6 py-2.5 sm:py-3 shadow-[0_16px_40px_rgba(0,0,0,0.65)] flex items-center justify-between gap-3 sm:gap-6 max-w-4xl w-full">
         {/* Title & Metadata */}
         <div className="flex items-center gap-3 overflow-hidden">
-          <div className="hidden sm:flex w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/30 items-center justify-center shrink-0">
-            <Sparkles className="w-4 h-4 text-emerald-400" />
+          <div className="hidden sm:flex w-8 h-8 rounded-full bg-[#FF9B36]/15 border border-[#FF9B36]/30 items-center justify-center shrink-0">
+            <Sparkles className="w-4 h-4 text-[#FF9B36]" />
           </div>
           <div className="truncate">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider hidden md:inline">
+              <span className="text-[10px] font-mono font-bold text-[#FF9B36] uppercase tracking-wider hidden md:inline">
                 {badge}
               </span>
               {price && (
-                <span className="text-xs font-mono font-black text-white bg-white/10 px-2 py-0.5 rounded-md">
+                <span className="text-xs font-mono font-black text-[#F8F6F2] bg-[#242424] border border-[#33302C] px-2 py-0.5 rounded-md">
                   {price}
                 </span>
               )}
             </div>
-            <h4 className="text-xs sm:text-sm font-bold text-white truncate tracking-tight">{title}</h4>
+            <h4 className="text-xs sm:text-sm font-bold text-[#F8F6F2] truncate tracking-tight">{title}</h4>
           </div>
         </div>
 
@@ -72,7 +72,7 @@ export function StickyContextualCTA({
             <button
               type="button"
               onClick={onOpenDemo}
-              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 cursor-pointer hover:-translate-y-0.5"
+              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#0B0B0B] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 cursor-pointer hover:-translate-y-0.5"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Launch Demo</span>
@@ -82,7 +82,7 @@ export function StickyContextualCTA({
               href={demoUrl}
               target="_blank"
               rel="noreferrer"
-              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 hover:-translate-y-0.5"
+              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#0B0B0B] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 hover:-translate-y-0.5"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Launch Demo</span>
@@ -93,17 +93,17 @@ export function StickyContextualCTA({
           {buyUrl ? (
             <Link
               href={buyUrl}
-              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 hover:-translate-y-0.5"
+              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#242424] hover:bg-[#2D2D2D] border border-[#33302C] hover:border-[#FF9B36]/50 text-[#F8F6F2] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 hover:-translate-y-0.5"
             >
-              <Zap className="w-3.5 h-3.5" />
+              <Zap className="w-3.5 h-3.5 text-[#FF9B36]" />
               <span>Instant License</span>
             </Link>
           ) : (
             <Link
               href={quoteUrl}
-              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-sky-600 hover:bg-sky-500 text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 hover:-translate-y-0.5"
+              className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#242424] hover:bg-[#2D2D2D] border border-[#33302C] hover:border-[#FF9B36]/50 text-[#F8F6F2] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center gap-1.5 hover:-translate-y-0.5"
             >
-              <Zap className="w-3.5 h-3.5" />
+              <Zap className="w-3.5 h-3.5 text-[#FF9B36]" />
               <span>Get Scope Quote</span>
             </Link>
           )}
@@ -111,9 +111,9 @@ export function StickyContextualCTA({
           {/* Action 3: Book Architecture Call */}
           <Link
             href="/book-demo"
-            className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-slate-200 font-mono text-xs font-bold uppercase tracking-wider transition-all border border-white/10 hover:-translate-y-0.5"
+            className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#181818] hover:bg-[#242424] text-[#C5BDB2] hover:text-[#F8F6F2] font-mono text-xs font-bold uppercase tracking-wider transition-all border border-[#292724] hover:-translate-y-0.5"
           >
-            <PhoneCall className="w-3.5 h-3.5" />
+            <PhoneCall className="w-3.5 h-3.5 text-[#FF9B36]" />
             <span>Architecture Call</span>
           </Link>
         </div>

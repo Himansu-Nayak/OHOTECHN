@@ -197,20 +197,20 @@ export default function ContactPage() {
   };
 
   const inputClasses = (field: string) => `
-    w-full px-4 py-3.5 rounded-2xl bg-[#0e0f13] border text-sm text-white placeholder-slate-500 font-sans 
+    w-full px-4 py-3.5 rounded-2xl bg-[#0B0B0B] border text-sm text-[#F8F6F2] placeholder-[#68635D] font-sans 
     focus:outline-none transition-all duration-200
     ${fieldErrors[field] 
-      ? 'border-red-500/80 focus:border-red-500 focus:ring-1 focus:ring-red-500/30' 
-      : 'border-white/10 focus:border-emerald-500/80 focus:ring-1 focus:ring-emerald-500/30 hover:border-white/20'}
+      ? 'border-[#EF5B5B]/80 focus:border-[#EF5B5B] focus:ring-1 focus:ring-[#EF5B5B]/30' 
+      : 'border-[#33302C] focus:border-[#FF9B36]/80 focus:ring-1 focus:ring-[#FF9B36]/30 hover:border-[#FF9B36]/40'}
   `;
 
-  const labelClasses = "block font-mono text-xs font-bold text-slate-300 uppercase tracking-wider mb-2";
+  const labelClasses = "block font-mono text-xs font-bold text-[#C5BDB2] uppercase tracking-wider mb-2";
 
   return (
-    <main className="min-h-screen bg-[#07080c] text-white pt-28 sm:pt-36 pb-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0B0B0B] text-[#F8F6F2] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
       {/* Ambient background glow */}
-      <div className="absolute top-10 left-1/4 w-96 sm:w-[600px] h-96 sm:h-[600px] bg-emerald-500/10 rounded-full blur-[180px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 sm:w-[500px] h-96 sm:h-[500px] bg-cyan-500/10 rounded-full blur-[170px] pointer-events-none" />
+      <div className="absolute top-10 left-1/4 w-96 sm:w-[600px] h-96 sm:h-[600px] bg-[#FF9B36]/10 rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-96 sm:w-[500px] h-96 sm:h-[500px] bg-[#F3D0A1]/5 rounded-full blur-[170px] pointer-events-none" />
 
       {/* Grid Mesh */}
       <div 
@@ -220,29 +220,29 @@ export default function ContactPage() {
       <div className="relative z-10 max-w-7xl mx-auto w-full">
         
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs text-slate-400 flex items-center gap-2">
-          <Link href="/" className="hover:text-emerald-400 transition-colors">HOME</Link>
+        <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs text-[#918A80] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#FF9B36] transition-colors">HOME</Link>
           <span>/</span>
-          <span className="text-emerald-400 font-bold">CONTACT &amp; DISCOVERY</span>
+          <span className="text-[#FF9B36] font-bold">CONTACT &amp; DISCOVERY</span>
         </nav>
 
         {/* Page Hero Header */}
-        <header className="mb-14 sm:mb-20 pb-10 border-b border-white/10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-6">
+        <header className="mb-14 sm:mb-20 pb-10 border-b border-[#33302C]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FF9B36]/10 border border-[#FF9B36]/30 text-[#FF9B36] font-mono text-xs font-bold uppercase tracking-wider mb-6">
             <Sparkles className="w-3.5 h-3.5" />
             <span>DISCOVERY PROTOCOL • DIRECT ARCHITECT ACCESS</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.04] uppercase mb-6">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#F8F6F2] tracking-tight leading-[1.04] uppercase mb-6">
             <span>Let&apos;s Architect Your</span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF9B36] via-[#F3D0A1] to-[#F28A22]">
               Software System.
             </span>
           </h1>
 
-          <p className="text-base sm:text-xl text-slate-300 font-normal leading-relaxed max-w-3xl">
-            Connect with <strong className="text-white">{siteConfig.name}</strong>, operated by{' '}
-            <strong className="text-white">{siteConfig.legalName}</strong>, for custom software development, turnkey software product licensing, billing support, and enterprise enquiries.
+          <p className="text-base sm:text-xl text-[#C5BDB2] font-normal leading-relaxed max-w-3xl">
+            Connect with <strong className="text-[#F8F6F2]">{siteConfig.name}</strong>, operated by{' '}
+            <strong className="text-[#F8F6F2]">{siteConfig.legalName}</strong>, for custom software development, turnkey software product licensing, billing support, and enterprise enquiries.
           </p>
         </header>
 
@@ -251,53 +251,53 @@ export default function ContactPage() {
           
           {/* ── LEFT: INTERACTIVE TRANSMISSION FORM ── */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-[#111216]/95 border border-white/15 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div className="rounded-3xl bg-[#181818] border border-[#33302C] p-6 sm:p-10 shadow-2xl relative overflow-hidden">
               
               {/* Form Status Badge */}
-              <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-8 font-mono text-xs">
-                <span className="text-emerald-400 font-bold uppercase tracking-widest flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="flex items-center justify-between pb-6 border-b border-[#33302C] mb-8 font-mono text-xs">
+                <span className="text-[#28B879] font-bold uppercase tracking-widest flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#28B879]" />
                   <span>SECURE 256-BIT ENCRYPTED CHANNEL</span>
                 </span>
-                <span className="text-slate-400">SLA: &lt; 24H RESPONSE</span>
+                <span className="text-[#918A80]">SLA: &lt; 24H RESPONSE</span>
               </div>
 
               {/* SUCCESS STATE */}
               {submitStatus === 'success' ? (
                 <div className="py-8 space-y-6 text-center animate-in fade-in duration-300">
-                  <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center mx-auto text-emerald-400 shadow-xl">
+                  <div className="w-16 h-16 rounded-full bg-[#28B879]/20 border border-[#28B879]/50 flex items-center justify-center mx-auto text-[#28B879] shadow-xl">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
 
                   <div className="space-y-2">
-                    <div className="font-mono text-xs font-bold text-emerald-400 uppercase tracking-widest">
+                    <div className="font-mono text-xs font-bold text-[#28B879] uppercase tracking-widest">
                       TRANSMISSION COMMITTED // {submissionRef}
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-white font-sans tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#F8F6F2] font-sans tracking-tight">
                       Thank You, {formData.name || 'Partner'}.
                     </h2>
-                    <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+                    <p className="text-sm text-[#C5BDB2] max-w-md mx-auto leading-relaxed">
                       Your technical project discovery request has been routed directly to Founder &amp; Director Japabandhu Kampa and our engineering architects.
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#090a0d] border border-white/10 font-mono text-xs text-left max-w-md mx-auto space-y-2">
-                    <div className="text-slate-400">Confirmation Dispatch: <span className="text-white">{formData.email}</span></div>
-                    <div className="text-slate-400">Target Domain: <span className="text-emerald-400">{formData.projectType}</span></div>
-                    <div className="text-slate-400">Estimated Response: <span className="text-cyan-400">Within 24 Hours</span></div>
+                  <div className="p-4 rounded-2xl bg-[#0B0B0B] border border-[#33302C] font-mono text-xs text-left max-w-md mx-auto space-y-2">
+                    <div className="text-[#918A80]">Confirmation Dispatch: <span className="text-[#F8F6F2]">{formData.email}</span></div>
+                    <div className="text-[#918A80]">Target Domain: <span className="text-[#FF9B36]">{formData.projectType}</span></div>
+                    <div className="text-[#918A80]">Estimated Response: <span className="text-[#28B879]">Within 24 Hours</span></div>
                   </div>
 
                   <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
                     <button
                       onClick={handleReset}
-                      className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg cursor-pointer button-tactile glow-focus"
+                      className="px-6 py-3 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#111111] font-mono text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg cursor-pointer button-tactile glow-focus"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>Send Another Request</span>
                     </button>
                     <Link
                       href="/work"
-                      className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all border border-white/10 button-tactile glow-focus"
+                      className="px-6 py-3 rounded-full bg-[#242424] hover:bg-[#2D2D2D] text-[#F8F6F2] font-mono text-xs font-bold uppercase tracking-wider transition-all border border-[#33302C] button-tactile glow-focus"
                     >
                       Explore Case Studies
                     </Link>
@@ -322,7 +322,7 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                       <label htmlFor="contact-name" className={labelClasses}>
-                        Full Name <span className="text-emerald-400">*</span>
+                        Full Name <span className="text-[#FF9B36]">*</span>
                       </label>
                       <input
                         type="text"
@@ -343,7 +343,7 @@ export default function ContactPage() {
 
                     <div>
                       <label htmlFor="contact-email" className={labelClasses}>
-                        Work Email <span className="text-emerald-400">*</span>
+                        Work Email <span className="text-[#FF9B36]">*</span>
                       </label>
                       <input
                         type="email"
@@ -413,10 +413,10 @@ export default function ContactPage() {
                       value={formData.projectType}
                       onChange={handleInputChange}
                       disabled={isSubmitting}
-                      className={`${inputClasses('projectType')} cursor-pointer bg-[#0e0f13] text-white`}
+                      className={`${inputClasses('projectType')} cursor-pointer bg-[#0B0B0B] text-[#F8F6F2]`}
                     >
                       {PROJECT_TYPES.map((pt) => (
-                        <option key={pt.id} value={pt.id} className="bg-[#111216] text-white">
+                        <option key={pt.id} value={pt.id} className="bg-[#181818] text-[#F8F6F2]">
                           {pt.label}
                         </option>
                       ))}
@@ -435,10 +435,10 @@ export default function ContactPage() {
                         value={formData.budget}
                         onChange={handleInputChange}
                         disabled={isSubmitting}
-                        className={`${inputClasses('budget')} cursor-pointer bg-[#0e0f13] text-white`}
+                        className={`${inputClasses('budget')} cursor-pointer bg-[#0B0B0B] text-[#F8F6F2]`}
                       >
                         {BUDGET_TIERS.map((b) => (
-                          <option key={b.id} value={b.label} className="bg-[#111216] text-white">
+                          <option key={b.id} value={b.label} className="bg-[#181818] text-[#F8F6F2]">
                             {b.label}
                           </option>
                         ))}
@@ -455,12 +455,12 @@ export default function ContactPage() {
                         value={formData.timeline}
                         onChange={handleInputChange}
                         disabled={isSubmitting}
-                        className={`${inputClasses('timeline')} cursor-pointer bg-[#0e0f13] text-white`}
+                        className={`${inputClasses('timeline')} cursor-pointer bg-[#0B0B0B] text-[#F8F6F2]`}
                       >
-                        <option value="Immediate (< 1 month)" className="bg-[#111216] text-white">Immediate (&lt; 1 month)</option>
-                        <option value="1 - 3 months" className="bg-[#111216] text-white">1 – 3 months</option>
-                        <option value="3 - 6 months" className="bg-[#111216] text-white">3 – 6 months</option>
-                        <option value="Flexible / Architectural scoping" className="bg-[#111216] text-white">Flexible / Architectural scoping</option>
+                        <option value="Immediate (< 1 month)" className="bg-[#181818] text-[#F8F6F2]">Immediate (&lt; 1 month)</option>
+                        <option value="1 - 3 months" className="bg-[#181818] text-[#F8F6F2]">1 – 3 months</option>
+                        <option value="3 - 6 months" className="bg-[#181818] text-[#F8F6F2]">3 – 6 months</option>
+                        <option value="Flexible / Architectural scoping" className="bg-[#181818] text-[#F8F6F2]">Flexible / Architectural scoping</option>
                       </select>
                     </div>
                   </div>
@@ -468,7 +468,7 @@ export default function ContactPage() {
                   {/* 5. Project Description / Technical Message */}
                   <div>
                     <label htmlFor="contact-message" className={labelClasses}>
-                      Technical Scope &amp; Requirements <span className="text-emerald-400">*</span>
+                      Technical Scope &amp; Requirements <span className="text-[#FF9B36]">*</span>
                     </label>
                     <textarea
                       name="message"
@@ -496,7 +496,7 @@ export default function ContactPage() {
                     type="submit"
                     id="contact-submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer group button-tactile glow-focus"
+                    className="w-full py-4 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#111111] font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer group button-tactile glow-focus"
                   >
                     {isSubmitting ? (
                       <>
@@ -511,8 +511,8 @@ export default function ContactPage() {
                     )}
                   </button>
 
-                  <div className="flex items-center justify-center gap-2 text-[11px] font-mono text-slate-500 pt-2">
-                    <Lock className="w-3.5 h-3.5 text-emerald-400" />
+                  <div className="flex items-center justify-center gap-2 text-[11px] font-mono text-[#918A80] pt-2">
+                    <Lock className="w-3.5 h-3.5 text-[#28B879]" />
                     <span>Zero Spam Guaranteed • Mutual NDA Executed Prior To Discovery Calls</span>
                   </div>
 
@@ -526,24 +526,24 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-8">
             
             {/* Leadership Contact Card */}
-            <div className="rounded-3xl bg-[#111216]/90 border border-white/10 p-6 sm:p-8 space-y-6 shadow-xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 font-mono text-[10px] font-bold uppercase tracking-wider">
-                <User className="w-3.5 h-3.5 text-teal-400" />
+            <div className="rounded-3xl bg-[#181818] border border-[#33302C] p-6 sm:p-8 space-y-6 shadow-xl">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF9B36]/10 border border-[#FF9B36]/30 text-[#FF9B36] font-mono text-[10px] font-bold uppercase tracking-wider">
+                <User className="w-3.5 h-3.5 text-[#FF9B36]" />
                 <span>LEADERSHIP ACCESS</span>
               </div>
 
               <div>
-                <h3 className="text-xl font-black text-white tracking-tight mb-2">
+                <h3 className="text-xl font-black text-[#F8F6F2] tracking-tight mb-2">
                   Direct Executive Communication
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed font-normal">
+                <p className="text-xs text-[#C5BDB2] leading-relaxed font-normal">
                   All enterprise discovery transmissions are reviewed by Founder &amp; Director Japabandhu Kampa and our core systems engineering group.
                 </p>
               </div>
 
               {/* Founder Avatar Strip */}
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/5">
-                <div className="w-12 h-12 rounded-full overflow-hidden relative border border-teal-400/40 shrink-0">
+              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#111111] border border-[#292724]">
+                <div className="w-12 h-12 rounded-full overflow-hidden relative border border-[#FF9B36]/40 shrink-0">
                   <Image
                     src="/japabandhu_kampa.jpeg"
                     alt="Japabandhu Kampa - Founder & Director"
@@ -552,15 +552,15 @@ export default function ContactPage() {
                   />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-white">Japabandhu Kampa</div>
-                  <div className="text-[11px] font-mono text-teal-400">Founder &amp; Managing Director, OHO TECH</div>
+                  <div className="text-xs font-bold text-[#F8F6F2]">Japabandhu Kampa</div>
+                  <div className="text-[11px] font-mono text-[#FF9B36]">Founder &amp; Managing Director, OHO TECH</div>
                 </div>
               </div>
 
               {/* Developer Avatar Strip */}
-              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-white/5">
+              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#111111] border border-[#292724]">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full overflow-hidden relative border border-teal-400/40 shrink-0">
+                  <div className="w-12 h-12 rounded-full overflow-hidden relative border border-[#FF9B36]/40 shrink-0">
                     <Image
                       src="/himansu_nayak.png"
                       alt="Himansu Nayak - Head of Technology & Systems Architecture (MCA)"
@@ -569,8 +569,8 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white">Himansu Nayak</div>
-                    <div className="text-[11px] font-mono text-slate-400">Head of Technology &amp; Systems Architecture (MCA)</div>
+                    <div className="text-xs font-bold text-[#F8F6F2]">Himansu Nayak</div>
+                    <div className="text-[11px] font-mono text-[#918A80]">Head of Technology &amp; Systems Architecture (MCA)</div>
                   </div>
                 </div>
 
@@ -578,7 +578,7 @@ export default function ContactPage() {
                   href="https://www.linkedin.com/in/himansu-nayak-243b0482h7/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-xl bg-white/5 hover:bg-[#0077b5]/20 text-slate-400 hover:text-[#38bdf8] transition-colors"
+                  className="p-2 rounded-xl bg-[#242424] hover:bg-[#FF9B36]/15 text-[#918A80] hover:text-[#FF9B36] transition-colors"
                   aria-label="Himansu Nayak LinkedIn Profile"
                 >
                   <ExternalLink className="w-4 h-4" />
@@ -587,111 +587,111 @@ export default function ContactPage() {
             </div>
 
             {/* Official Corporate Identity & Direct Coordinates */}
-            <div className="rounded-3xl bg-[#111216]/90 border border-white/10 p-6 sm:p-8 space-y-6 shadow-xl">
+            <div className="rounded-3xl bg-[#181818] border border-[#33302C] p-6 sm:p-8 space-y-6 shadow-xl">
               <div>
-                <h3 className="text-sm font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                <h3 className="text-sm font-mono font-bold text-[#FF9B36] uppercase tracking-wider">
                   OFFICIAL COMPANY &amp; CONTACT DETAILS
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-[#918A80] mt-1">
                   Verified business identity and direct enquiry channels.
                 </p>
               </div>
 
               <div className="space-y-4 text-xs font-mono">
-                <div className="flex items-start gap-3 text-slate-300">
-                  <Building2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="flex items-start gap-3 text-[#C5BDB2]">
+                  <Building2 className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-500 block text-[10px]">BRAND &amp; LEGAL ENTITY</span>
-                    <div className="text-white font-bold">{siteConfig.name}</div>
-                    <div className="text-slate-300 mt-0.5">Operated by {siteConfig.legalName}</div>
+                    <span className="text-[#918A80] block text-[10px]">BRAND &amp; LEGAL ENTITY</span>
+                    <div className="text-[#F8F6F2] font-bold">{siteConfig.name}</div>
+                    <div className="text-[#C5BDB2] mt-0.5">Operated by {siteConfig.legalName}</div>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 text-slate-300">
-                  <Mail className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="flex items-start gap-3 text-[#C5BDB2]">
+                  <Mail className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-500 block text-[10px]">OFFICIAL BUSINESS EMAIL</span>
-                    <a href={`mailto:${siteConfig.contact.email}`} className="text-white hover:text-emerald-400 transition-colors break-all underline decoration-white/20 underline-offset-2">
+                    <span className="text-[#918A80] block text-[10px]">OFFICIAL BUSINESS EMAIL</span>
+                    <a href={`mailto:${siteConfig.contact.email}`} className="text-[#F8F6F2] hover:text-[#FF9B36] transition-colors break-all underline decoration-[#33302C] underline-offset-2">
                       {siteConfig.contact.email}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 text-slate-300">
-                  <Phone className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="flex items-start gap-3 text-[#C5BDB2]">
+                  <Phone className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-500 block text-[10px]">PHONE / BUSINESS SUPPORT</span>
-                    <a href={`tel:${siteConfig.contact.phoneHref}`} className="text-white hover:text-emerald-400 transition-colors underline decoration-white/20 underline-offset-2">
+                    <span className="text-[#918A80] block text-[10px]">PHONE / BUSINESS SUPPORT</span>
+                    <a href={`tel:${siteConfig.contact.phoneHref}`} className="text-[#F8F6F2] hover:text-[#FF9B36] transition-colors underline decoration-[#33302C] underline-offset-2">
                       {siteConfig.contact.phone}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 text-slate-300">
-                  <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="flex items-start gap-3 text-[#C5BDB2]">
+                  <MapPin className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-500 block text-[10px]">OPERATING LOCATION</span>
-                    <span className="text-white">{siteConfig.contact.address}</span>
+                    <span className="text-[#918A80] block text-[10px]">OPERATING LOCATION</span>
+                    <span className="text-[#F8F6F2]">{siteConfig.contact.address}</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 text-slate-300">
-                  <Clock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="flex items-start gap-3 text-[#C5BDB2]">
+                  <Clock className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <span className="text-slate-500 block text-[10px]">BUSINESS HOURS</span>
-                    <span className="text-white">{siteConfig.contact.hours}</span>
+                    <span className="text-[#918A80] block text-[10px]">BUSINESS HOURS</span>
+                    <span className="text-[#F8F6F2]">{siteConfig.contact.hours}</span>
                   </div>
                 </div>
               </div>
 
               {/* Business Enquiry Options */}
-              <div className="pt-4 border-t border-white/10 space-y-2.5">
-                <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+              <div className="pt-4 border-t border-[#33302C] space-y-2.5">
+                <div className="text-[10px] font-mono font-bold text-[#918A80] uppercase tracking-wider">
                   BUSINESS ENQUIRY CHANNELS
                 </div>
                 <div className="grid grid-cols-1 gap-2 text-xs">
                   <a
                     href={`mailto:${siteConfig.contact.email}?subject=Custom%20Software%20%26%20Project%20Enquiry`}
-                    className="p-3 rounded-xl bg-black/40 border border-white/10 hover:border-emerald-500/40 transition-colors flex items-center justify-between"
+                    className="p-3 rounded-xl bg-[#111111] border border-[#33302C] hover:border-[#FF9B36]/40 transition-colors flex items-center justify-between"
                   >
-                    <span className="text-slate-200 font-medium">Project &amp; Custom Software Enquiries</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="text-[#F8F6F2] font-medium">Project &amp; Custom Software Enquiries</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#FF9B36] shrink-0" />
                   </a>
                   <a
                     href={`mailto:${siteConfig.contact.email}?subject=Product%20Licensing%20%26%20Billing%20Support`}
-                    className="p-3 rounded-xl bg-black/40 border border-white/10 hover:border-emerald-500/40 transition-colors flex items-center justify-between"
+                    className="p-3 rounded-xl bg-[#111111] border border-[#33302C] hover:border-[#FF9B36]/40 transition-colors flex items-center justify-between"
                   >
-                    <span className="text-slate-200 font-medium">Product Licensing, Billing &amp; Refunds</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="text-[#F8F6F2] font-medium">Product Licensing, Billing &amp; Refunds</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#FF9B36] shrink-0" />
                   </a>
                   <Link
                     href="/book-demo"
-                    className="p-3 rounded-xl bg-black/40 border border-white/10 hover:border-emerald-500/40 transition-colors flex items-center justify-between"
+                    className="p-3 rounded-xl bg-[#111111] border border-[#33302C] hover:border-[#FF9B36]/40 transition-colors flex items-center justify-between"
                   >
-                    <span className="text-slate-200 font-medium">Schedule a Live Product Demonstration</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="text-[#F8F6F2] font-medium">Schedule a Live Product Demonstration</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#FF9B36] shrink-0" />
                   </Link>
                 </div>
               </div>
             </div>
 
             {/* Guarantees Box */}
-            <div className="rounded-3xl bg-emerald-950/20 border border-emerald-500/30 p-6 space-y-3">
-              <div className="font-mono text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+            <div className="rounded-3xl bg-[#181818] border border-[#FF9B36]/30 p-6 space-y-3">
+              <div className="font-mono text-xs font-bold text-[#FF9B36] uppercase tracking-wider flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4" />
                 <span>OHO TECH ENGAGEMENT GUARANTEES</span>
               </div>
-              <ul className="space-y-2 text-xs font-mono text-emerald-100">
+              <ul className="space-y-2 text-xs font-mono text-[#F8F6F2]">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF9B36] shrink-0" />
                   <span>100% Client Code Sovereignty &amp; Git IP Handover</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF9B36] shrink-0" />
                   <span>Sub-24 Hour Technical SLA Response</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF9B36] shrink-0" />
                   <span>Direct Architect Communication — Zero Sales Fluff</span>
                 </li>
               </ul>

@@ -44,35 +44,35 @@ export function getStatusStyle(status: string): { bg: string; text: string; bord
     case 'SUCCESSFUL':
     case 'RESOLVED':
       return {
-        bg: 'bg-emerald-50',
-        text: 'text-emerald-700',
-        border: 'border-emerald-200',
-        dot: 'bg-emerald-500',
+        bg: 'bg-[#28B879]/15',
+        text: 'text-[#28B879]',
+        border: 'border-[#28B879]/35',
+        dot: 'bg-[#28B879]',
       };
     case 'SHIPPED':
     case 'TRIAL':
     case 'IN_PROGRESS':
       return {
-        bg: 'bg-sky-50',
-        text: 'text-sky-700',
-        border: 'border-sky-200',
-        dot: 'bg-sky-500',
+        bg: 'bg-[#65A8E8]/15',
+        text: 'text-[#65A8E8]',
+        border: 'border-[#65A8E8]/35',
+        dot: 'bg-[#65A8E8]',
       };
     case 'WAITING_USER':
     case 'OPEN':
       return {
-        bg: 'bg-purple-50',
-        text: 'text-purple-700',
-        border: 'border-purple-200',
-        dot: 'bg-purple-500',
+        bg: 'bg-[#FF9B36]/15',
+        text: 'text-[#FF9B36]',
+        border: 'border-[#FF9B36]/35',
+        dot: 'bg-[#FF9B36]',
       };
     case 'PENDING':
     case 'PAST_DUE':
       return {
-        bg: 'bg-amber-50',
-        text: 'text-amber-800',
-        border: 'border-amber-200',
-        dot: 'bg-amber-500',
+        bg: 'bg-[#E9A23B]/15',
+        text: 'text-[#E9A23B]',
+        border: 'border-[#E9A23B]/35',
+        dot: 'bg-[#E9A23B]',
       };
     case 'CANCELLED':
     case 'FAILED':
@@ -80,18 +80,18 @@ export function getStatusStyle(status: string): { bg: string; text: string; bord
     case 'REVOKED':
     case 'SUSPENDED':
       return {
-        bg: 'bg-rose-50',
-        text: 'text-rose-700',
-        border: 'border-rose-200',
-        dot: 'bg-rose-500',
+        bg: 'bg-[#EF5B5B]/15',
+        text: 'text-[#EF5B5B]',
+        border: 'border-[#EF5B5B]/35',
+        dot: 'bg-[#EF5B5B]',
       };
     case 'CLOSED':
     default:
       return {
-        bg: 'bg-slate-100',
-        text: 'text-slate-700',
-        border: 'border-slate-300',
-        dot: 'bg-slate-400',
+        bg: 'bg-[#242424]',
+        text: 'text-[#C5BDB2]',
+        border: 'border-[#33302C]',
+        dot: 'bg-[#918A80]',
       };
   }
 }

@@ -62,8 +62,8 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer button-tactile glow-focus ${
                   selectedCategory === cat
-                    ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/20'
-                    : 'bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10'
+                    ? 'bg-[#FF9B36] text-[#0B0B0B] shadow-lg shadow-[#FF9B36]/20'
+                    : 'bg-[#181818] hover:bg-[#242424] text-[#C5BDB2] hover:text-[#F8F6F2] border border-[#33302C]'
                 }`}
               >
                 {cat}
@@ -73,20 +73,20 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
 
           {/* Search Box */}
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#918A80] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search architecture..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#111216] border border-white/15 focus:border-emerald-500 rounded-full py-2 pl-10 pr-4 text-xs font-mono text-white placeholder-slate-500 focus:outline-none transition-colors"
+              className="w-full bg-[#181818] border border-[#33302C] focus:border-[#FF9B36] rounded-full py-2 pl-10 pr-4 text-xs font-mono text-[#F8F6F2] placeholder-[#918A80] focus:outline-none transition-colors"
             />
           </div>
 
         </div>
 
         {/* Results Counter */}
-        <div className="flex items-center justify-between text-xs font-mono text-slate-400 pt-2 border-t border-white/5">
+        <div className="flex items-center justify-between text-xs font-mono text-[#918A80] pt-2 border-t border-[#292724]">
           <span>SHOWING {filteredProjects.length} OF {projects.length} VERIFIED ARCHITECTURE CASE STUDIES</span>
           {searchQuery && (
             <button
@@ -94,7 +94,7 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
                 setSearchQuery('');
                 setSelectedCategory('All');
               }}
-              className="text-emerald-400 hover:underline"
+              className="text-[#FF9B36] hover:underline"
             >
               Reset Filters
             </button>
@@ -104,10 +104,10 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
 
       {/* Projects Grid */}
       {filteredProjects.length === 0 ? (
-        <div className="text-center py-20 bg-[#111216]/50 rounded-3xl border border-white/10 p-8">
-          <FolderGit2 className="w-10 h-10 text-slate-600 mx-auto mb-4" />
-          <h3 className="text-xl font-bold text-white mb-2 font-sans">No matching case studies found</h3>
-          <p className="text-sm text-slate-400 max-w-md mx-auto mb-6">
+        <div className="text-center py-20 bg-[#111111] rounded-3xl border border-[#33302C] p-8">
+          <FolderGit2 className="w-10 h-10 text-[#68635D] mx-auto mb-4" />
+          <h3 className="text-xl font-bold text-[#F8F6F2] mb-2 font-sans">No matching case studies found</h3>
+          <p className="text-sm text-[#918A80] max-w-md mx-auto mb-6">
             Try adjusting your search terms or category selection to browse our enterprise case study archive.
           </p>
           <button
@@ -115,7 +115,7 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="px-6 py-2.5 rounded-full bg-emerald-500 text-black font-mono text-xs font-bold uppercase tracking-wider"
+            className="px-6 py-2.5 rounded-full bg-[#FF9B36] text-[#0B0B0B] font-mono text-xs font-bold uppercase tracking-wider"
           >
             Clear Filters
           </button>
@@ -126,11 +126,11 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
             <article 
               key={project.slug}
               data-cursor-text="CASE"
-              className="group border border-white/10 hover:border-emerald-500/40 bg-[#111216]/80 p-6 sm:p-8 transition-colors duration-300 flex flex-col justify-between shadow-2xl relative overflow-hidden"
+              className="group border border-[#33302C] hover:border-[#FF9B36]/45 bg-[#181818] p-6 sm:p-8 transition-colors duration-300 flex flex-col justify-between shadow-2xl relative overflow-hidden"
             >
               <div>
                 {/* Visual Thumbnail with Scale (16:9 flat frame) */}
-                <Link href={`/work/${project.slug}`} className="block relative w-full aspect-[16/9] overflow-hidden bg-black/60 border border-white/10 mb-6 group/thumb">
+                <Link href={`/work/${project.slug}`} className="block relative w-full aspect-[16/9] overflow-hidden bg-[#0B0B0B] border border-[#292724] mb-6 group/thumb">
                   <Image
                     src={project.heroImage}
                     alt={project.title}
@@ -138,68 +138,68 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
                     sizes="(max-width: 768px) 100vw, 600px"
                     className="object-cover object-center opacity-90 group-hover/thumb:scale-105 group-hover/thumb:opacity-100 transition-all duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111216] via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent opacity-80" />
 
                   {/* Top Floating Badge */}
-                  <div className="absolute top-3 left-3 flex items-center gap-2 font-mono text-[10px] text-white px-3 py-1 bg-black/85 backdrop-blur-sm border border-white/10">
-                    <span className="text-emerald-400 font-bold">PROJECT • {project.number}</span>
-                    <span className="text-slate-400">•</span>
-                    <span className="text-slate-300">{project.industry}</span>
+                  <div className="absolute top-3 left-3 flex items-center gap-2 font-mono text-[10px] text-[#F8F6F2] px-3 py-1 bg-[#0B0B0B]/85 backdrop-blur-sm border border-[#33302C]">
+                    <span className="text-[#FF9B36] font-bold">PROJECT • {project.number}</span>
+                    <span className="text-[#68635D]">•</span>
+                    <span className="text-[#C5BDB2]">{project.industry}</span>
                   </div>
 
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-slate-300 px-3 py-1.5 bg-black/85 backdrop-blur-sm border border-white/10">
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] text-[#C5BDB2] px-3 py-1.5 bg-[#0B0B0B]/85 backdrop-blur-sm border border-[#33302C]">
                     <span className="truncate">{project.clientArchetype}</span>
-                    <span className="text-emerald-400 font-bold ml-2 shrink-0">SIMULATION VERIFIED</span>
+                    <span className="text-[#28B879] font-bold ml-2 shrink-0">SIMULATION VERIFIED</span>
                   </div>
                 </Link>
 
                 {/* Category & Title */}
-                <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#918A80] mb-2">
                   {project.category}
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight mb-4 group-hover:text-emerald-300 transition-colors font-sans">
+                <h2 className="text-2xl sm:text-3xl font-black text-[#F8F6F2] tracking-tight leading-tight mb-4 group-hover:text-[#FF9B36] transition-colors font-sans">
                   <Link href={`/work/${project.slug}`}>
                     {project.title}
                   </Link>
                 </h2>
 
-                <p className="text-sm text-slate-300 font-normal leading-relaxed mb-6">
+                <p className="text-sm text-[#C5BDB2] font-normal leading-relaxed mb-6">
                   {project.summary}
                 </p>
 
                 {/* High-Conviction Case Study Structure: Challenge → Architecture → Outcome */}
                 <div className="space-y-3 mb-6 font-mono text-xs">
                   {/* 1. Client Challenge */}
-                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-slate-300">
-                    <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider block mb-1">
+                  <div className="p-3 rounded-xl bg-[#EF5B5B]/10 border border-[#EF5B5B]/25 text-[#C5BDB2]">
+                    <span className="text-[10px] font-bold text-[#EF5B5B] uppercase tracking-wider block mb-1">
                       1. CLIENT CHALLENGE
                     </span>
-                    <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-2">
+                    <p className="text-[11px] text-[#C5BDB2] leading-relaxed line-clamp-2">
                       {project.challenge.description}
                     </p>
                   </div>
 
                   {/* 2. Architecture Blueprint */}
-                  <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20 text-slate-300">
-                    <span className="text-[10px] font-bold text-sky-400 uppercase tracking-wider block mb-1">
+                  <div className="p-3 rounded-xl bg-[#65A8E8]/10 border border-[#65A8E8]/25 text-[#C5BDB2]">
+                    <span className="text-[10px] font-bold text-[#65A8E8] uppercase tracking-wider block mb-1">
                       2. ARCHITECTURE BLUEPRINT
                     </span>
-                    <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-2">
+                    <p className="text-[11px] text-[#C5BDB2] leading-relaxed line-clamp-2">
                       {project.solution.systemDesignStrategy}
                     </p>
                   </div>
 
                   {/* 3. Measurable Outcome Strip */}
-                  <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-slate-300">
-                    <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block mb-1">
+                  <div className="p-3 rounded-xl bg-[#28B879]/10 border border-[#28B879]/25 text-[#C5BDB2]">
+                    <span className="text-[10px] font-bold text-[#28B879] uppercase tracking-wider block mb-1">
                       3. MEASURABLE OUTCOME
                     </span>
                     <div className="grid grid-cols-3 gap-2 text-center pt-1">
                       {project.metrics.map((m, mIdx) => (
                         <div key={mIdx}>
-                          <div className="text-sm font-black text-emerald-400">{m.value}</div>
-                          <div className="text-[9px] text-slate-400 uppercase tracking-tight truncate">{m.label}</div>
+                          <div className="text-sm font-black text-[#28B879]">{m.value}</div>
+                          <div className="text-[9px] text-[#918A80] uppercase tracking-tight truncate">{m.label}</div>
                         </div>
                       ))}
                     </div>
@@ -208,10 +208,10 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
               </div>
 
               {/* Card Footer Link */}
-              <div className="pt-6 border-t border-white/10 flex items-center justify-between">
+              <div className="pt-6 border-t border-[#292724] flex items-center justify-between">
                 <div className="flex flex-wrap gap-1.5 max-w-[60%]">
                   {project.technologies.slice(0, 3).map((t, tIdx) => (
-                    <span key={tIdx} className="px-2 py-0.5 bg-white/5 border border-white/10 text-[10px] font-mono text-slate-300">
+                    <span key={tIdx} className="px-2 py-0.5 bg-[#111111] border border-[#292724] text-[10px] font-mono text-[#C5BDB2]">
                       {t}
                     </span>
                   ))}
@@ -219,7 +219,7 @@ export function WorkFilterableGrid({ projects }: WorkFilterableGridProps) {
 
                 <Link
                   href={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-500/10 hover:bg-emerald-500 border border-emerald-500/30 text-emerald-300 hover:text-black font-mono text-xs font-bold uppercase tracking-wider transition-colors duration-200 group/btn"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF9B36]/15 hover:bg-[#FF9B36] border border-[#FF9B36]/35 text-[#FF9B36] hover:text-[#0B0B0B] font-mono text-xs font-bold uppercase tracking-wider transition-colors duration-200 group/btn"
                 >
                   <span>Explore Case</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />

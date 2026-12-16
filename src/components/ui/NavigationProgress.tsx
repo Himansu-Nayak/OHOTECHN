@@ -121,7 +121,7 @@ export function NavigationProgress() {
       className="fixed top-0 left-0 right-0 h-[2.5px] z-[999999] pointer-events-none overflow-hidden"
     >
       <div
-        className="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 shadow-[0_0_12px_rgba(16,185,129,0.8)] transition-all ease-out"
+        className="h-full bg-gradient-to-r from-[#D97719] via-[#FF9B36] to-[#F3D0A1] shadow-[0_0_12px_rgba(255,155,54,0.6)] transition-all ease-out"
         style={{
           width: `${progress}%`,
           opacity: isVisible ? 1 : 0,

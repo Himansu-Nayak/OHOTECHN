@@ -23,7 +23,7 @@ export default function TechnologyPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#07080c] text-white pt-28 sm:pt-36 pb-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0B0B0B] text-[#F8F6F2] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
       <JsonLd data={getBreadcrumbJsonLd(breadcrumbs)} />
       {/* Precision Technical Mesh Overlay */}
       <div 
@@ -50,22 +50,22 @@ export default function TechnologyPage() {
         </div>
 
         {/* 6. TECHNICAL AUDIT & ARCHITECTURE REVIEW CTA */}
-        <div className="rounded-3xl bg-[#14151a] border border-white/15 p-8 sm:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="rounded-3xl bg-[#181818] border border-[#33302C] p-8 sm:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <span className="font-mono text-xs text-emerald-400 font-bold uppercase tracking-wider block mb-2">
+            <span className="font-mono text-xs text-[#FF9B36] font-bold uppercase tracking-wider block mb-2">
               TECHNICAL CONSULTATION
             </span>
-            <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#F8F6F2] tracking-tight mb-2">
               Evaluate your enterprise software architecture
             </h3>
-            <p className="text-sm text-slate-300 font-normal max-w-xl">
+            <p className="text-sm text-[#C5BDB2] font-normal max-w-xl">
               Schedule an in-depth architectural assessment with OHO TECH system engineers to review latency budgets, persistence topologies, and AI automation feasibility.
             </p>
           </div>
 
           <Link
             href="/contact"
-            className="w-full md:w-auto px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-xl shrink-0 flex items-center justify-center gap-2"
+            className="w-full md:w-auto px-8 py-4 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#0B0B0B] font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-xl shrink-0 flex items-center justify-center gap-2"
           >
             <span>SCHEDULE ARCHITECTURE REVIEW</span>
             <ArrowRight className="w-4 h-4" />

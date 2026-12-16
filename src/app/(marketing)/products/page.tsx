@@ -28,6 +28,7 @@ const DEFAULT_CATEGORIES: CategoryFilterItem[] = [
   { id: 4, label: 'Retail & POS' },
   { id: 5, label: 'E-Commerce' },
   { id: 6, label: 'Services & Booking' },
+  { id: 7, label: 'Enterprise Software' },
 ];
 
 export default function ProductsCatalogPage() {
@@ -198,72 +199,72 @@ export default function ProductsCatalogPage() {
   };
 
   return (
-    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
+    <div className="bg-[#0B0B0B] text-[#F8F6F2] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#FF9B36] selection:text-[#0B0B0B]">
       <main className="max-w-[1536px] w-full mx-auto" id="products-catalog-main">
         
         {/* Header Hero Section */}
-        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-[0_20px_50px_rgba(0,0,0,0.85)] text-center mb-10 relative overflow-hidden grid-pattern-dark" id="products-hero">
+        <section className="bg-[#111111] border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-5 sm:p-10 lg:p-16 shadow-[0_20px_50px_rgba(0,0,0,0.85)] text-center mb-10 relative overflow-hidden grid-pattern-dark" id="products-hero">
           <div className="max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FF9B36]/15 border border-[#FF9B36]/30 text-[#FF9B36] font-mono text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#FF9B36]" />
               TURNKEY SOFTWARE PRODUCTS &amp; ENTERPRISE SOLUTIONS ⚡
             </div>
             
-            <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white mb-6 leading-[1.08]">
+            <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#F8F6F2] mb-6 leading-[1.08]">
               Software Products &amp; Live Solution Catalog
             </h1>
             
-            <p className="text-base sm:text-lg lg:text-xl text-slate-400 font-normal max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-[#C5BDB2] font-normal max-w-3xl mx-auto leading-relaxed">
               Explore turnkey cloud applications, ERP systems, and enterprise software solutions backed by live API integrations and custom deployment support.
             </p>
           </div>
         </section>
 
         {/* 3-Step Buyer Journey Banner */}
-        <section className="bg-[#0d0e12] text-white border border-white/10 rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 mb-10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] relative overflow-hidden grid-pattern-dark">
+        <section className="bg-[#111111] text-[#F8F6F2] border border-[#33302C] rounded-[28px] sm:rounded-[36px] p-6 sm:p-8 mb-10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] relative overflow-hidden grid-pattern-dark">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF9B36]/15 border border-[#FF9B36]/30 text-[#FF9B36] font-mono text-xs font-bold uppercase tracking-wider mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 HOW PURCHASING WORKS AT OHO TECH
               </div>
-              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-black text-[#F8F6F2] tracking-tight">
                 Evaluate First. Pay Only When Fully Satisfied.
               </h3>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+              <p className="text-xs text-[#C5BDB2] mt-2 leading-relaxed">
                 We provide full admin test-drive access before any payment so you can verify every feature first.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono shrink-0 max-w-2xl">
-              <div className="p-3.5 rounded-2xl bg-[#161820] border border-white/10">
-                <span className="text-emerald-400 font-extrabold block mb-1">1. Test-Drive</span>
-                <p className="text-[11px] text-slate-300">Click "Quick View" to copy 1-click admin credentials and test live demo.</p>
+              <div className="p-3.5 rounded-2xl bg-[#181818] border border-[#292724]">
+                <span className="text-[#FF9B36] font-extrabold block mb-1">1. Test-Drive</span>
+                <p className="text-[11px] text-[#C5BDB2]">Click "Quick View" to copy 1-click admin credentials and test live demo.</p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#161820] border border-white/10">
-                <span className="text-emerald-400 font-extrabold block mb-1">2. Review</span>
-                <p className="text-[11px] text-slate-300">Explore admin panels &amp; workflows to confirm exact suitability.</p>
+              <div className="p-3.5 rounded-2xl bg-[#181818] border border-[#292724]">
+                <span className="text-[#FF9B36] font-extrabold block mb-1">2. Review</span>
+                <p className="text-[11px] text-[#C5BDB2]">Explore admin panels &amp; workflows to confirm exact suitability.</p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-[#161820] border border-white/10">
-                <span className="text-emerald-400 font-extrabold block mb-1">3. Purchase</span>
-                <p className="text-[11px] text-slate-300">Pay to receive full source code &amp; production deployment SLA.</p>
+              <div className="p-3.5 rounded-2xl bg-[#181818] border border-[#292724]">
+                <span className="text-[#FF9B36] font-extrabold block mb-1">3. Purchase</span>
+                <p className="text-[11px] text-[#C5BDB2]">Pay to receive full source code &amp; production deployment SLA.</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* Search & Filter Section */}
-        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.85)] mb-10" id="products-filter-section">
+        <section className="bg-[#111111] border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.85)] mb-10" id="products-filter-section">
           
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 pb-6 border-b border-white/10">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 pb-6 border-b border-[#292724]">
             {/* Search Input */}
             <div className="relative w-full lg:w-96">
-              <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#918A80] absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search products by title or keywords..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 rounded-full bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/50 transition-colors"
+                className="w-full pl-11 pr-4 py-3 rounded-full bg-[#181818] border border-[#33302C] text-xs font-medium text-[#F8F6F2] placeholder:text-[#918A80] focus:outline-none focus:border-[#FF9B36] focus:ring-1 focus:ring-[#FF9B36] transition-colors"
               />
             </div>
 
@@ -276,8 +277,8 @@ export default function ProductsCatalogPage() {
                   className={cn(
                     "px-4 py-2 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all border",
                     selectedCategory === cat.id
-                      ? "bg-emerald-500 text-black border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.3)]"
-                      : "bg-[#161820] text-slate-300 border-white/10 hover:border-white/25 hover:text-white"
+                      ? "bg-[#FF9B36] text-[#0B0B0B] border-[#FF9B36] shadow-[0_0_15px_rgba(255,155,54,0.3)]"
+                      : "bg-[#181818] text-[#C5BDB2] border-[#33302C] hover:border-[#FF9B36]/40 hover:text-[#F8F6F2]"
                   )}
                 >
                   {cat.label}
@@ -286,12 +287,12 @@ export default function ProductsCatalogPage() {
             </div>
           </div>
 
-          <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-slate-400">
+          <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-[#918A80]">
             <span>
               {loading ? 'Loading catalog...' : `Displaying ${products.length} of ${totalElements} Cloud Products`}
             </span>
-            <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span className="flex items-center gap-1.5 text-[#28B879] font-bold">
+              <ShieldCheck className="w-4 h-4 text-[#28B879]" />
               Production SLA &amp; 1-Click Demo Ready
             </span>
           </div>
@@ -299,14 +300,14 @@ export default function ProductsCatalogPage() {
         </section>
 
         {error && (
-          <div className="mb-6 p-4 rounded-2xl bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-center justify-between gap-4">
+          <div className="mb-6 p-4 rounded-2xl bg-[#E9A23B]/10 border border-[#E9A23B]/30 text-[#F3D0A1] text-xs font-mono flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-[#E9A23B] shrink-0" />
               <span>{error}</span>
             </div>
             <button
               onClick={() => fetchProducts()}
-              className="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold transition-colors cursor-pointer border border-amber-500/30"
+              className="px-3 py-1 rounded-lg bg-[#E9A23B]/20 hover:bg-[#E9A23B]/30 text-[#F3D0A1] font-bold transition-colors cursor-pointer border border-[#E9A23B]/30"
             >
               Retry Sync
             </button>
@@ -319,23 +320,23 @@ export default function ProductsCatalogPage() {
             {[1, 2, 3, 4, 5, 6].map((idx) => (
               <div
                 key={idx}
-                className="bg-[#111216] border border-white/10 rounded-[32px] p-7 animate-pulse space-y-4"
+                className="bg-[#111111] border border-[#33302C] rounded-[32px] p-7 animate-pulse space-y-4"
               >
-                <div className="h-44 bg-[#161820] rounded-2xl w-full" />
-                <div className="h-6 bg-[#161820] rounded-lg w-3/4" />
-                <div className="h-4 bg-[#161820] rounded-lg w-full" />
-                <div className="h-16 bg-[#161820] rounded-2xl border border-white/5" />
+                <div className="h-44 bg-[#181818] rounded-2xl w-full" />
+                <div className="h-6 bg-[#181818] rounded-lg w-3/4" />
+                <div className="h-4 bg-[#181818] rounded-lg w-full" />
+                <div className="h-16 bg-[#181818] rounded-2xl border border-[#292724]" />
               </div>
             ))}
           </div>
         ) : products.length === 0 ? (
           /* Empty Search / Filter State */
-          <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-6 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.85)] text-center" id="products-empty-section">
-            <div className="w-16 h-16 rounded-3xl bg-[#161820] border border-white/10 flex items-center justify-center mx-auto mb-4 text-slate-400">
+          <section className="bg-[#111111] border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-6 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.85)] text-center" id="products-empty-section">
+            <div className="w-16 h-16 rounded-3xl bg-[#181818] border border-[#33302C] flex items-center justify-center mx-auto mb-4 text-[#918A80]">
               <Search className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-black text-white mb-2 tracking-tight">No Products Found</h3>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-6 leading-relaxed">
+            <h3 className="text-2xl font-black text-[#F8F6F2] mb-2 tracking-tight">No Products Found</h3>
+            <p className="text-xs sm:text-sm text-[#918A80] max-w-md mx-auto mb-6 leading-relaxed">
               We couldn't find any software solutions matching your current category filter or search query.
             </p>
             <button
@@ -344,20 +345,26 @@ export default function ProductsCatalogPage() {
                 setSearchQuery('');
                 setPage(0);
               }}
-              className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+              className="px-6 py-3 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#0B0B0B] font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-[0_0_20px_rgba(255,155,54,0.3)]"
             >
               Reset All Filters
             </button>
           </section>
         ) : (
           /* Products Grid */
-          <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-4 sm:p-8 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.85)]" id="products-grid-section">
+          <section className="bg-[#111111] border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-4 sm:p-8 lg:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.85)]" id="products-grid-section">
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {products.map((product) => {
-                const priceFormatted = new Intl.NumberFormat('en-IN', {
-                  style: 'currency',
-                  currency: 'INR',
+                const isQuoteBased =
+                  product.slug === 'trackora' ||
+                  product.licenseModel === 'ENTERPRISE_QUOTE' ||
+                  Number(product.price) <= 0;
+                const priceFormatted = isQuoteBased
+                  ? 'Quote-Based'
+                  : new Intl.NumberFormat('en-IN', {
+                      style: 'currency',
+                      currency: 'INR',
                 }).format(product.price || 35000);
 
                 const prodImg = getProductImage(product);
@@ -365,11 +372,11 @@ export default function ProductsCatalogPage() {
                 return (
                   <div
                     key={product.id}
-                    className="bg-[#161820] border border-white/10 hover:border-emerald-500/40 rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 transition-all duration-300 flex flex-col justify-between shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.9)] hover:-translate-y-1 relative overflow-hidden group"
+                    className="bg-[#181818] border border-[#33302C] hover:border-[#FF9B36]/50 rounded-[28px] sm:rounded-[32px] p-4 sm:p-6 transition-all duration-300 flex flex-col justify-between shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_48px_rgba(0,0,0,0.9)] hover:-translate-y-1 relative overflow-hidden group"
                   >
                     <div>
                       {/* Product Header Image Visual Card */}
-                      <div className="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-[#0d0d0e]">
+                      <div className="relative w-full h-48 rounded-2xl overflow-hidden mb-5 bg-[#0B0B0B]">
                         <NextImage
                           src={prodImg}
                           alt={product.name}
@@ -377,42 +384,44 @@ export default function ProductsCatalogPage() {
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                           className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0e]/90 via-[#0d0d0e]/30 to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/90 via-[#0B0B0B]/30 to-transparent pointer-events-none" />
 
                         {/* Top Badges Overlaid on Image */}
                         <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                          <span className="text-[10px] font-mono font-extrabold px-3 py-1 rounded-full bg-[#0d0d0e]/80 text-emerald-400 border border-emerald-500/40 backdrop-blur-md uppercase tracking-wider shadow-sm flex items-center gap-1.5">
-                            <DemoIcon slug={product.name} category={product.categoryName} size={11} className="text-emerald-400" />
+                          <span className="text-[10px] font-mono font-extrabold px-3 py-1 rounded-full bg-[#0B0B0B]/85 text-[#FF9B36] border border-[#FF9B36]/40 backdrop-blur-md uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                            <DemoIcon slug={product.name} category={product.categoryName} size={11} className="text-[#FF9B36]" />
                             <span>{product.serviceType || product.categoryName || 'Software Module'}</span>
                           </span>
-                          <span className="text-[10px] font-mono text-white/80 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+                          <span className="text-[10px] font-mono text-[#F8F6F2]/85 bg-[#0B0B0B]/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-[#33302C]">
                             #PROD-0{product.id}
                           </span>
                         </div>
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-xl font-extrabold tracking-[-0.025em] text-white mb-2 leading-tight group-hover:text-emerald-400 transition-colors">
+                      <h3 className="text-xl font-extrabold tracking-[-0.025em] text-[#F8F6F2] mb-2 leading-tight group-hover:text-[#FF9B36] transition-colors">
                         {product.name}
                       </h3>
 
                       {/* Description */}
-                      <p className="text-xs text-slate-400 leading-relaxed mb-5 line-clamp-3">
+                      <p className="text-xs text-[#918A80] leading-relaxed mb-5 line-clamp-3">
                         {product.description}
                       </p>
 
                       {/* Price & Stock Badge */}
-                      <div className="mb-4 p-4 rounded-2xl bg-[#111216] border border-white/10 flex items-center justify-between">
+                      <div className="mb-4 p-4 rounded-2xl bg-[#111111] border border-[#292724] flex items-center justify-between">
                         <div>
-                          <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Starting Price</div>
-                          <div className="text-lg font-black tracking-[-0.03em] text-white">{priceFormatted}</div>
+                          <div className="text-[10px] font-mono font-bold text-[#918A80] uppercase tracking-wider">
+                            {isQuoteBased ? 'Commercial Model' : 'Starting Price'}
+                          </div>
+                          <div className="text-lg font-black tracking-[-0.03em] text-[#F8F6F2]">{priceFormatted}</div>
                         </div>
 
                         <div className="text-right">
-                          <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Licensing Status</div>
-                          <div className="text-xs font-extrabold text-emerald-400 flex items-center gap-1 justify-end">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                            Instant License • Ready
+                          <div className="text-[10px] font-mono font-bold text-[#918A80] uppercase tracking-wider">Licensing Status</div>
+                          <div className="text-xs font-extrabold text-[#28B879] flex items-center gap-1 justify-end">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#28B879] animate-ping" />
+                            {isQuoteBased ? '1,000-User Enterprise' : 'Instant License • Ready'}
                           </div>
                         </div>
                       </div>
@@ -425,8 +434,8 @@ export default function ProductsCatalogPage() {
                           className={cn(
                             "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer border",
                             comparedProducts.some((p) => p.id === product.id)
-                              ? "bg-emerald-500 text-black border-emerald-500 font-extrabold"
-                              : "bg-[#111216] hover:bg-white/5 text-slate-300 border-white/10"
+                              ? "bg-[#FF9B36] text-[#0B0B0B] border-[#FF9B36] font-extrabold"
+                              : "bg-[#111111] hover:bg-[#242424] text-[#C5BDB2] border-[#33302C]"
                           )}
                         >
                           <Scale className="w-3 h-3" />
@@ -436,42 +445,70 @@ export default function ProductsCatalogPage() {
                     </div>
 
                     {/* Card Action Buttons */}
-                    <div className="relative z-10 pt-4 border-t border-white/10 space-y-2">
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => openQuickView(product)}
-                          className="flex-1 py-3 px-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(16,185,129,0.25)] flex items-center justify-center gap-1.5 cursor-pointer hover:-translate-y-0.5"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>Test-Drive Quick View</span>
-                        </button>
+                    <div className="relative z-10 pt-4 border-t border-[#292724] space-y-2">
+                      {product.slug === 'trackora' ? (
+                        <>
+                          <Link
+                            href="/products/trackora"
+                            className="w-full py-3 px-4 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#0B0B0B] font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(255,155,54,0.25)] flex items-center justify-center gap-1.5 hover:-translate-y-0.5"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>Explore TRACKORA</span>
+                          </Link>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <Link
+                              href="/products/trackora/enterprise-quote"
+                              className="py-2.5 px-3 rounded-full bg-[#242424] hover:bg-[#FF9B36] border border-[#33302C] hover:border-[#FF9B36] text-[#F8F6F2] hover:text-[#0B0B0B] font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center flex items-center justify-center gap-1 shadow-2xs hover:-translate-y-0.5"
+                            >
+                              <span>1,000-User Quote</span>
+                            </Link>
+                            <Link
+                              href="/products/trackora/details"
+                              className="py-2.5 px-3 rounded-full bg-[#111111] hover:bg-[#242424] border border-[#33302C] text-[#C5BDB2] hover:text-[#F8F6F2] font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center truncate hover:-translate-y-0.5"
+                            >
+                              Full Specs (Sign In)
+                            </Link>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={() => openQuickView(product)}
+                              className="flex-1 py-3 px-4 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#0B0B0B] font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-[0_0_20px_rgba(255,155,54,0.25)] flex items-center justify-center gap-1.5 cursor-pointer hover:-translate-y-0.5"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>Test-Drive Quick View</span>
+                            </button>
 
-                        <button
-                          onClick={() => handleAddToCart(product.id)}
-                          disabled={cartLoading}
-                          className="py-3 px-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono font-bold text-xs transition-all border border-white/10 shrink-0 cursor-pointer disabled:opacity-50 hover:-translate-y-0.5"
-                          aria-label="Add to cart"
-                        >
-                          <ShoppingBag className="w-4 h-4" />
-                        </button>
-                      </div>
+                            <button
+                              onClick={() => handleAddToCart(product.id)}
+                              disabled={cartLoading}
+                              className="py-3 px-3.5 rounded-full bg-[#242424] hover:bg-[#2D2D2D] text-[#F8F6F2] font-mono font-bold text-xs transition-all border border-[#33302C] shrink-0 cursor-pointer disabled:opacity-50 hover:-translate-y-0.5"
+                              aria-label="Add to cart"
+                            >
+                              <ShoppingBag className="w-4 h-4" />
+                            </button>
+                          </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <Link
-                          href={`/products/${product.id}#amount-payment-section`}
-                          className="py-2.5 px-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center flex items-center justify-center gap-1 shadow-2xs hover:-translate-y-0.5"
-                        >
-                          <Zap className="w-3 h-3" />
-                          <span>Buy Now (₹ INR)</span>
-                        </Link>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <Link
+                              href={`/products/${product.id}#amount-payment-section`}
+                              className="py-2.5 px-3 rounded-full bg-[#242424] hover:bg-[#FF9B36] border border-[#33302C] hover:border-[#FF9B36] text-[#F8F6F2] hover:text-[#0B0B0B] font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center flex items-center justify-center gap-1 shadow-2xs hover:-translate-y-0.5"
+                            >
+                              <Zap className="w-3 h-3" />
+                              <span>Buy Now (₹ INR)</span>
+                            </Link>
 
-                        <Link
-                          href={`/get-quote?product=${encodeURIComponent(product.name)}`}
-                          className="py-2.5 px-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center truncate hover:-translate-y-0.5"
-                        >
-                          Request Quote
-                        </Link>
-                      </div>
+                            <Link
+                              href={`/get-quote?product=${encodeURIComponent(product.name)}`}
+                              className="py-2.5 px-3 rounded-full bg-[#111111] hover:bg-[#242424] border border-[#33302C] text-[#C5BDB2] hover:text-[#F8F6F2] font-mono font-bold text-[10px] uppercase tracking-wider transition-all text-center truncate hover:-translate-y-0.5"
+                            >
+                              Request Quote
+                            </Link>
+                          </div>
+                        </>
+                      )}
                     </div>
                   </div>
                 );
@@ -480,23 +517,23 @@ export default function ProductsCatalogPage() {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="mt-12 pt-8 border-t border-white/10 flex items-center justify-between">
+              <div className="mt-12 pt-8 border-t border-[#292724] flex items-center justify-between">
                 <button
                   onClick={() => setPage((p) => Math.max(0, p - 1))}
                   disabled={page === 0}
-                  className="px-4 py-2 rounded-full border border-white/10 bg-[#161820] text-xs font-bold text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-40 flex items-center gap-1"
+                  className="px-4 py-2 rounded-full border border-[#33302C] bg-[#181818] text-xs font-bold text-[#C5BDB2] hover:bg-[#242424] hover:text-[#F8F6F2] disabled:opacity-40 flex items-center gap-1"
                 >
                   <ChevronLeft className="w-4 h-4" /> Previous
                 </button>
 
-                <div className="text-xs font-mono font-bold text-slate-400">
+                <div className="text-xs font-mono font-bold text-[#918A80]">
                   Page {page + 1} of {totalPages}
                 </div>
 
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
                   disabled={page >= totalPages - 1}
-                  className="px-4 py-2 rounded-full border border-white/10 bg-[#161820] text-xs font-bold text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-40 flex items-center gap-1"
+                  className="px-4 py-2 rounded-full border border-[#33302C] bg-[#181818] text-xs font-bold text-[#C5BDB2] hover:bg-[#242424] hover:text-[#F8F6F2] disabled:opacity-40 flex items-center gap-1"
                 >
                   Next <ChevronRight className="w-4 h-4" />
                 </button>
@@ -538,6 +575,7 @@ function filterFallbackProducts(category: number | 'all', search: string): Produ
       4: 'Retail & POS',
       5: 'E-Commerce',
       6: 'Services & Booking',
+      7: 'Enterprise Software',
     };
     const targetLabel = categoryMap[category]?.toLowerCase();
     list = list.filter((p) => p.serviceType?.toLowerCase() === targetLabel);
@@ -555,6 +593,23 @@ function filterFallbackProducts(category: number | 'all', search: string): Produ
 
 function getFallbackProducts(): ProductDto[] {
   return [
+    {
+      id: 29,
+      name: 'TRACKORA',
+      slug: 'trackora',
+      description: 'Track Smarter. Protect Better. Enterprise workplace activity intelligence & management platform by OHO TECH (Quote-Based 1,000-User Package).',
+      price: 0,
+      serviceType: 'Enterprise Software',
+      categoryId: 7,
+      categoryName: 'Enterprise Software',
+      licenseModel: 'ENTERPRISE_QUOTE',
+      demoUrl: '/products/trackora',
+      documentationUrl: '/products/trackora/details',
+      imageUrl: '/trackora-icon.svg',
+      featured: true,
+      stock: 1000,
+      active: true,
+    },
     { id: 1, name: 'School Management Software', description: 'Complete school administration, attendance, fees, report cards, and parent portal.', price: 35000, serviceType: 'Education', categoryId: 1, categoryName: 'Education', stock: 50, active: true },
     { id: 2, name: 'University Management System', description: 'Multi-campus university operations, research, course catalog, and accreditation tracking.', price: 99000, serviceType: 'Education', categoryId: 1, categoryName: 'Education', stock: 50, active: true },
     { id: 3, name: 'Hospital Management Software (HMS)', description: 'OPD/IPD, EMR, Doctor schedules, Pharmacy, Diagnostic Lab, and Billing.', price: 75000, serviceType: 'Healthcare', categoryId: 2, categoryName: 'Healthcare', stock: 50, active: true },

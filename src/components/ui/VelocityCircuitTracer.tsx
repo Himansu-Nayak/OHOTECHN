@@ -41,17 +41,17 @@ export function VelocityCircuitTracer() {
       className="fixed left-3 sm:left-6 lg:left-8 top-0 bottom-0 w-4 pointer-events-none z-30 hidden md:flex flex-col items-center select-none"
     >
       {/* Background Micro Conduit Rail */}
-      <div className="absolute top-0 bottom-0 w-[1px] bg-white/[0.06]" />
+      <div className="absolute top-0 bottom-0 w-[1px] bg-[#33302C]/60" />
 
       {/* Dynamic Progress Conduit (Filled as user scrolls) */}
       <motion.div 
-        className="absolute top-0 w-[1px] bg-gradient-to-b from-emerald-500/80 via-teal-400/90 to-sky-400"
+        className="absolute top-0 w-[1px] bg-gradient-to-b from-[#D97719]/80 via-[#FF9B36]/90 to-[#F3D0A1]"
         style={{ height: signalY }}
       />
 
       {/* Traveling Energy Signal Pulse */}
       <motion.div
-        className="absolute w-2.5 rounded-full blur-[2px] bg-emerald-400"
+        className="absolute w-2.5 rounded-full blur-[2px] bg-[#FF9B36]"
         style={{
           top: signalY,
           height: pulseHeight,
@@ -62,7 +62,7 @@ export function VelocityCircuitTracer() {
 
       {/* Center Signal Bead */}
       <motion.div
-        className="absolute w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_12px_#10b981]"
+        className="absolute w-1.5 h-1.5 rounded-full bg-[#F8F6F2] shadow-[0_0_12px_#FF9B36]"
         style={{
           top: signalY,
           transform: 'translateY(-50%)',

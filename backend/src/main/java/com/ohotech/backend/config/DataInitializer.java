@@ -93,8 +93,10 @@ public class DataInitializer implements CommandLineRunner {
             log.warn("User initialization check completed: {}", e.getMessage());
         }
 
-        if (productRepository.count() > 0) {
-            log.info("Database already contains {} products. Skipping auto-seeding.", productRepository.count());
+        ensureTrackoraSeeded();
+
+        if (productRepository.count() > 1) {
+            log.info("Database already contains {} products. Skipping bulk 28-product auto-seeding.", productRepository.count());
             return;
         }
 
@@ -153,6 +155,37 @@ public class DataInitializer implements CommandLineRunner {
 
         productRepository.saveAll(seedProducts);
         log.info("Successfully seeded {} turnkey software products into database!", seedProducts.size());
+    }
+
+    private void ensureTrackoraSeeded() {
+        if (productRepository.findBySlug("trackora").isPresent()) {
+            return;
+        }
+        Category enterpriseCat = getOrCreateCategory(
+                "Enterprise Software",
+                "Workplace activity intelligence, enterprise governance, and operational management platforms."
+        );
+        Product trackora = Product.builder()
+                .name("TRACKORA")
+                .slug("trackora")
+                .description("Track Smarter. Protect Better. Enterprise workplace activity intelligence & management platform by OHO TECH (Quote-Based 1,000-User Enterprise Package).")
+                .price(BigDecimal.ZERO)
+                .category(enterpriseCat)
+                .serviceType("Enterprise Software")
+                .deploymentType("MANAGED_CLOUD")
+                .lifecycleStatus("ACTIVE")
+                .licenseModel("ENTERPRISE_QUOTE")
+                .supportModel("OHO_TECH_IN_HOUSE")
+                .integrationStatus("Quote-based enterprise provisioning (owner-approved pricing)")
+                .demoUrl("/products/trackora")
+                .documentationUrl("/products/trackora/details")
+                .featured(true)
+                .stock(1000)
+                .active(true)
+                .imageUrl("/trackora-icon.svg")
+                .build();
+        productRepository.save(trackora);
+        log.info("Idempotently seeded flagship product TRACKORA (slug: trackora).");
     }
 
     private Category getOrCreateCategory(String name, String description) {

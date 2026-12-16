@@ -29,36 +29,36 @@ interface AdminBadgeProps {
 export function AdminBadge({ variant = 'neutral', children, className, dot = true }: AdminBadgeProps) {
   const variantStyles: Record<BadgeVariant, { bg: string; dot: string }> = {
     success: {
-      bg: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-      dot: 'bg-emerald-400',
+      bg: 'bg-[#28B879]/10 text-[#28B879] border-[#28B879]/25',
+      dot: 'bg-[#28B879]',
     },
     warning: {
-      bg: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-      dot: 'bg-amber-400',
+      bg: 'bg-[#E9A23B]/10 text-[#E9A23B] border-[#E9A23B]/25',
+      dot: 'bg-[#E9A23B]',
     },
     error: {
-      bg: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
-      dot: 'bg-rose-400',
+      bg: 'bg-[#EF5B5B]/10 text-[#EF5B5B] border-[#EF5B5B]/25',
+      dot: 'bg-[#EF5B5B]',
     },
     info: {
-      bg: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-      dot: 'bg-sky-400',
+      bg: 'bg-[#65A8E8]/10 text-[#65A8E8] border-[#65A8E8]/25',
+      dot: 'bg-[#65A8E8]',
     },
     brand: {
-      bg: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
-      dot: 'bg-indigo-400',
+      bg: 'bg-[#FF9B36]/15 text-[#FF9B36] border-[#FF9B36]/30',
+      dot: 'bg-[#FF9B36]',
     },
     primary: {
-      bg: 'bg-emerald-500 text-slate-950 border-emerald-500 font-bold',
-      dot: 'bg-slate-950',
+      bg: 'bg-[#FF9B36] text-[#0B0B0B] border-[#FF9B36] font-bold',
+      dot: 'bg-[#0B0B0B]',
     },
     outline: {
-      bg: 'bg-transparent text-slate-300 border-white/10',
-      dot: 'bg-slate-400',
+      bg: 'bg-transparent text-[#C5BDB2] border-[#33302C]',
+      dot: 'bg-[#918A80]',
     },
     neutral: {
-      bg: 'bg-white/5 text-slate-300 border-white/10',
-      dot: 'bg-slate-400',
+      bg: 'bg-[#181818] text-[#C5BDB2] border-[#33302C]',
+      dot: 'bg-[#918A80]',
     },
   };
 
@@ -138,11 +138,11 @@ export function AdminButton({
   };
 
   const variantStyles: Record<ButtonVariant, string> = {
-    primary: 'bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400 shadow-xs border border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-400',
-    secondary: 'bg-white/10 text-white hover:bg-white/15 border border-white/10 shadow-xs focus-visible:ring-2 focus-visible:ring-white/20',
-    outline: 'bg-transparent text-slate-300 hover:bg-white/5 border border-white/10',
-    danger: 'bg-rose-500 text-white hover:bg-rose-600 border border-rose-500 shadow-xs focus-visible:ring-2 focus-visible:ring-rose-500',
-    ghost: 'bg-transparent text-slate-400 hover:bg-white/5 hover:text-white border-none shadow-none',
+    primary: 'bg-[#FF9B36] text-[#0B0B0B] font-bold hover:bg-[#F28A22] shadow-xs border border-[#FF9B36] focus-visible:ring-2 focus-visible:ring-[#FF9B36]',
+    secondary: 'bg-[#242424] text-[#F8F6F2] hover:bg-[#2D2D2D] border border-[#33302C] shadow-xs focus-visible:ring-2 focus-visible:ring-[#FF9B36]/40',
+    outline: 'bg-transparent text-[#C5BDB2] hover:bg-[#181818] border border-[#33302C]',
+    danger: 'bg-[#EF5B5B] text-[#0B0B0B] font-bold hover:bg-[#EF5B5B]/90 border border-[#EF5B5B] shadow-xs focus-visible:ring-2 focus-visible:ring-[#EF5B5B]',
+    ghost: 'bg-transparent text-[#918A80] hover:bg-[#181818] hover:text-[#F8F6F2] border-none shadow-none',
   };
 
   const isInteractive = !disabled && !isLoading;
@@ -198,25 +198,25 @@ export function AdminInput({ label, error, helperText, leftIcon, className, id, 
       )}
       <div className="relative w-full">
         {leftIcon && (
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#918A80] pointer-events-none">
             {leftIcon}
           </div>
         )}
         <input
           id={inputId}
           className={cn(
-            'w-full px-3 py-2 text-xs text-white bg-[#161820] border border-white/10 rounded-xl placeholder:text-slate-500',
+            'w-full px-3 py-2 text-xs text-[#F8F6F2] bg-[#0B0B0B] border border-[#33302C] rounded-xl placeholder:text-[#68635D]',
             leftIcon && 'pl-9',
-            'focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors',
-            'disabled:bg-[#111216] disabled:text-slate-600 disabled:cursor-not-allowed shadow-2xs',
-            error && 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500',
+            'focus:outline-none focus:border-[#FF9B36] focus:ring-1 focus:ring-[#FF9B36] transition-colors',
+            'disabled:bg-[#181818] disabled:text-[#68635D] disabled:cursor-not-allowed shadow-2xs',
+            error && 'border-[#EF5B5B]/80 focus:border-[#EF5B5B] focus:ring-[#EF5B5B]',
             className
           )}
           {...props}
         />
       </div>
-      {error && <p className="text-[11px] text-rose-400 font-medium">{error}</p>}
-      {helperText && !error && <p className="text-[11px] text-slate-400">{helperText}</p>}
+      {error && <p className="text-[11px] text-[#EF5B5B] font-medium">{error}</p>}
+      {helperText && !error && <p className="text-[11px] text-[#918A80]">{helperText}</p>}
     </div>
   );
 }
@@ -234,27 +234,27 @@ export function AdminSelect({ label, error, options, className, id, ...props }: 
   return (
     <div className="space-y-1.5 w-full">
       {label && (
-        <label htmlFor={inputId} className="block text-xs font-semibold text-slate-300 tracking-tight">
-          {label} {props.required && <span className="text-rose-400">*</span>}
+        <label htmlFor={inputId} className="block text-xs font-semibold text-[#C5BDB2] tracking-tight">
+          {label} {props.required && <span className="text-[#EF5B5B]">*</span>}
         </label>
       )}
       <select
         id={inputId}
         className={cn(
-          'w-full px-3 py-2 text-xs text-white bg-[#161820] border border-white/10 rounded-xl',
-          'focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors shadow-2xs cursor-pointer',
-          error && 'border-rose-500/80 focus:border-rose-500 focus:ring-rose-500',
+          'w-full px-3 py-2 text-xs text-[#F8F6F2] bg-[#0B0B0B] border border-[#33302C] rounded-xl',
+          'focus:outline-none focus:border-[#FF9B36] focus:ring-1 focus:ring-[#FF9B36] transition-colors shadow-2xs cursor-pointer',
+          error && 'border-[#EF5B5B]/80 focus:border-[#EF5B5B] focus:ring-[#EF5B5B]',
           className
         )}
         {...props}
       >
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value} className="bg-[#161820] text-white">
+          <option key={opt.value} value={opt.value} className="bg-[#181818] text-[#F8F6F2]">
             {opt.label}
           </option>
         ))}
       </select>
-      {error && <p className="text-[11px] text-rose-400 font-medium">{error}</p>}
+      {error && <p className="text-[11px] text-[#EF5B5B] font-medium">{error}</p>}
     </div>
   );
 }
@@ -276,17 +276,17 @@ export function AdminCard({ title, subtitle, actions, children, className, conte
   const shouldReduceMotion = useReducedMotion();
 
   const cardContent = (
-    <div className={cn('bg-[#111216] border border-white/10 rounded-2xl shadow-xs overflow-hidden transition-all', hoverable && 'hover:border-white/20', className)}>
+    <div className={cn('bg-[#181818] border border-[#33302C] rounded-2xl shadow-xs overflow-hidden transition-all', hoverable && 'hover:border-[#FF9B36]/40', className)}>
       {(title || actions) && (
-        <div className="px-5 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#161820]/60">
+        <div className="px-5 py-4 border-b border-[#33302C] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#111111]/60">
           <div>
             {title && (
-              <h3 className="text-sm font-semibold text-white tracking-tight">
+              <h3 className="text-sm font-semibold text-[#F8F6F2] tracking-tight">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#918A80] mt-0.5">
                 {subtitle}
               </p>
             )}
@@ -294,7 +294,7 @@ export function AdminCard({ title, subtitle, actions, children, className, conte
           {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}
         </div>
       )}
-      <div className={cn('p-5 text-white', contentClassName)}>{children}</div>
+      <div className={cn('p-5 text-[#F8F6F2]', contentClassName)}>{children}</div>
     </div>
   );
 
@@ -321,8 +321,8 @@ export interface AdminEmptyStateProps {
 
 export function AdminEmptyState({ title, description, action, icon }: AdminEmptyStateProps) {
   return (
-    <div className="py-12 px-4 text-center rounded-xl bg-[#161820]/40 border border-dashed border-white/10 flex flex-col items-center justify-center">
-      <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 mb-3">
+    <div className="py-12 px-4 text-center rounded-xl bg-[#111111]/40 border border-dashed border-[#33302C] flex flex-col items-center justify-center">
+      <div className="w-10 h-10 rounded-full bg-white/5 border border-[#33302C] flex items-center justify-center text-slate-400 mb-3">
         {React.isValidElement(icon) ? (
           icon
         ) : typeof icon === 'function' ? (
@@ -423,11 +423,11 @@ export function AdminModal({
             animate={shouldReduceMotion ? { opacity: 1 } : 'visible'}
             exit={shouldReduceMotion ? { opacity: 0 } : 'exit'}
             className={cn(
-              'relative w-full bg-[#111216] text-white rounded-2xl shadow-xl border border-white/10 overflow-hidden z-10',
+              'relative w-full bg-[#181818] text-white rounded-2xl shadow-xl border border-[#33302C] overflow-hidden z-10',
               maxWidthStyles[maxWidth] || 'max-w-md'
             )}
           >
-            <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#161820]/60">
+            <div className="px-6 py-4 border-b border-[#33302C] flex items-center justify-between bg-[#111111]/60">
               <div>
                 <h3 className="text-sm font-semibold text-white">{title}</h3>
                 {subtitle && <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>}
@@ -483,7 +483,7 @@ export function AdminConfirmDialog({
           </div>
           <p className="text-xs text-slate-300 leading-relaxed pt-0.5">{description}</p>
         </div>
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#33302C]">
           <AdminButton variant="outline" size="sm" onClick={onClose} disabled={isLoading}>
             {cancelLabel}
           </AdminButton>
@@ -569,12 +569,12 @@ export function AdminDrawer({
             animate={shouldReduceMotion ? { opacity: 1 } : 'visible'}
             exit={shouldReduceMotion ? { opacity: 0 } : 'exit'}
             className={cn(
-              'relative w-full h-full bg-[#111216] text-white shadow-2xl border-l border-white/10 z-10 flex flex-col',
+              'relative w-full h-full bg-[#181818] text-white shadow-2xl border-l border-[#33302C] z-10 flex flex-col',
               widthStyles[width] || 'max-w-md'
             )}
           >
             {/* Header */}
-            <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#161820]/60 shrink-0">
+            <div className="px-6 py-4 border-b border-[#33302C] flex items-center justify-between bg-[#111111]/60 shrink-0">
               <div>
                 <h3 className="text-sm font-semibold text-white">{title}</h3>
                 {subtitle && <p className="text-xs text-slate-400 mt-0.5">{subtitle}</p>}
@@ -593,7 +593,7 @@ export function AdminDrawer({
 
             {/* Optional Footer */}
             {footer && (
-              <div className="px-6 py-3.5 border-t border-white/10 bg-[#161820]/60 shrink-0 flex items-center justify-end gap-2">
+              <div className="px-6 py-3.5 border-t border-[#33302C] bg-[#111111]/60 shrink-0 flex items-center justify-end gap-2">
                 {footer}
               </div>
             )}
@@ -630,7 +630,7 @@ export function AdminTabs<T extends string = string>({
   layoutId = 'admin-active-tab-indicator',
 }: AdminTabsProps<T>) {
   return (
-    <div className={cn('flex items-center gap-1 p-1 bg-[#161820] rounded-xl border border-white/10 select-none overflow-x-auto', className)}>
+    <div className={cn('flex items-center gap-1 p-1 bg-[#111111] rounded-xl border border-[#33302C] select-none overflow-x-auto', className)}>
       {tabs.map((tab) => {
         const isActive = activeTab === tab.id;
         const Icon = tab.icon;
@@ -647,7 +647,7 @@ export function AdminTabs<T extends string = string>({
             {isActive && (
               <motion.div
                 layoutId={layoutId}
-                className="absolute inset-0 bg-white/10 rounded-lg shadow-xs border border-white/15 -z-10"
+                className="absolute inset-0 bg-white/10 rounded-lg shadow-xs border border-[#33302C] -z-10"
                 transition={tabIndicatorTransition}
               />
             )}

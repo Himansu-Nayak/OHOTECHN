@@ -104,21 +104,21 @@ export default function ProfilePage() {
 
   if (isLoading || !user) {
     return (
-      <div className="min-h-screen bg-[#08090b] flex items-center justify-center font-mono text-xs text-slate-400">
+      <div className="min-h-screen bg-[#0B0B0B] flex items-center justify-center font-mono text-xs text-slate-400">
         Loading Account Profile...
       </div>
     );
   }
 
   return (
-    <div className="bg-[#08090b] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-emerald-500 selection:text-slate-950">
+    <div className="bg-[#0B0B0B] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#FF9B36] selection:text-[#111111]">
       <main className="max-w-2xl w-full mx-auto space-y-8" id="profile-main">
         
         {/* Profile Card */}
-        <div className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-8 sm:p-12 shadow-2xl">
+        <div className="bg-[#181818] border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-8 sm:p-12 shadow-2xl">
           
           {/* Header Banner */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-[#33302C]">
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 font-mono text-[11px] font-bold uppercase tracking-wider mb-2">
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -133,7 +133,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Privilege Badge */}
-            <div className="px-3.5 py-1.5 rounded-2xl bg-white/10 border border-white/10 text-white font-mono text-xs font-bold text-center self-start sm:self-auto">
+            <div className="px-3.5 py-1.5 rounded-2xl bg-white/10 border border-[#33302C] text-white font-mono text-xs font-bold text-center self-start sm:self-auto">
               {user.role === 'ROLE_DEVELOPER' || user.role === 'DEVELOPER' ? 'Role: Developer' : user.role === 'ROLE_ADMIN' || user.role === 'ADMIN' ? 'Role: Administrator' : 'Role: Customer'}
             </div>
           </div>
@@ -155,7 +155,7 @@ export default function ProfilePage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#161820] border border-white/10 font-bold text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#111111] border border-[#33302C] font-bold text-white focus:outline-none focus:border-emerald-500 transition-colors"
                 />
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function ProfilePage() {
                   type="email"
                   value={email}
                   disabled
-                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#161820]/50 border border-white/5 font-bold text-slate-500 cursor-not-allowed"
+                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#111111]/50 border border-[#292724] font-bold text-slate-500 cursor-not-allowed"
                 />
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function ProfilePage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#161820] border border-white/10 font-bold text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#111111] border border-[#33302C] font-bold text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
                 />
               </div>
             </div>
@@ -200,9 +200,9 @@ export default function ProfilePage() {
         </div>
 
         {/* Change Password Card */}
-        <div className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-8 sm:p-12 shadow-2xl">
+        <div className="bg-[#181818] border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-8 sm:p-12 shadow-2xl">
           
-          <div className="flex items-center gap-3 pb-6 mb-6 border-b border-white/10">
+          <div className="flex items-center gap-3 pb-6 mb-6 border-b border-[#33302C]">
             <div className="p-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
               <KeyRound className="w-5 h-5" />
             </div>
@@ -241,7 +241,7 @@ export default function ProfilePage() {
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   required
                   placeholder="Enter current password"
-                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#161820] border border-white/10 font-bold text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#111111] border border-[#33302C] font-bold text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
                 />
               </div>
             </div>
@@ -257,7 +257,7 @@ export default function ProfilePage() {
                   required
                   minLength={6}
                   placeholder="Enter new password (min 6 characters)"
-                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#161820] border border-white/10 font-bold text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#111111] border border-[#33302C] font-bold text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
                 />
               </div>
             </div>
@@ -272,7 +272,7 @@ export default function ProfilePage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
                   placeholder="Re-enter new password"
-                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#161820] border border-white/10 font-bold text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                  className="w-full px-4 py-3.5 pl-11 rounded-2xl bg-[#111111] border border-[#33302C] font-bold text-white placeholder:text-slate-600 focus:outline-none focus:border-emerald-500 transition-colors"
                 />
               </div>
             </div>

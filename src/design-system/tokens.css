@@ -1,0 +1,75 @@
+/* OHO TECH — Obsidian & Amber Design System Tokens
+ * Single authoritative source of CSS custom properties for all routes,
+ * marketing pages, authentication, checkout, and isolated dashboards.
+ */
+
+:root {
+  /* 1. Obsidian Foundations */
+  --oho-obsidian: #111111;
+  --oho-obsidian-deep: #0B0B0B;
+  --oho-obsidian-raised: #181818;
+  --oho-graphite: #242424;
+  --oho-graphite-light: #2D2D2D;
+
+  /* 2. Amber Identity */
+  --oho-amber: #FF9B36;
+  --oho-amber-hover: #F28A22;
+  --oho-amber-deep: #D97719;
+  --oho-amber-soft: #F3D0A1;
+  --oho-amber-glow: rgba(255, 155, 54, 0.16);
+
+  /* 3. Typography Colours */
+  --oho-text-primary: #F8F6F2;
+  --oho-text-secondary: #C5BDB2;
+  --oho-text-muted: #918A80;
+  --oho-text-disabled: #68635D;
+
+  /* 4. Borders & Surfaces */
+  --oho-border: #33302C;
+  --oho-border-subtle: #292724;
+  --oho-border-active: #FF9B36;
+  --oho-surface-overlay: rgba(17, 17, 17, 0.92);
+
+  /* 5. Functional Semantic Colours */
+  --oho-success: #28B879;
+  --oho-warning: #E9A23B;
+  --oho-error: #EF5B5B;
+  --oho-info: #65A8E8;
+
+  /* 6. Legacy Alias Bridge (Ensures unified Obsidian & Amber across existing utilities) */
+  --oho-canvas: var(--oho-obsidian-deep);
+  --oho-surface: var(--oho-obsidian);
+  --oho-surface-subtle: var(--oho-obsidian-raised);
+  --oho-surface-hover: var(--oho-graphite);
+  --oho-border-strong: var(--oho-border);
+  --oho-accent: var(--oho-amber);
+  --oho-accent-foreground: var(--oho-obsidian-deep);
+  --oho-accent-sky: var(--oho-amber-soft);
+
+  /* 7. Radius Scale */
+  --oho-radius-sm: 0.5rem;
+  --oho-radius-md: 0.75rem;
+  --oho-radius-lg: 1rem;
+  --oho-radius-xl: 1.5rem;
+  --oho-radius-2xl: 2rem;
+  --oho-radius-pill: 9999px;
+
+  /* 8. Elevation & Shadows */
+  --oho-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --oho-shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.65);
+  --oho-shadow-lg: 0 20px 50px -8px rgba(0, 0, 0, 0.85);
+  --oho-shadow-amber: 0 8px 24px -4px rgba(255, 155, 54, 0.24);
+
+  /* 9. Focus Ring & Z-Index Scale */
+  --oho-focus-ring: 0 0 0 2px #0B0B0B, 0 0 0 4px #FF9B36;
+  --oho-z-base: 1;
+  --oho-z-sticky: 30;
+  --oho-z-header: 50;
+  --oho-z-modal: 70;
+  --oho-z-toast: 90;
+
+  /* 10. Motion */
+  --oho-ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --oho-duration-fast: 150ms;
+  --oho-duration-base: 260ms;
+}

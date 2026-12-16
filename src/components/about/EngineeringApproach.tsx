@@ -97,17 +97,17 @@ Status: DEPLOYED TO CLIENT PRIVATE CLOUD`
   return (
     <section className="mb-20 sm:mb-28">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-white/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-[#33302C]">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FF9B36] uppercase tracking-wider mb-2">
             <Workflow className="w-3.5 h-3.5" />
             <span>02 • METHODOLOGY &amp; EXECUTION</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#F8F6F2] tracking-tight uppercase">
             How We Build Systems
           </h2>
         </div>
-        <p className="text-xs sm:text-sm font-mono text-slate-400 max-w-md">
+        <p className="text-xs sm:text-sm font-mono text-[#918A80] max-w-md">
           A 4-phase deterministic engineering lifecycle designed to eliminate technical risk and deliver bulletproof software.
         </p>
       </div>
@@ -123,21 +123,21 @@ Status: DEPLOYED TO CLIENT PRIVATE CLOUD`
               onClick={() => setActivePhaseIndex(idx)}
               className={`p-5 rounded-2xl text-left border transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-[#181a24] border-cyan-500/60 shadow-xl ring-1 ring-cyan-500/30 text-white'
-                  : 'bg-[#111215]/80 border-white/10 hover:border-white/20 text-slate-400 hover:text-white'
+                  ? 'bg-[#242424] border-[#FF9B36]/60 shadow-xl ring-1 ring-[#FF9B36]/30 text-[#F8F6F2]'
+                  : 'bg-[#181818] border-[#33302C] hover:border-[#FF9B36]/40 text-[#918A80] hover:text-[#F8F6F2]'
               }`}
             >
               <div className="flex items-center justify-between font-mono text-xs mb-3">
-                <span className={isSelected ? 'text-cyan-400 font-bold' : 'text-slate-500'}>
+                <span className={isSelected ? 'text-[#FF9B36] font-bold' : 'text-[#918A80]'}>
                   PHASE {p.step}
                 </span>
-                <PhaseIcon className={`w-4 h-4 ${isSelected ? 'text-cyan-400' : 'text-slate-400'}`} />
+                <PhaseIcon className={`w-4 h-4 ${isSelected ? 'text-[#FF9B36]' : 'text-[#918A80]'}`} />
               </div>
 
-              <div className="font-bold text-white text-sm font-sans tracking-tight mb-1">
+              <div className="font-bold text-[#F8F6F2] text-sm font-sans tracking-tight mb-1">
                 {p.title}
               </div>
-              <div className="font-mono text-[10px] text-slate-400 uppercase tracking-wider">
+              <div className="font-mono text-[10px] text-[#918A80] uppercase tracking-wider">
                 {p.subtitle}
               </div>
             </button>
@@ -146,9 +146,9 @@ Status: DEPLOYED TO CLIENT PRIVATE CLOUD`
       </div>
 
       {/* Active Phase Deep Inspector */}
-      <div className="rounded-3xl bg-[#121318]/95 border border-white/15 p-6 sm:p-10 shadow-2xl relative overflow-hidden">
-        {/* Cyan Ambient Glow */}
-        <div className="absolute -top-32 -right-32 w-80 sm:w-[500px] h-80 sm:h-[500px] bg-cyan-500/10 rounded-full blur-[170px] pointer-events-none" />
+      <div className="rounded-3xl bg-[#181818] border border-[#33302C] p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        {/* Amber Ambient Glow */}
+        <div className="absolute -top-32 -right-32 w-80 sm:w-[500px] h-80 sm:h-[500px] bg-[#FF9B36]/10 rounded-full blur-[170px] pointer-events-none" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
@@ -156,31 +156,31 @@ Status: DEPLOYED TO CLIENT PRIVATE CLOUD`
           <div className="lg:col-span-6 space-y-6">
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <span className="font-mono text-xs font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 rounded-full uppercase">
+                <span className="font-mono text-xs font-bold text-[#FF9B36] bg-[#FF9B36]/10 border border-[#FF9B36]/30 px-3 py-1 rounded-full uppercase">
                   PHASE // {currentPhase.step}
                 </span>
-                <span className="font-mono text-xs text-slate-400 uppercase">
+                <span className="font-mono text-xs text-[#918A80] uppercase">
                   {currentPhase.subtitle}
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-3 font-sans">
+              <h3 className="text-2xl sm:text-3xl font-black text-[#F8F6F2] tracking-tight mb-3 font-sans">
                 {currentPhase.title}
               </h3>
 
-              <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+              <p className="text-sm sm:text-base text-[#C5BDB2] font-normal leading-relaxed">
                 {currentPhase.desc}
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-black/40 border border-white/10">
-              <div className="font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider mb-3">
+            <div className="p-5 rounded-2xl bg-[#111111] border border-[#33302C]">
+              <div className="font-mono text-xs font-bold text-[#FF9B36] uppercase tracking-wider mb-3">
                 KEY PHASE DELIVERABLES
               </div>
-              <div className="space-y-2.5 text-xs font-mono text-slate-300">
+              <div className="space-y-2.5 text-xs font-mono text-[#C5BDB2]">
                 {currentPhase.deliverables.map((item, dIdx) => (
                   <div key={dIdx} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FF9B36] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -190,13 +190,13 @@ Status: DEPLOYED TO CLIENT PRIVATE CLOUD`
 
           {/* Right Column: Execution Terminal */}
           <div className="lg:col-span-6">
-            <div className="w-full rounded-2xl bg-black/85 border border-white/10 p-6 font-mono text-xs shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4 text-slate-400">
-                <div className="flex items-center gap-2 text-cyan-400 font-bold">
+            <div className="w-full rounded-2xl bg-[#0B0B0B] border border-[#33302C] p-6 font-mono text-xs shadow-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-[#33302C] mb-4 text-[#918A80]">
+                <div className="flex items-center gap-2 text-[#FF9B36] font-bold">
                   <Terminal className="w-3.5 h-3.5" />
                   <span>phase-0{currentPhase.step}-execution.spec</span>
                 </div>
-                <span className="text-[10px] text-emerald-400 font-bold">VERIFIED PIPELINE</span>
+                <span className="text-[10px] text-[#28B879] font-bold">VERIFIED PIPELINE</span>
               </div>
 
               <pre className="text-[11px] text-slate-300 overflow-x-auto leading-relaxed p-3 rounded-xl bg-white/[0.02] border border-white/5">

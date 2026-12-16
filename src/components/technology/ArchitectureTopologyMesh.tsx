@@ -65,17 +65,17 @@ export function ArchitectureTopologyMesh() {
   return (
     <section className="mb-20 sm:mb-28">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12 pb-4 border-b border-white/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12 pb-4 border-b border-[#292724]">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FF9B36] uppercase tracking-wider mb-2">
             <Layers className="w-3.5 h-3.5" />
             <span>END-TO-END SYSTEM ARCHITECTURE TOPOLOGY</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#F8F6F2] tracking-tight uppercase">
             Distributed Mesh Flow
           </h2>
         </div>
-        <p className="text-xs sm:text-sm font-mono text-slate-400 max-w-md">
+        <p className="text-xs sm:text-sm font-mono text-[#918A80] max-w-md">
           How client requests traverse the edge network, zero-trust gateway, microservices mesh, persistence core, and AI intelligence pipeline.
         </p>
       </div>
@@ -87,7 +87,7 @@ export function ArchitectureTopologyMesh() {
           return (
             <div
               key={idx}
-              className="p-6 sm:p-7 rounded-3xl bg-[#111216]/90 border border-white/10 hover:border-cyan-500/40 transition-all duration-300 shadow-xl flex flex-col justify-between relative overflow-hidden group"
+              className="p-6 sm:p-7 rounded-3xl bg-[#181818] border border-[#33302C] hover:border-[#FF9B36]/45 transition-all duration-300 shadow-xl flex flex-col justify-between relative overflow-hidden group"
             >
               {/* Corner Glow */}
               <div 
@@ -97,25 +97,25 @@ export function ArchitectureTopologyMesh() {
 
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-xs font-bold text-cyan-400">
+                  <span className="font-mono text-xs font-bold text-[#FF9B36]">
                     {item.layer}
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-cyan-400">
+                  <div className="w-9 h-9 rounded-xl bg-[#111111] border border-[#292724] flex items-center justify-center text-[#FF9B36]">
                     <NodeIcon className="w-4 h-4" />
                   </div>
                 </div>
 
                 <div className="space-y-2 mb-6">
                   {item.nodes.map((node, nIdx) => (
-                    <div key={nIdx} className="flex items-center gap-2 text-xs font-mono text-slate-200">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <div key={nIdx} className="flex items-center gap-2 text-xs font-mono text-[#C5BDB2]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#28B879] shrink-0" />
                       <span>{node}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 text-[11px] font-mono text-slate-400 leading-relaxed">
+              <div className="pt-4 border-t border-[#292724] text-[11px] font-mono text-[#918A80] leading-relaxed">
                 {item.details}
               </div>
             </div>
@@ -124,17 +124,17 @@ export function ArchitectureTopologyMesh() {
       </div>
 
       {/* End-to-End Latency Budget Strip */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-black/80 border border-white/10 font-mono text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-3xl bg-[#111111] border border-[#33302C] font-mono text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <span className="text-emerald-400 font-bold uppercase tracking-wider block mb-1">
+          <span className="text-[#FF9B36] font-bold uppercase tracking-wider block mb-1">
             END-TO-END LATENCY BUDGET
           </span>
-          <p className="text-slate-300 text-xs">
-            Edge Ingress (15ms) + API Gateway (4ms) + Microservice Compute (15ms) + Database Read (3ms) = <strong className="text-white">&lt; 37ms Global P95 SLA</strong>
+          <p className="text-[#C5BDB2] text-xs">
+            Edge Ingress (15ms) + API Gateway (4ms) + Microservice Compute (15ms) + Database Read (3ms) = <strong className="text-[#F8F6F2]">&lt; 37ms Global P95 SLA</strong>
           </p>
         </div>
 
-        <div className="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold text-[11px] uppercase tracking-wider shrink-0">
+        <div className="px-4 py-2 rounded-xl bg-[#28B879]/15 border border-[#28B879]/30 text-[#28B879] font-bold text-[11px] uppercase tracking-wider shrink-0">
           Deterministic SLA Verified
         </div>
       </div>

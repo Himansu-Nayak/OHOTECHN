@@ -54,8 +54,8 @@ export default function SubscriptionsPage() {
 
   if (!user) {
     return (
-      <div className="bg-[#08090b] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
-        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
+      <div className="bg-[#0B0B0B] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
+        <div className="max-w-md mx-auto bg-[#181818] border border-[#33302C] rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
           <Repeat className="w-12 h-12 text-purple-400 mx-auto mb-4" />
           <h1 className="text-2xl font-black text-white mb-2">Sign In Required</h1>
           <p className="text-xs text-slate-400 mb-6">Please sign in to view your subscriptions.</p>
@@ -68,7 +68,7 @@ export default function SubscriptionsPage() {
   }
 
   return (
-    <div className="bg-[#08090b] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
+    <div className="bg-[#0B0B0B] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
       <main className="max-w-5xl w-full mx-auto" id="subscriptions-main">
         
         <div className="mb-8">
@@ -87,14 +87,14 @@ export default function SubscriptionsPage() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2].map((idx) => (
-              <div key={idx} className="bg-[#111216] border border-white/10 rounded-[32px] p-6 animate-pulse space-y-3">
+              <div key={idx} className="bg-[#181818] border border-[#33302C] rounded-[32px] p-6 animate-pulse space-y-3">
                 <div className="h-6 bg-white/5 rounded-lg w-1/3" />
                 <div className="h-4 bg-white/5 rounded-lg w-1/2" />
               </div>
             ))}
           </div>
         ) : subscriptions.length === 0 ? (
-          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-12 text-center my-6 shadow-2xl">
+          <div className="bg-[#181818] border border-[#33302C] rounded-[32px] p-12 text-center my-6 shadow-2xl">
             <Repeat className="w-12 h-12 text-slate-600 mx-auto mb-4" />
             <h2 className="text-xl font-extrabold text-white mb-2">No Active Subscriptions</h2>
             <p className="text-xs text-slate-400 max-w-md mx-auto mb-6">
@@ -107,9 +107,9 @@ export default function SubscriptionsPage() {
         ) : (
           <div className="space-y-6">
             {subscriptions.map((sub) => (
-              <div key={sub.id} className="bg-[#111216] border border-white/10 rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 lg:p-8 shadow-2xl">
+              <div key={sub.id} className="bg-[#181818] border border-[#33302C] rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 lg:p-8 shadow-2xl">
                 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#33302C] gap-4">
                   <div className="min-w-0 flex-1">
                     <h3 className="text-xl font-extrabold text-white">
                       {sub.product?.name || 'Software Product'}
@@ -119,7 +119,7 @@ export default function SubscriptionsPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-0 border-white/10">
+                  <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-0 border-[#33302C]">
                     <StatusBadge status={sub.status} showDot size="sm" />
 
                     {(sub.status === 'ACTIVE' || sub.status === 'TRIAL') && (

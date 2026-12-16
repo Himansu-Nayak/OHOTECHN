@@ -65,8 +65,8 @@ function MyProductsContent() {
 
   if (!user) {
     return (
-      <div className="bg-[#08090b] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
-        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
+      <div className="bg-[#0B0B0B] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
+        <div className="max-w-md mx-auto bg-[#181818] border border-[#33302C] rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
           <Package className="w-12 h-12 text-sky-400 mx-auto mb-4" />
           <h1 className="text-2xl font-black text-white mb-2">Sign In Required</h1>
           <p className="text-xs text-slate-400 mb-6">Please sign in to view your entitled products.</p>
@@ -84,7 +84,7 @@ function MyProductsContent() {
   const newestSub = newestLicense ? subscriptions.find(s => s.product?.id === newestLicense.product?.id) : null;
 
   return (
-    <div className="bg-[#08090b] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
+    <div className="bg-[#0B0B0B] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
       <main className="max-w-5xl w-full mx-auto" id="my-products-main">
         
         {/* NEW PURCHASE CELEBRATION & AUTO-GENERATED KEY MODAL / BANNER */}
@@ -101,7 +101,7 @@ function MyProductsContent() {
                   <span>PAYMENT CONFIRMED &bull; LICENSE KEY ACTIVATED</span>
                 </div>
                 {orderIdParam && (
-                  <span className="text-xs font-mono font-bold text-slate-300 bg-white/10 px-3 py-1 rounded-full border border-white/15">
+                  <span className="text-xs font-mono font-bold text-slate-300 bg-white/10 px-3 py-1 rounded-full border border-[#33302C]">
                     Order Ref: #ORD-{orderIdParam}
                   </span>
                 )}
@@ -151,7 +151,7 @@ function MyProductsContent() {
               </div>
 
               {/* Software Startup & First-Login Instructions */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white/10 border border-white/15 text-xs text-slate-200 space-y-2 mb-6 backdrop-blur-xs">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white/10 border border-[#33302C] text-xs text-slate-200 space-y-2 mb-6 backdrop-blur-xs">
                 <div className="flex items-center gap-2 font-bold text-white text-[11px] uppercase tracking-wider">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>How to Start &amp; Activate Your Software</span>
@@ -213,7 +213,7 @@ function MyProductsContent() {
               <Download className="w-3.5 h-3.5" />
               Platform Downloads
             </Link>
-            <Link href="/licenses" className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/10 text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-xs">
+            <Link href="/licenses" className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white border border-[#33302C] text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 shadow-xs">
               <Key className="w-3.5 h-3.5" />
               Manage Seats
             </Link>
@@ -223,14 +223,14 @@ function MyProductsContent() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2].map((idx) => (
-              <div key={idx} className="bg-[#111216] border border-white/10 rounded-[32px] p-6 animate-pulse space-y-3">
+              <div key={idx} className="bg-[#181818] border border-[#33302C] rounded-[32px] p-6 animate-pulse space-y-3">
                 <div className="h-6 bg-white/5 rounded-lg w-1/3" />
                 <div className="h-4 bg-white/5 rounded-lg w-1/2" />
               </div>
             ))}
           </div>
         ) : products.length === 0 ? (
-          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-10 sm:p-14 text-center my-6 shadow-2xl">
+          <div className="bg-[#181818] border border-[#33302C] rounded-[32px] p-10 sm:p-14 text-center my-6 shadow-2xl">
             <Package className="w-14 h-14 text-slate-600 mx-auto mb-4" />
             <h2 className="text-2xl font-black text-white mb-2">No Active Software Entitlements</h2>
             <p className="text-xs text-slate-400 max-w-md mx-auto mb-6">
@@ -241,7 +241,7 @@ function MyProductsContent() {
                 <span>Browse Products Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-              <Link href="/solutions" className="px-6 py-3 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors inline-block">
+              <Link href="/solutions" className="px-6 py-3 rounded-full bg-white/5 border border-[#33302C] text-slate-300 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors inline-block">
                 Industry Solutions
               </Link>
             </div>
@@ -254,17 +254,17 @@ function MyProductsContent() {
               const isCopied = matchedLicense && copiedKey === matchedLicense.licenseKey;
 
               return (
-                <div key={product.id} className="bg-[#111216] border border-white/10 rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 lg:p-8 shadow-2xl">
+                <div key={product.id} className="bg-[#181818] border border-[#33302C] rounded-[24px] sm:rounded-[32px] p-4 sm:p-6 lg:p-8 shadow-2xl">
                   
                   {/* Top Bar: Title & Primary Actions */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-white/10 gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-[#33302C] gap-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-1.5">
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/20">
                           {product.categoryName || 'Enterprise Software'}
                         </span>
                         {product.licenseModel && (
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 bg-white/5 px-2.5 py-0.5 rounded-full border border-[#33302C]">
                             {product.licenseModel}
                           </span>
                         )}
@@ -277,7 +277,7 @@ function MyProductsContent() {
                           <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
                             matchedLicense.status === 'ACTIVE' 
                               ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
-                              : 'bg-white/5 text-slate-400 border-white/10'
+                              : 'bg-white/5 text-slate-400 border-[#33302C]'
                           }`}>
                             {matchedLicense.status}
                           </span>
@@ -290,7 +290,7 @@ function MyProductsContent() {
                     <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto pt-2 sm:pt-0">
                       <Link 
                         href={`/products/${product.id}`}
-                        className="min-h-[40px] py-2 px-3.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-mono font-bold text-xs transition-colors flex items-center gap-1.5"
+                        className="min-h-[40px] py-2 px-3.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 border border-[#33302C] font-mono font-bold text-xs transition-colors flex items-center gap-1.5"
                       >
                         <span>Product Page</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -304,7 +304,7 @@ function MyProductsContent() {
                       </Link>
                       <Link 
                         href="/licenses" 
-                        className="min-h-[40px] py-2 px-4 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/10 font-mono font-bold text-xs transition-colors flex items-center gap-1.5 shadow-2xs"
+                        className="min-h-[40px] py-2 px-4 rounded-full bg-white/10 hover:bg-white/15 text-white border border-[#33302C] font-mono font-bold text-xs transition-colors flex items-center gap-1.5 shadow-2xs"
                       >
                         <Key className="w-3.5 h-3.5" />
                         <span>Manage Seats</span>
@@ -324,7 +324,7 @@ function MyProductsContent() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-5 text-xs font-mono">
                     
                     {/* License Box */}
-                    <div className="p-4 rounded-2xl bg-[#161820] border border-white/10 flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#33302C] flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
                           <span className="flex items-center gap-1 text-emerald-400">
@@ -336,7 +336,7 @@ function MyProductsContent() {
 
                         {matchedLicense ? (
                           <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#08090b] border border-white/10 font-mono text-xs text-white">
+                            <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0B0B0B] border border-[#33302C] font-mono text-xs text-white">
                               <span className="truncate select-all font-bold break-all">{matchedLicense.licenseKey}</span>
                               <button
                                 type="button"
@@ -353,7 +353,7 @@ function MyProductsContent() {
                                 {matchedLicense.activationCount} / {matchedLicense.activationLimit} Device Seats
                               </span>
                               <Link href="/licenses" className="font-bold text-sky-400 hover:underline">
-                                Hardware IDs →
+                                Hardware IDs â†’
                               </Link>
                             </div>
                           </div>
@@ -366,7 +366,7 @@ function MyProductsContent() {
                     </div>
 
                     {/* Subscription / Support SLA Box */}
-                    <div className="p-4 rounded-2xl bg-[#161820] border border-white/10 flex flex-col justify-between">
+                    <div className="p-4 rounded-2xl bg-[#111111] border border-[#33302C] flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
                           <span className="flex items-center gap-1 text-purple-400">
@@ -378,7 +378,7 @@ function MyProductsContent() {
 
                         {matchedSub ? (
                           <div className="space-y-2">
-                            <div className="p-2.5 rounded-xl bg-[#08090b] border border-white/10 text-xs text-slate-200">
+                            <div className="p-2.5 rounded-xl bg-[#0B0B0B] border border-[#33302C] text-xs text-slate-200">
                               <div className="font-bold text-white">{matchedSub.productPlan?.name || 'Active Plan'}</div>
                               <div className="text-[11px] text-slate-400 mt-0.5">
                                 Expiry: {matchedSub.expiryDate ? new Date(matchedSub.expiryDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Lifetime / Continuous'}
@@ -387,13 +387,13 @@ function MyProductsContent() {
                             <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
                               <span>Auto-Renew: {matchedSub.autoRenew ? 'Enabled' : 'Manual'}</span>
                               <Link href="/subscriptions" className="font-bold text-purple-400 hover:underline">
-                                Plan Details →
+                                Plan Details â†’
                               </Link>
                             </div>
                           </div>
                         ) : (
                           <div className="space-y-2">
-                            <div className="p-2.5 rounded-xl bg-[#08090b] border border-white/10 text-xs text-slate-200">
+                            <div className="p-2.5 rounded-xl bg-[#0B0B0B] border border-[#33302C] text-xs text-slate-200">
                               <div className="font-bold text-white">Lifetime Commercial Access</div>
                               <div className="text-[11px] text-slate-400 mt-0.5">Standard 12-month SLA maintenance included.</div>
                             </div>
@@ -425,7 +425,7 @@ function MyProductsContent() {
 export default function MyProductsPage() {
   return (
     <React.Suspense fallback={
-      <div className="min-h-screen bg-[#08090b] pt-32 text-center text-xs text-slate-400">
+      <div className="min-h-screen bg-[#0B0B0B] pt-32 text-center text-xs text-slate-400">
         Loading software entitlements...
       </div>
     }>

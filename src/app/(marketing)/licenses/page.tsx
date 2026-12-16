@@ -108,8 +108,8 @@ export default function LicensesPage() {
 
   if (!user) {
     return (
-      <div className="bg-[#08090b] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
-        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
+      <div className="bg-[#0B0B0B] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
+        <div className="max-w-md mx-auto bg-[#181818] border border-[#33302C] rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
           <Key className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
           <h1 className="text-2xl font-black text-white mb-2">Sign In Required</h1>
           <p className="text-xs text-slate-400 mb-6">Please sign in to view your software licenses.</p>
@@ -122,7 +122,7 @@ export default function LicensesPage() {
   }
 
   return (
-    <div className="bg-[#08090b] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
+    <div className="bg-[#0B0B0B] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
       <main className="max-w-5xl w-full mx-auto" id="licenses-main">
         
         <div className="mb-8">
@@ -141,14 +141,14 @@ export default function LicensesPage() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2].map((idx) => (
-              <div key={idx} className="bg-[#111216] border border-white/10 rounded-[32px] p-6 animate-pulse space-y-3">
+              <div key={idx} className="bg-[#181818] border border-[#33302C] rounded-[32px] p-6 animate-pulse space-y-3">
                 <div className="h-6 bg-white/5 rounded-lg w-1/3" />
                 <div className="h-4 bg-white/5 rounded-lg w-1/2" />
               </div>
             ))}
           </div>
         ) : licenses.length === 0 ? (
-          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-12 text-center my-6 shadow-2xl">
+          <div className="bg-[#181818] border border-[#33302C] rounded-[32px] p-12 text-center my-6 shadow-2xl">
             <Key className="w-12 h-12 text-slate-600 mx-auto mb-4" />
             <h2 className="text-xl font-extrabold text-white mb-2">No Active Licenses Found</h2>
             <p className="text-xs text-slate-400 max-w-md mx-auto mb-6">
@@ -167,21 +167,21 @@ export default function LicensesPage() {
               return (
                 <div
                   key={license.id}
-                  className="bg-[#111216] border border-white/10 rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 shadow-2xl space-y-4"
+                  className="bg-[#181818] border border-[#33302C] rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 shadow-2xl space-y-4"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#33302C] gap-4">
                     <div className="min-w-0 flex-1">
                       <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
                         {license.product?.name || 'Enterprise Software Platform'}
                       </div>
                       <div className="flex items-center gap-2 sm:gap-3 mt-1.5 flex-wrap sm:flex-nowrap">
-                        <span className="text-sm sm:text-base md:text-lg font-black font-mono text-white tracking-wider break-all bg-[#08090b] px-3 py-1 rounded-xl border border-white/10">
+                        <span className="text-sm sm:text-base md:text-lg font-black font-mono text-white tracking-wider break-all bg-[#0B0B0B] px-3 py-1 rounded-xl border border-[#33302C]">
                           {license.licenseKey}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleCopyKey(license.licenseKey)}
-                          className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-white/10"
+                          className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-[#33302C]"
                           title="Copy Key"
                           aria-label="Copy license key"
                         >
@@ -190,13 +190,13 @@ export default function LicensesPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-0 border-white/10">
+                    <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-0 border-[#33302C]">
                       <StatusBadge status={license.status} showDot size="sm" />
 
                       <button
                         type="button"
                         onClick={() => handleOpenDevices(license)}
-                        className="min-h-[44px] py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/10 font-mono font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs hover:-translate-y-0.5"
+                        className="min-h-[44px] py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/15 text-white border border-[#33302C] font-mono font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs hover:-translate-y-0.5"
                       >
                         <Laptop className="w-3.5 h-3.5" />
                         <span>Registered Devices ({license.activationCount}/{license.activationLimit})</span>
@@ -205,7 +205,7 @@ export default function LicensesPage() {
                   </div>
 
                   {/* Seat-Usage Progress Bar */}
-                  <div className="p-3.5 rounded-2xl bg-[#161820] border border-white/10 space-y-1.5 font-mono text-xs">
+                  <div className="p-3.5 rounded-2xl bg-[#111111] border border-[#33302C] space-y-1.5 font-mono text-xs">
                     <div className="flex justify-between items-center text-[11px] text-slate-400">
                       <span className="font-bold flex items-center gap-1.5 text-slate-300">
                         <Laptop className="w-3.5 h-3.5 text-slate-400" />
@@ -255,9 +255,9 @@ export default function LicensesPage() {
       {/* Devices Modal */}
       {selectedLicense && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+          <div className="bg-[#181818] border border-[#33302C] rounded-[32px] p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
             
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+            <div className="flex items-center justify-between pb-4 border-b border-[#33302C]">
               <div>
                 <h3 className="text-lg font-black text-white">Registered Devices</h3>
                 <p className="text-xs text-slate-400 font-mono">{selectedLicense.licenseKey}</p>
@@ -274,7 +274,7 @@ export default function LicensesPage() {
                 <div className="text-center py-4 text-xs text-slate-400 font-medium">No devices registered for this license key yet.</div>
               ) : (
                 devices.map((dev) => (
-                  <div key={dev.id} className="p-3.5 rounded-2xl bg-[#161820] border border-white/10 flex items-center justify-between text-xs font-mono">
+                  <div key={dev.id} className="p-3.5 rounded-2xl bg-[#111111] border border-[#33302C] flex items-center justify-between text-xs font-mono">
                     <div>
                       <div className="font-bold text-white">{dev.deviceName || 'PC Device'} ({dev.operatingSystem})</div>
                       <div className="text-[10px] text-slate-400">ID: {dev.deviceIdentifier}</div>
@@ -296,7 +296,7 @@ export default function LicensesPage() {
 
             {/* Activate New Device Form */}
             {showActivateForm ? (
-              <form onSubmit={handleActivateDevice} className="pt-4 border-t border-white/10 space-y-3">
+              <form onSubmit={handleActivateDevice} className="pt-4 border-t border-[#33302C] space-y-3">
                 <div className="text-xs font-bold text-white">Register New Device</div>
                 <input
                   type="text"
@@ -304,22 +304,22 @@ export default function LicensesPage() {
                   value={deviceIdentifier}
                   onChange={(e) => setDeviceIdentifier(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#161820] border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-[#33302C] text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
                 />
                 <input
                   type="text"
                   placeholder="Device Name (e.g. Workstation PC)"
                   value={deviceName}
                   onChange={(e) => setDeviceName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#161820] border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-[#33302C] text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
                 />
                 <div className="flex justify-end gap-2 pt-2">
-                  <button type="button" onClick={() => setShowActivateForm(false)} className="px-4 py-2 rounded-full border border-white/10 hover:bg-white/5 text-slate-300 text-xs font-bold">Cancel</button>
+                  <button type="button" onClick={() => setShowActivateForm(false)} className="px-4 py-2 rounded-full border border-[#33302C] hover:bg-white/5 text-slate-300 text-xs font-bold">Cancel</button>
                   <button type="submit" className="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">Confirm Activation</button>
                 </div>
               </form>
             ) : (
-              <div className="pt-4 border-t border-white/10 text-right">
+              <div className="pt-4 border-t border-[#33302C] text-right">
                 <button
                   onClick={() => setShowActivateForm(true)}
                   disabled={selectedLicense.activationCount >= selectedLicense.activationLimit}

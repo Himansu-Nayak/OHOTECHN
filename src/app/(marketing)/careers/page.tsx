@@ -29,12 +29,12 @@ export default function CareersPage() {
   }> = [];
 
   return (
-    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
+    <div className="bg-[#0B0B0B] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#FF9B36] selection:text-[#111111]">
       <JsonLd data={breadcrumbs} />
       <main className="max-w-[1536px] w-full mx-auto" id="careers-main">
         
         {/* Page Header */}
-        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-8 sm:p-14 lg:p-20 shadow-2xl mb-10 text-center relative overflow-hidden" id="careers-hero">
+        <section className="bg-[#181818] border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-8 sm:p-14 lg:p-20 shadow-2xl mb-10 text-center relative overflow-hidden" id="careers-hero">
           <div className="max-w-4xl mx-auto relative z-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
               <Briefcase className="w-3.5 h-3.5 text-emerald-400" />
@@ -52,9 +52,9 @@ export default function CareersPage() {
         </section>
 
         {/* Open Positions List */}
-        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-8 sm:p-14 lg:p-20 shadow-2xl mb-10" id="open-positions-section">
+        <section className="bg-[#181818] border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-8 sm:p-14 lg:p-20 shadow-2xl mb-10" id="open-positions-section">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 pb-6 border-b border-white/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 pb-6 border-b border-[#33302C]">
             <div>
               <div className="inline-block text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest mb-2">
                 CURRENT OPPORTUNITIES
@@ -69,7 +69,7 @@ export default function CareersPage() {
           </div>
 
           {openPositions.length === 0 ? (
-            <div className="p-8 sm:p-12 bg-[#161820] border border-white/10 rounded-3xl text-center">
+            <div className="p-8 sm:p-12 bg-[#111111] border border-[#33302C] rounded-3xl text-center">
               <p className="text-base font-bold text-white mb-2">
                 There are no open positions at this moment.
               </p>
@@ -80,10 +80,10 @@ export default function CareersPage() {
           ) : (
             <div className="space-y-4">
               {openPositions.map((pos) => (
-                <div key={pos.slug} className="p-6 bg-[#161820] border border-white/10 hover:border-emerald-500/40 rounded-3xl flex items-center justify-between transition-all">
+                <div key={pos.slug} className="p-6 bg-[#111111] border border-[#33302C] hover:border-emerald-500/40 rounded-3xl flex items-center justify-between transition-all">
                   <div>
                     <h3 className="text-lg font-bold text-white">{pos.title}</h3>
-                    <p className="text-xs text-slate-400">{pos.department} • {pos.location}</p>
+                    <p className="text-xs text-slate-400">{pos.department} â€¢ {pos.location}</p>
                   </div>
                   <Link href={`/careers/${pos.slug}`} className="px-5 py-2 rounded-full bg-emerald-500 text-[#08090b] text-xs font-bold hover:bg-emerald-400 transition-colors">
                     Apply Now
@@ -96,7 +96,7 @@ export default function CareersPage() {
         </section>
 
         {/* Profile Submission Banner */}
-        <section className="bg-[#161820] text-white border border-white/10 rounded-[32px] sm:rounded-[44px] p-8 sm:p-14 lg:p-16 text-center shadow-2xl relative overflow-hidden" id="careers-cta">
+        <section className="bg-[#111111] text-white border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-8 sm:p-14 lg:p-16 text-center shadow-2xl relative overflow-hidden" id="careers-cta">
           <div className="max-w-3xl mx-auto relative z-10">
             <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">Want to join OHO TECH?</h2>
             <p className="text-sm sm:text-base text-slate-300 mb-8 max-w-xl mx-auto">

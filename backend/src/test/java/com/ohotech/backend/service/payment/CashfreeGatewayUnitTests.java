@@ -227,4 +227,56 @@ class CashfreeGatewayUnitTests {
         assertEquals("INR", status.currency);
         mockServer.verify();
     }
+
+    @Test
+    void commaSeparatedFrontendUrlResolvesToSingleCanonicalReturnUrl() {
+        ReflectionTestUtils.setField(gateway, "environment", "PRODUCTION");
+        ReflectionTestUtils.setField(gateway, "frontendUrl", "https://www.ohotechn.com, https://ohotechn.com");
+        ReflectionTestUtils.setField(gateway, "explicitReturnUrl", "");
+
+        String resolved = gateway.resolveCashfreeReturnUrl();
+        assertEquals("https://ohotechn.com/my-products?order_id={order_id}", resolved);
+    }
+
+    @Test
+    void wwwFrontendUrlNormalizesToCanonicalApexDomain() {
+        ReflectionTestUtils.setField(gateway, "environment", "PRODUCTION");
+        ReflectionTestUtils.setField(gateway, "frontendUrl", "https://www.ohotechn.com/");
+        ReflectionTestUtils.setField(gateway, "explicitReturnUrl", "");
+
+        String resolved = gateway.resolveCashfreeReturnUrl();
+        assertEquals("https://ohotechn.com/my-products?order_id={order_id}", resolved);
+    }
+
+    @Test
+    void explicitReturnUrlWithMultipleUrlsThrows() {
+        ReflectionTestUtils.setField(gateway, "environment", "PRODUCTION");
+        ReflectionTestUtils.setField(gateway, "explicitReturnUrl", "https://ohotechn.com/my-products?order_id={order_id},https://www.ohotechn.com/my-products?order_id={order_id}");
+
+        assertThrows(BadRequestException.class, () -> gateway.resolveCashfreeReturnUrl());
+    }
+
+    @Test
+    void explicitReturnUrlWithHttpInProductionThrows() {
+        ReflectionTestUtils.setField(gateway, "environment", "PRODUCTION");
+        ReflectionTestUtils.setField(gateway, "explicitReturnUrl", "http://ohotechn.com/my-products?order_id={order_id}");
+
+        assertThrows(BadRequestException.class, () -> gateway.resolveCashfreeReturnUrl());
+    }
+
+    @Test
+    void explicitReturnUrlMissingOrderIdPlaceholderThrows() {
+        ReflectionTestUtils.setField(gateway, "environment", "PRODUCTION");
+        ReflectionTestUtils.setField(gateway, "explicitReturnUrl", "https://ohotechn.com/my-products");
+
+        assertThrows(BadRequestException.class, () -> gateway.resolveCashfreeReturnUrl());
+    }
+
+    @Test
+    void explicitReturnUrlWithEncodedPlaceholderThrows() {
+        ReflectionTestUtils.setField(gateway, "environment", "PRODUCTION");
+        ReflectionTestUtils.setField(gateway, "explicitReturnUrl", "https://ohotechn.com/my-products?order_id=%7Border_id%7D");
+
+        assertThrows(BadRequestException.class, () -> gateway.resolveCashfreeReturnUrl());
+    }
 }

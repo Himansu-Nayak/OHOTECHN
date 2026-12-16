@@ -65,19 +65,19 @@ export function InsightsFilterList() {
         {/* Search & Stats Header */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#918A80] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder="Search architecture notes, tags, or topics..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#111216] border border-white/10 text-white placeholder-slate-500 text-xs font-mono focus:outline-none focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30 transition-all"
+              className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#181818] border border-[#33302C] text-[#F8F6F2] placeholder-[#68635D] text-xs font-mono focus:outline-none focus:border-[#FF9B36]/60 focus:ring-1 focus:ring-[#FF9B36]/30 transition-all"
             />
           </div>
 
-          <div className="font-mono text-xs text-slate-400 flex items-center gap-2">
+          <div className="font-mono text-xs text-[#918A80] flex items-center gap-2">
             <span>Showing</span>
-            <span className="font-bold text-emerald-400">{filteredArticles.length}</span>
+            <span className="font-bold text-[#FF9B36]">{filteredArticles.length}</span>
             <span>of {INSIGHT_ARTICLES.length} Whitepapers</span>
           </div>
         </div>
@@ -92,8 +92,8 @@ export function InsightsFilterList() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-full font-mono text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer border button-tactile glow-focus ${
                   isSelected
-                    ? 'bg-emerald-500 text-black border-emerald-400 shadow-md shadow-emerald-500/20'
-                    : 'bg-[#111216]/90 text-slate-400 border-white/10 hover:border-white/25 hover:text-white'
+                    ? 'bg-[#FF9B36] text-[#111111] border-[#FF9B36] shadow-md shadow-[#FF9B36]/20'
+                    : 'bg-[#181818] text-[#918A80] border-[#33302C] hover:border-[#FF9B36]/40 hover:text-[#F8F6F2]'
                 }`}
               >
                 {cat}
@@ -105,12 +105,12 @@ export function InsightsFilterList() {
 
       {/* Zero Results Notice */}
       {filteredArticles.length === 0 && (
-        <div className="p-12 rounded-3xl bg-[#111216] border border-white/10 text-center space-y-4">
-          <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-slate-400">
+        <div className="p-12 rounded-3xl bg-[#181818] border border-[#33302C] text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-[#242424] border border-[#33302C] flex items-center justify-center mx-auto text-[#918A80]">
             <Filter className="w-5 h-5" />
           </div>
-          <h3 className="text-xl font-bold text-white font-sans">No whitepapers matched your query</h3>
-          <p className="text-xs text-slate-400 font-mono max-w-md mx-auto">
+          <h3 className="text-xl font-bold text-[#F8F6F2] font-sans">No whitepapers matched your query</h3>
+          <p className="text-xs text-[#918A80] font-mono max-w-md mx-auto">
             Try adjusting your search keywords or switch category to view all publications.
           </p>
           <button
@@ -118,7 +118,7 @@ export function InsightsFilterList() {
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="px-6 py-2.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold uppercase hover:bg-emerald-500/30 transition-all"
+            className="px-6 py-2.5 rounded-full bg-[#FF9B36]/20 text-[#FF9B36] font-mono text-xs font-bold uppercase hover:bg-[#FF9B36]/30 transition-all"
           >
             Reset Filters
           </button>
@@ -128,14 +128,14 @@ export function InsightsFilterList() {
       {/* Featured Article Card */}
       {featuredArticle && (
         <div className="space-y-4">
-          <div className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+          <div className="text-xs font-mono font-bold text-[#FF9B36] uppercase tracking-wider flex items-center gap-2">
             <Sparkles className="w-4 h-4" />
             <span>FEATURED TECHNICAL WHITEPAPER</span>
           </div>
 
           <article 
             data-cursor-text="WHITEPAPER"
-            className="rounded-3xl bg-[#111216]/95 border border-white/15 hover:border-emerald-500/50 p-6 sm:p-12 transition-all duration-300 shadow-2xl relative overflow-hidden group hover-lift"
+            className="rounded-3xl bg-[#181818] border border-[#33302C] hover:border-[#FF9B36]/50 p-6 sm:p-12 transition-all duration-300 shadow-2xl relative overflow-hidden group hover-lift"
           >
             {/* Ambient Background Glow */}
             <div 
@@ -144,13 +144,13 @@ export function InsightsFilterList() {
             />
 
             {/* Header Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 mb-6 font-mono text-xs">
-              <span className="text-emerald-400 font-bold uppercase tracking-widest">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#33302C] mb-6 font-mono text-xs">
+              <span className="text-[#FF9B36] font-bold uppercase tracking-widest">
                 ARTICLE {featuredArticle.number} // {featuredArticle.categoryDisplay}
               </span>
-              <div className="flex items-center gap-4 text-slate-400">
+              <div className="flex items-center gap-4 text-[#918A80]">
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                  <Clock className="w-3.5 h-3.5 text-[#FF9B36]" />
                   {featuredArticle.readTime}
                 </span>
                 <span>{featuredArticle.publishedAt}</span>

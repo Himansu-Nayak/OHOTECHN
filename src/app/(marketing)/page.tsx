@@ -9,6 +9,7 @@ import { PlatformEnginesShowcase } from '@/components/home/PlatformEnginesShowca
 import { ProductDiscoveryBanner } from '@/components/home/ProductDiscoveryBanner';
 import { ServicesExperience } from '@/components/home/ServicesExperience';
 import { ProofWall } from '@/components/home/ProofWall';
+import { InsightsAndPartnershipSection } from '@/components/home/InsightsAndPartnershipSection';
 import { DirectorSection } from '@/components/home/DirectorSection';
 import { FinalCTA } from '@/components/home/FinalCTA';
 import { SystemEstimateModal } from '@/components/home/SystemEstimateModal';
@@ -31,7 +32,7 @@ export default function HomePage() {
   const [isEstimateOpen, setIsEstimateOpen] = React.useState(false);
 
   return (
-    <div className="w-full bg-transparent text-[#e8e8e6] min-h-screen overflow-x-hidden">
+    <div className="w-full bg-transparent text-[#F8F6F2] min-h-screen overflow-x-hidden">
       
       {/* Bespoke MNC Velocity Reactive Data Pipeline Spine */}
       <VelocityCircuitTracer />
@@ -54,8 +55,11 @@ export default function HomePage() {
       {/* 05. Core Offering: Custom Software & Digital Engineering Services */}
       <ServicesExperience />
 
-      {/* 06. Proof: Verified Production Endorsements & Enterprise Proof */}
+      {/* 06. Proof: Documented Case Studies Carousel */}
       <ProofWall />
+
+      {/* 06B. Published Engineering Insights & Partnership Engagement */}
+      <InsightsAndPartnershipSection />
 
       {/* 07. Leadership: Executive & Technical Director Governance (Locked 4) */}
       <DirectorSection />

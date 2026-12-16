@@ -53,14 +53,14 @@ export const ResponsiveButton = React.forwardRef<HTMLButtonElement, ResponsiveBu
     };
 
     const variantStyles: Record<ButtonVariant, string> = {
-      primary: 'bg-[#0d0d0e] hover:bg-sky-600 text-white shadow-sm border border-transparent hover:border-sky-500',
-      secondary: 'bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 hover:border-slate-300 shadow-2xs',
-      tertiary: 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200',
-      outline: 'bg-transparent hover:bg-slate-100 text-slate-700 border-2 border-slate-300 hover:border-slate-400',
-      ghost: 'bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border-none shadow-none',
-      danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm border border-rose-600',
-      emerald: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md border border-emerald-600',
-      sky: 'bg-sky-600 hover:bg-sky-700 text-white shadow-md border border-sky-600',
+      primary: 'bg-[#FF9B36] hover:bg-[#F28A22] active:bg-[#D97719] text-[#0B0B0B] font-semibold shadow-sm border border-[#FF9B36] hover:border-[#F28A22]',
+      secondary: 'bg-[#181818] hover:bg-[#242424] text-[#F8F6F2] border border-[#33302C] hover:border-[#FF9B36]/50 shadow-2xs',
+      tertiary: 'bg-[#242424] hover:bg-[#2D2D2D] text-[#C5BDB2] border border-[#33302C]',
+      outline: 'bg-transparent hover:bg-[#181818] text-[#F8F6F2] border border-[#33302C] hover:border-[#FF9B36]',
+      ghost: 'bg-transparent hover:bg-[#181818] text-[#C5BDB2] hover:text-[#F8F6F2] border-none shadow-none',
+      danger: 'bg-[#EF5B5B]/15 hover:bg-[#EF5B5B]/25 text-[#EF5B5B] shadow-sm border border-[#EF5B5B]/40',
+      emerald: 'bg-[#28B879]/15 hover:bg-[#28B879]/25 text-[#28B879] shadow-md border border-[#28B879]/40',
+      sky: 'bg-[#65A8E8]/15 hover:bg-[#65A8E8]/25 text-[#65A8E8] shadow-md border border-[#65A8E8]/40',
     };
 
     return (

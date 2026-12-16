@@ -23,7 +23,7 @@ export function getSlaInfo(ticket: SupportTicketDto): {
     return {
       status: 'RESOLVED',
       label: 'Resolved',
-      badgeStyle: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+      badgeStyle: 'bg-[#28B879]/10 text-[#28B879] border-[#28B879]/25',
       icon: CheckCircle2,
     };
   }
@@ -34,7 +34,7 @@ export function getSlaInfo(ticket: SupportTicketDto): {
     return {
       status: 'BREACHED',
       label: hours !== null && hours > 0 ? `SLA Breached (${hours}h overdue)` : 'SLA Breached',
-      badgeStyle: 'bg-rose-500/10 text-rose-400 border-rose-500/20 font-bold',
+      badgeStyle: 'bg-[#EF5B5B]/10 text-[#EF5B5B] border-[#EF5B5B]/25 font-bold',
       icon: AlertCircle,
     };
   }
@@ -44,7 +44,7 @@ export function getSlaInfo(ticket: SupportTicketDto): {
     return {
       status: 'APPROACHING',
       label: hours !== null ? `SLA Approaching (${hours}h left)` : 'SLA Approaching',
-      badgeStyle: 'bg-amber-500/10 text-amber-400 border-amber-500/20 font-bold',
+      badgeStyle: 'bg-[#E9A23B]/10 text-[#E9A23B] border-[#E9A23B]/25 font-bold',
       icon: AlertTriangle,
     };
   }
@@ -54,7 +54,7 @@ export function getSlaInfo(ticket: SupportTicketDto): {
     return {
       status: 'WITHIN_SLA',
       label: hours !== null ? `Within SLA (${hours}h remaining)` : 'Within SLA',
-      badgeStyle: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
+      badgeStyle: 'bg-[#65A8E8]/10 text-[#65A8E8] border-[#65A8E8]/25',
       icon: Clock,
     };
   }
@@ -70,7 +70,7 @@ export function getSlaInfo(ticket: SupportTicketDto): {
       return {
         status: 'BREACHED',
         label: `SLA Breached (${overdueHours}h overdue)`,
-        badgeStyle: 'bg-rose-500/10 text-rose-400 border-rose-500/20 font-bold',
+        badgeStyle: 'bg-[#EF5B5B]/10 text-[#EF5B5B] border-[#EF5B5B]/25 font-bold',
         icon: AlertCircle,
       };
     } else if (diffHours <= 2) {
@@ -78,7 +78,7 @@ export function getSlaInfo(ticket: SupportTicketDto): {
       return {
         status: 'APPROACHING',
         label: `SLA Approaching (${remaining}h left)`,
-        badgeStyle: 'bg-amber-500/10 text-amber-400 border-amber-500/20 font-bold',
+        badgeStyle: 'bg-[#E9A23B]/10 text-[#E9A23B] border-[#E9A23B]/25 font-bold',
         icon: AlertTriangle,
       };
     } else {
@@ -86,7 +86,7 @@ export function getSlaInfo(ticket: SupportTicketDto): {
       return {
         status: 'WITHIN_SLA',
         label: `Within SLA (${remaining}h remaining)`,
-        badgeStyle: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
+        badgeStyle: 'bg-[#65A8E8]/10 text-[#65A8E8] border-[#65A8E8]/25',
         icon: Clock,
       };
     }
@@ -98,7 +98,7 @@ export function getSlaInfo(ticket: SupportTicketDto): {
       return {
         status: 'BREACHED',
         label: 'SLA Breached',
-        badgeStyle: 'bg-rose-500/10 text-rose-400 border-rose-500/20 font-bold',
+        badgeStyle: 'bg-[#EF5B5B]/10 text-[#EF5B5B] border-[#EF5B5B]/25 font-bold',
         icon: AlertCircle,
       };
     }
@@ -106,14 +106,14 @@ export function getSlaInfo(ticket: SupportTicketDto): {
       return {
         status: 'APPROACHING',
         label: `SLA Approaching (${ticket.slaHoursRemaining}h left)`,
-        badgeStyle: 'bg-amber-500/10 text-amber-400 border-amber-500/20 font-bold',
+        badgeStyle: 'bg-[#E9A23B]/10 text-[#E9A23B] border-[#E9A23B]/25 font-bold',
         icon: AlertTriangle,
       };
     }
     return {
       status: 'WITHIN_SLA',
       label: `Within SLA (${ticket.slaHoursRemaining}h remaining)`,
-      badgeStyle: 'bg-sky-500/10 text-sky-400 border-sky-500/20',
+      badgeStyle: 'bg-[#65A8E8]/10 text-[#65A8E8] border-[#65A8E8]/25',
       icon: Clock,
     };
   }

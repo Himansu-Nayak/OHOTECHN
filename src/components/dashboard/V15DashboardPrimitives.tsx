@@ -19,8 +19,8 @@ export function DashboardShell({ children, className, theme = 'dark' }: Dashboar
   return (
     <div
       className={cn(
-        'min-h-screen w-full transition-colors duration-200 antialiased selection:bg-emerald-500 selection:text-slate-950',
-        'bg-[#08090b] text-white',
+        'min-h-screen w-full transition-colors duration-200 antialiased selection:bg-[#FF9B36] selection:text-[#0B0B0B]',
+        'bg-[#0B0B0B] text-[#F8F6F2]',
         className
       )}
     >
@@ -58,13 +58,13 @@ export function DashboardPageHeader({
     >
       <div>
         <div className="flex items-center gap-2.5 flex-wrap">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-sans">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8F6F2] tracking-tight font-sans">
             {title}
           </h1>
           {badge}
         </div>
         {subtitle && (
-          <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#918A80] mt-1 max-w-3xl leading-relaxed">
             {subtitle}
           </p>
         )}
@@ -72,7 +72,7 @@ export function DashboardPageHeader({
 
       <div className="flex items-center gap-3 shrink-0 flex-wrap">
         {lastUpdated && (
-          <span className="text-[11px] font-mono text-slate-400 hidden md:inline">
+          <span className="text-[11px] font-mono text-[#918A80] hidden md:inline">
             Updated {lastUpdated}
           </span>
         )}
@@ -114,26 +114,26 @@ export function V15MetricCard({
   const shouldReduceMotion = useReducedMotion();
 
   const accentStyles = {
-    orange: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 group-hover:bg-emerald-500/20',
-    emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 group-hover:bg-emerald-500/20',
-    blue: 'bg-sky-500/10 text-sky-400 border-sky-500/20 group-hover:bg-sky-500/20',
-    purple: 'bg-purple-500/10 text-purple-400 border-purple-500/20 group-hover:bg-purple-500/20',
-    rose: 'bg-rose-500/10 text-rose-400 border-rose-500/20 group-hover:bg-rose-500/20',
-    amber: 'bg-amber-500/10 text-amber-400 border-amber-500/20 group-hover:bg-amber-500/20',
-    neutral: 'bg-white/5 text-slate-300 border-white/10 group-hover:bg-white/10',
+    orange: 'bg-[#FF9B36]/10 text-[#FF9B36] border-[#FF9B36]/25 group-hover:bg-[#FF9B36]/20',
+    emerald: 'bg-[#28B879]/10 text-[#28B879] border-[#28B879]/25 group-hover:bg-[#28B879]/20',
+    blue: 'bg-[#65A8E8]/10 text-[#65A8E8] border-[#65A8E8]/25 group-hover:bg-[#65A8E8]/20',
+    purple: 'bg-[#F3D0A1]/10 text-[#F3D0A1] border-[#F3D0A1]/25 group-hover:bg-[#F3D0A1]/20',
+    rose: 'bg-[#EF5B5B]/10 text-[#EF5B5B] border-[#EF5B5B]/25 group-hover:bg-[#EF5B5B]/20',
+    amber: 'bg-[#E9A23B]/10 text-[#E9A23B] border-[#E9A23B]/25 group-hover:bg-[#E9A23B]/20',
+    neutral: 'bg-[#242424] text-[#C5BDB2] border-[#33302C] group-hover:bg-[#2D2D2D]',
   };
 
   const cardBody = (
     <div
       onClick={onClick}
       className={cn(
-        'group relative bg-[#111216] border border-white/10 rounded-[22px] p-3.5 sm:p-5 shadow-2xl transition-[box-shadow,border-color,transform] duration-200 ease-out min-w-0',
-        onClick && 'cursor-pointer hover:border-white/20 hover:shadow-2xl active:scale-[0.98]',
+        'group relative bg-[#181818] border border-[#33302C] rounded-[22px] p-3.5 sm:p-5 shadow-2xl transition-[box-shadow,border-color,transform] duration-200 ease-out min-w-0',
+        onClick && 'cursor-pointer hover:border-[#FF9B36]/40 hover:shadow-2xl active:scale-[0.98]',
         className
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider truncate">
+        <span className="text-[11px] font-bold text-[#918A80] uppercase tracking-wider truncate">
           {label}
         </span>
         {Icon && (
@@ -149,16 +149,16 @@ export function V15MetricCard({
       </div>
 
       <div className="mt-3.5 flex items-baseline justify-between gap-2">
-        <div className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+        <div className="text-2xl sm:text-3xl font-black text-[#F8F6F2] tracking-tight">
           {value}
         </div>
         {trend && (
           <span
             className={cn(
               'inline-flex items-center gap-0.5 text-xs font-semibold px-2 py-0.5 rounded-full border',
-              trend.direction === 'up' && 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-              trend.direction === 'down' && 'text-rose-400 bg-rose-500/10 border-rose-500/20',
-              trend.direction === 'neutral' && 'text-slate-400 bg-white/5 border-white/10'
+              trend.direction === 'up' && 'text-[#28B879] bg-[#28B879]/10 border-[#28B879]/25',
+              trend.direction === 'down' && 'text-[#EF5B5B] bg-[#EF5B5B]/10 border-[#EF5B5B]/25',
+              trend.direction === 'neutral' && 'text-[#918A80] bg-[#242424] border-[#33302C]'
             )}
           >
             {trend.direction === 'up' && <ArrowUpRight className="w-3.5 h-3.5" />}
@@ -170,7 +170,7 @@ export function V15MetricCard({
       </div>
 
       {subvalue && (
-        <p className="text-[11px] text-slate-400 mt-1 font-medium truncate">
+        <p className="text-[11px] text-[#918A80] mt-1 font-medium truncate">
           {subvalue}
         </p>
       )}

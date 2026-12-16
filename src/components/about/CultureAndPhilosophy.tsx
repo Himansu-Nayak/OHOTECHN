@@ -67,17 +67,17 @@ export function CultureAndPhilosophy() {
   return (
     <section className="mb-20 sm:mb-28">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-white/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-[#33302C]">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FF9B36] uppercase tracking-wider mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>03 • VALUES &amp; CULTURE</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#F8F6F2] tracking-tight uppercase">
             Philosophy &amp; Principles
           </h2>
         </div>
-        <p className="text-xs sm:text-sm font-mono text-slate-400 max-w-md">
+        <p className="text-xs sm:text-sm font-mono text-[#918A80] max-w-md">
           The foundational beliefs that guide our engineering choices, team culture, and client relationships.
         </p>
       </div>
@@ -89,7 +89,7 @@ export function CultureAndPhilosophy() {
           return (
             <div
               key={idx}
-              className="p-6 sm:p-8 rounded-3xl bg-[#111216]/90 border border-white/10 hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl relative overflow-hidden group"
+              className="p-6 sm:p-8 rounded-3xl bg-[#181818] border border-[#33302C] hover:border-[#FF9B36]/40 transition-all duration-300 flex flex-col justify-between shadow-xl relative overflow-hidden group"
             >
               {/* Corner Glow */}
               <div 

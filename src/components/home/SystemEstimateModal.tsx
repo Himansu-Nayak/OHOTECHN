@@ -222,24 +222,24 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
             transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-            className="relative w-full max-w-4xl bg-[#111216] text-white border border-white/10 rounded-[28px] sm:rounded-[40px] shadow-2xl overflow-hidden my-auto p-6 sm:p-10 max-h-[92vh] flex flex-col justify-between overflow-y-auto custom-scroll z-10"
+            className="relative w-full max-w-4xl bg-[#111111] text-[#F8F6F2] border border-[#33302C] rounded-[28px] sm:rounded-[40px] shadow-2xl overflow-hidden my-auto p-6 sm:p-10 max-h-[92vh] flex flex-col justify-between overflow-y-auto custom-scroll z-10"
             onClick={(e) => e.stopPropagation()}
           >
         {/* Ambient background glows */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#FF9B36]/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#D97719]/10 rounded-full blur-[120px] pointer-events-none" />
 
         {/* Modal Header */}
-        <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-white/10 relative z-10">
+        <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-[#292724] relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="w-10 h-10 rounded-2xl bg-[#FF9B36]/15 border border-[#FF9B36]/30 flex items-center justify-center text-[#FF9B36]">
               <Calculator className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block font-bold">
+              <span className="text-[10px] font-mono text-[#FF9B36] uppercase tracking-widest block font-bold">
                 ENTERPRISE SYSTEM ARCHITECTURE ESTIMATOR
               </span>
-              <h3 id="estimate-modal-title" className="text-lg sm:text-2xl font-black text-white tracking-tight">
+              <h3 id="estimate-modal-title" className="text-lg sm:text-2xl font-black text-[#F8F6F2] tracking-tight">
                 Configure Your Deployment Specification
               </h3>
             </div>
@@ -247,7 +247,7 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
 
           <button
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
+            className="w-9 h-9 rounded-full bg-[#181818] hover:bg-[#242424] border border-[#33302C] flex items-center justify-center text-[#C5BDB2] hover:text-[#F8F6F2] transition-colors"
             aria-label="Close Estimator Modal"
           >
             <X className="w-5 h-5" />
@@ -259,7 +259,7 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
           
           {/* Step 1: Project Scope Selection */}
           <div>
-            <label className="text-xs font-mono uppercase text-slate-400 block mb-2.5 font-bold">
+            <label className="text-xs font-mono uppercase text-[#918A80] block mb-2.5 font-bold">
               01 • SELECT SYSTEM DOMAIN &amp; SCOPE
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -279,11 +279,11 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
                     onClick={() => setProjectType(item.id as ProjectType)}
                     className={`p-3 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2 ${
                       isSelected
-                        ? 'bg-emerald-500/15 border-emerald-400 text-white shadow-[0_0_15px_rgba(16,185,129,0.2)]'
-                        : 'bg-white/5 border-white/10 text-slate-400 hover:text-slate-200 hover:bg-white/10'
+                        ? 'bg-[#FF9B36]/15 border-[#FF9B36] text-[#F8F6F2] shadow-[0_0_15px_rgba(255,155,54,0.2)]'
+                        : 'bg-[#181818] border-[#33302C] text-[#918A80] hover:text-[#F8F6F2] hover:bg-[#242424]'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isSelected ? 'text-emerald-400' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4 ${isSelected ? 'text-[#FF9B36]' : 'text-[#918A80]'}`} />
                     <span className="text-[11px] font-mono font-bold leading-tight">
                       {item.label}
                     </span>
@@ -295,7 +295,7 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
 
           {/* Step 2: Scale / Concurrency Selector */}
           <div>
-            <label className="text-xs font-mono uppercase text-slate-400 block mb-2.5 font-bold">
+            <label className="text-xs font-mono uppercase text-[#918A80] block mb-2.5 font-bold">
               02 • OPERATIONAL SCALE &amp; CONCURRENCY
             </label>
             <div className="grid grid-cols-3 gap-2.5">
@@ -312,17 +312,17 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
                     onClick={() => setScaleLevel(tier.id as ScaleLevel)}
                     className={`p-3.5 rounded-2xl border text-left transition-all ${
                       isSelected
-                        ? 'bg-[#161820] border-emerald-500 text-white ring-1 ring-emerald-500'
-                        : 'bg-white/5 border-white/10 text-slate-400 hover:text-slate-200 hover:bg-white/10'
+                        ? 'bg-[#181818] border-[#FF9B36] text-[#F8F6F2] ring-1 ring-[#FF9B36]'
+                        : 'bg-[#181818] border-[#33302C] text-[#918A80] hover:text-[#F8F6F2] hover:bg-[#242424]'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-mono font-bold text-white">
+                      <span className="text-xs font-mono font-bold text-[#F8F6F2]">
                         {tier.label}
                       </span>
-                      {isSelected && <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />}
+                      {isSelected && <span className="w-2 h-2 rounded-full bg-[#FF9B36] animate-ping" />}
                     </div>
-                    <span className="text-[10px] text-slate-400 block">
+                    <span className="text-[10px] text-[#918A80] block">
                       {tier.desc}
                     </span>
                   </button>
@@ -332,30 +332,30 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
           </div>
 
           {/* Generated Architecture Blueprint Card */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#161820] border border-white/10">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10 text-xs font-mono">
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#181818] border border-[#33302C]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#292724] text-xs font-mono">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-emerald-400" />
-                <span className="text-slate-400">ESTIMATED SLA TIMELINE:</span>
-                <span className="font-bold text-emerald-400">{currentSpec.timeline}</span>
+                <Clock className="w-4 h-4 text-[#FF9B36]" />
+                <span className="text-[#918A80]">ESTIMATED SLA TIMELINE:</span>
+                <span className="font-bold text-[#FF9B36]">{currentSpec.timeline}</span>
               </div>
-              <div className="flex items-center gap-1.5 text-[10px] text-slate-400 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
-                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="flex items-center gap-1.5 text-[10px] text-[#C5BDB2] bg-[#242424] px-2.5 py-1 rounded-full border border-[#33302C]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#28B879]" />
                 <span>{currentSpec.architectureTier}</span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono mb-4">
               <div>
-                <span className="text-[10px] uppercase text-slate-500 block mb-1">RECOMMENDED INFRASTRUCTURE</span>
-                <span className="text-slate-200 text-xs font-bold">{currentSpec.recommendedStack}</span>
+                <span className="text-[10px] uppercase text-[#918A80] block mb-1">RECOMMENDED INFRASTRUCTURE</span>
+                <span className="text-[#F8F6F2] text-xs font-bold">{currentSpec.recommendedStack}</span>
               </div>
               <div>
-                <span className="text-[10px] uppercase text-slate-500 block mb-1">INCLUDED DELIVERABLES</span>
+                <span className="text-[10px] uppercase text-[#918A80] block mb-1">INCLUDED DELIVERABLES</span>
                 <ul className="space-y-1">
                   {currentSpec.includedFeatures.map((feat, idx) => (
-                    <li key={idx} className="flex items-center gap-1.5 text-slate-300 text-[11px]">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
+                    <li key={idx} className="flex items-center gap-1.5 text-[#C5BDB2] text-[11px]">
+                      <CheckCircle2 className="w-3 h-3 text-[#28B879] shrink-0" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -366,8 +366,8 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
 
           {/* Step 3: Quick Dispatch Contact Strip */}
           {!isSubmitted ? (
-            <form onSubmit={handleSubmit} className="pt-4 border-t border-white/10 space-y-3">
-              <span className="text-xs font-mono uppercase text-slate-400 block font-bold">
+            <form onSubmit={handleSubmit} className="pt-4 border-t border-[#292724] space-y-3">
+              <span className="text-xs font-mono uppercase text-[#918A80] block font-bold">
                 03 • RECEIVE FORMAL ARCHITECTURE PROPOSAL &amp; PRICING
               </span>
 
@@ -380,7 +380,7 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
                   placeholder="Your Name *"
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  className="px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 text-xs font-mono focus:outline-none focus:border-emerald-400"
+                  className="px-4 py-3 rounded-xl bg-[#181818] border border-[#33302C] text-[#F8F6F2] placeholder-[#918A80] text-xs font-mono focus:outline-none focus:border-[#FF9B36]"
                 />
 
                 <input
@@ -391,7 +391,7 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
                   placeholder="Corporate Email *"
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
-                  className="px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 text-xs font-mono focus:outline-none focus:border-emerald-400"
+                  className="px-4 py-3 rounded-xl bg-[#181818] border border-[#33302C] text-[#F8F6F2] placeholder-[#918A80] text-xs font-mono focus:outline-none focus:border-[#FF9B36]"
                 />
 
                 <input
@@ -401,19 +401,19 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
                   placeholder="Phone / WhatsApp"
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
-                  className="px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-500 text-xs font-mono focus:outline-none focus:border-emerald-400"
+                  className="px-4 py-3 rounded-xl bg-[#181818] border border-[#33302C] text-[#F8F6F2] placeholder-[#918A80] text-xs font-mono focus:outline-none focus:border-[#FF9B36]"
                 />
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                <span className="text-[11px] text-slate-400 font-mono">
+                <span className="text-[11px] text-[#918A80] font-mono">
                   Guaranteed SLA: Response within &lt; 24 hours with complete project breakdown.
                 </span>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:-translate-y-0.5 flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#0B0B0B] font-extrabold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_0_20px_rgba(255,155,54,0.3)] hover:-translate-y-0.5 flex items-center justify-center gap-2"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Dispatching...' : 'Dispatch Architecture Spec'}</span>
@@ -421,12 +421,12 @@ export function SystemEstimateModal({ isOpen, onClose }: SystemEstimateModalProp
               </div>
             </form>
           ) : (
-            <div className="p-6 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-center space-y-2">
-              <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
-              <h4 className="text-base font-black text-white font-mono">
+            <div className="p-6 rounded-2xl bg-[#28B879]/10 border border-[#28B879]/35 text-center space-y-2">
+              <CheckCircle2 className="w-8 h-8 text-[#28B879] mx-auto" />
+              <h4 className="text-base font-black text-[#F8F6F2] font-mono">
                 Architecture Specification Dispatched Successfully
               </h4>
-              <p className="text-xs text-slate-300 font-mono max-w-lg mx-auto">
+              <p className="text-xs text-[#C5BDB2] font-mono max-w-lg mx-auto">
                 Thank you, {clientName || 'Partner'}. Our engineering leadership will review your configured specification ({projectType.toUpperCase()} - {scaleLevel.toUpperCase()}) and send the commercial breakdown directly to {clientEmail}.
               </p>
             </div>

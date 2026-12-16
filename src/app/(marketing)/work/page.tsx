@@ -21,11 +21,11 @@ export default function WorkPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#07080c] text-white pt-28 sm:pt-36 pb-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0B0B0B] text-[#F8F6F2] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
       <JsonLd data={getBreadcrumbJsonLd(breadcrumbs)} />
       {/* Ambient background glows */}
-      <div className="absolute top-20 left-1/4 w-96 sm:w-[600px] h-96 sm:h-[600px] bg-emerald-500/5 rounded-full blur-[180px] pointer-events-none" />
-      <div className="absolute bottom-20 right-10 w-96 sm:w-[600px] h-96 sm:h-[600px] bg-cyan-500/5 rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute top-20 left-1/4 w-96 sm:w-[600px] h-96 sm:h-[600px] bg-[#FF9B36]/5 rounded-full blur-[180px] pointer-events-none" />
+      <div className="absolute bottom-20 right-10 w-96 sm:w-[600px] h-96 sm:h-[600px] bg-[#D97719]/5 rounded-full blur-[180px] pointer-events-none" />
       
       {/* Precision Technical Mesh Overlay */}
       <div 
@@ -35,15 +35,15 @@ export default function WorkPage() {
       <div className="relative z-10 max-w-7xl mx-auto w-full">
         
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-8 sm:mb-10 font-mono text-xs text-slate-400 flex items-center gap-2">
-          <Link href="/" className="hover:text-emerald-400 transition-colors">HOME</Link>
+        <nav aria-label="Breadcrumb" className="mb-8 sm:mb-10 font-mono text-xs text-[#918A80] flex items-center gap-2">
+          <Link href="/" className="hover:text-[#FF9B36] transition-colors">HOME</Link>
           <span>/</span>
-          <span className="text-emerald-400 font-bold">SELECTED WORK</span>
+          <span className="text-[#FF9B36] font-bold">SELECTED WORK</span>
         </nav>
 
         {/* Hero Section Header */}
-        <div className="mb-14 sm:mb-16 pb-10 border-b border-white/10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-6">
+        <div className="mb-14 sm:mb-16 pb-10 border-b border-[#292724]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF9B36]/15 border border-[#FF9B36]/30 text-[#FF9B36] font-mono text-xs font-bold uppercase tracking-wider mb-6">
             <FolderGit2 className="w-3.5 h-3.5" />
             <span>ENTERPRISE CASE STUDY ARCHIVE • {WORK_PROJECTS.length.toString().padStart(2, '0')} VERIFIED DEPLOYMENTS</span>
           </div>
@@ -53,12 +53,12 @@ export default function WorkPage() {
             splitType="words"
             immediate={true}
             stagger={0.04}
-            className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.05] uppercase mb-6"
+            className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#F8F6F2] tracking-tight leading-[1.05] uppercase mb-6"
           >
             Selected Work. Engineered For Scale.
           </TextReveal>
 
-          <p className="text-base sm:text-xl text-slate-300 font-normal leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-xl text-[#C5BDB2] font-normal leading-relaxed max-w-3xl">
             A comprehensive index of mission-critical software systems, distributed enterprise architectures, and bespoke operational platforms engineered by OHO TECH.
           </p>
         </div>
@@ -67,22 +67,22 @@ export default function WorkPage() {
         <WorkFilterableGrid projects={WORK_PROJECTS} />
 
         {/* Architecture Consultation Strip (Flat Hairline Border) */}
-        <div className="bg-[#111216] border border-white/10 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="bg-[#111111] border border-[#33302C] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-center md:text-left">
-            <span className="font-mono text-xs text-emerald-400 font-bold uppercase tracking-wider block mb-2">
+            <span className="font-mono text-xs text-[#FF9B36] font-bold uppercase tracking-wider block mb-2">
               TECHNICAL CONSULTATION
             </span>
-            <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-3">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#F8F6F2] tracking-tight mb-3">
               Require a custom architectural assessment?
             </h3>
-            <p className="text-sm text-slate-300 font-normal max-w-xl">
+            <p className="text-sm text-[#C5BDB2] font-normal max-w-xl">
               Our technical leadership directly evaluates system requirements, scale constraints, and deployment topologies with zero obligation.
             </p>
           </div>
 
           <Link
             href="/contact"
-            className="w-full md:w-auto px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-xs font-bold uppercase tracking-wider transition-colors shrink-0 flex items-center justify-center gap-2"
+            className="w-full md:w-auto px-8 py-4 bg-[#FF9B36] hover:bg-[#F28A22] text-[#0B0B0B] font-mono text-xs font-bold uppercase tracking-wider transition-colors shrink-0 flex items-center justify-center gap-2"
           >
             <span>CONSULT LEADERSHIP</span>
             <ArrowRight className="w-4 h-4" />

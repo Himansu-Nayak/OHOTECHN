@@ -77,6 +77,9 @@ public class CashfreeGateway implements PaymentGateway {
     @Value("${app.frontend.url:${FRONTEND_URL:${APP_FRONTEND_URL:https://ohotechn.com}}}")
     private String frontendUrl;
 
+    @Value("${cashfree.return-url:${CASHFREE_RETURN_URL:}}")
+    private String explicitReturnUrl;
+
     @Value("${app.backend.url:${BACKEND_URL:https://api.ohotechn.com}}}")
     private String backendUrl;
 
@@ -136,6 +139,86 @@ public class CashfreeGateway implements PaymentGateway {
         } catch (Exception ignored) {
             return "";
         }
+    }
+
+    /**
+     * Resolve and strictly validate the canonical Cashfree return_url.
+     * Prevents comma-separated CORS origin strings (e.g. "https://ohotechn.com,https://www.ohotechn.com")
+     * from corrupting order_meta.return_url.
+     */
+    public String resolveCashfreeReturnUrl() {
+        String candidate;
+        if (explicitReturnUrl != null && !explicitReturnUrl.isBlank()) {
+            candidate = explicitReturnUrl.trim();
+            if (candidate.contains(",")) {
+                throw new BadRequestException("Invalid Cashfree return_url configuration: multiple comma-separated URLs are not allowed.");
+            }
+        } else {
+            String rawFrontend = (frontendUrl != null && !frontendUrl.isBlank()) ? frontendUrl.trim() : "https://ohotechn.com";
+            String chosenOrigin = null;
+            for (String part : rawFrontend.split(",")) {
+                String trimmed = part.trim().replaceAll("/+$", "");
+                if (trimmed.isEmpty()) continue;
+                if (chosenOrigin == null) {
+                    chosenOrigin = trimmed;
+                }
+                // Prefer canonical apex domain over www.ohotechn.com
+                if (trimmed.equalsIgnoreCase("https://ohotechn.com")) {
+                    chosenOrigin = "https://ohotechn.com";
+                    break;
+                }
+            }
+            if (chosenOrigin == null || chosenOrigin.isBlank()) {
+                chosenOrigin = "https://ohotechn.com";
+            }
+            if (chosenOrigin.equalsIgnoreCase("https://www.ohotechn.com") || chosenOrigin.equalsIgnoreCase("http://www.ohotechn.com")) {
+                chosenOrigin = "https://ohotechn.com";
+            }
+            candidate = chosenOrigin + "/my-products?order_id={order_id}";
+        }
+
+        validateReturnUrl(candidate);
+        return candidate;
+    }
+
+    private void validateReturnUrl(String url) {
+        if (url == null || url.isBlank()) {
+            throw new BadRequestException("Invalid Cashfree return_url: URL must not be empty.");
+        }
+        if (url.contains(",") || url.contains(" ")) {
+            throw new BadRequestException("Invalid Cashfree return_url: must be a single URL without commas or spaces.");
+        }
+        if (url.contains("%7Border_id%7D") || url.contains("%7BORDER_ID%7D")) {
+            throw new BadRequestException("Invalid Cashfree return_url: {order_id} placeholder must not be URL-encoded.");
+        }
+        if (!url.contains("{order_id}")) {
+            throw new BadRequestException("Invalid Cashfree return_url: missing required {order_id} placeholder.");
+        }
+        try {
+            java.net.URI parsed = java.net.URI.create(url.replace("{order_id}", "12345"));
+            String scheme = parsed.getScheme();
+            String host = parsed.getHost();
+            if (host == null || host.isBlank()) {
+                throw new BadRequestException("Invalid Cashfree return_url: missing valid host.");
+            }
+            if (isProduction() && !"https".equalsIgnoreCase(scheme)) {
+                throw new BadRequestException("Invalid Cashfree return_url: HTTPS is required in Production mode.");
+            }
+            if (!"https".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                throw new BadRequestException("Invalid Cashfree return_url: unsupported URI scheme.");
+            }
+        } catch (IllegalArgumentException e) {
+            throw new BadRequestException("Invalid Cashfree return_url format: " + e.getMessage());
+        }
+    }
+
+    public String resolveCashfreeNotifyUrl() {
+        String rawBackend = (backendUrl != null && !backendUrl.isBlank()) ? backendUrl.trim() : "https://api.ohotechn.com";
+        String first = rawBackend.split(",")[0].trim().replaceAll("/+$", "");
+        if (first.isEmpty()) {
+            first = "https://api.ohotechn.com";
+        }
+        return first + "/api/webhooks/cashfree";
     }
 
     @Override
@@ -730,10 +813,8 @@ public class CashfreeGateway implements PaymentGateway {
             req.put("customer_details", cust);
 
             JSONObject meta = new JSONObject();
-            String cleanFrontend = (frontendUrl != null && !frontendUrl.isBlank()) ? frontendUrl.trim() : "https://ohotechn.com";
-            String cleanBackend = (backendUrl != null && !backendUrl.isBlank()) ? backendUrl.trim() : "https://api.ohotechn.com";
-            meta.put("return_url", cleanFrontend + "/my-products?order_id={order_id}");
-            meta.put("notify_url", cleanBackend + "/api/webhooks/cashfree");
+            meta.put("return_url", resolveCashfreeReturnUrl());
+            meta.put("notify_url", resolveCashfreeNotifyUrl());
             req.put("order_meta", meta);
 
             HttpEntity<String> entity = new HttpEntity<>(req.toString(), headers);

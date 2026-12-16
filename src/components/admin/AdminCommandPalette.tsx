@@ -146,7 +146,7 @@ export function AdminCommandPalette({
       id: 'nav-customers',
       category: 'NAVIGATION',
       title: 'Customer Directory',
-      subtitle: 'Registered accounts, authentication & 360° profiles',
+      subtitle: 'Registered accounts, authentication & 360Â° profiles',
       icon: Users,
       iconColor: 'text-blue-600',
       onSelect: () => { onSelectTab('customers'); onClose(); }
@@ -313,7 +313,7 @@ export function AdminCommandPalette({
       id: `cust-${c.id}`,
       category: 'CUSTOMERS',
       title: c.name || `User #${c.id}`,
-      subtitle: `${c.email || 'No email'} · Role: ${c.role || 'CUSTOMER'}`,
+      subtitle: `${c.email || 'No email'} Â· Role: ${c.role || 'CUSTOMER'}`,
       icon: User,
       iconColor: 'text-blue-600',
       badge: 'Account',
@@ -327,8 +327,8 @@ export function AdminCommandPalette({
     const dynamicOrderItems: CommandItem[] = orderResults.map(o => ({
       id: `ord-${o.id}`,
       category: 'ORDERS',
-      title: `Order #${o.id} — ₹${o.totalAmount || 0}`,
-      subtitle: `Status: ${o.status || 'PENDING'} · ${o.user?.name || o.user?.email || 'Guest'}`,
+      title: `Order #${o.id} â€” â‚¹${o.totalAmount || 0}`,
+      subtitle: `Status: ${o.status || 'PENDING'} Â· ${o.user?.name || o.user?.email || 'Guest'}`,
       icon: ShoppingCart,
       iconColor: 'text-amber-600',
       badge: o.status || 'ORDER',
@@ -396,11 +396,11 @@ export function AdminCommandPalette({
       }}
     >
       <div 
-        className="w-full max-w-2xl bg-[#111216] text-white backdrop-blur-md rounded-[24px] border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[75vh] animate-in zoom-in-95 duration-200"
+        className="w-full max-w-2xl bg-[#181818] text-white backdrop-blur-md rounded-[24px] border border-[#33302C] shadow-2xl overflow-hidden flex flex-col max-h-[75vh] animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Search Input Bar */}
-        <div className="relative flex items-center px-5 py-4 border-b border-white/10 bg-[#161820]/60">
+        <div className="relative flex items-center px-5 py-4 border-b border-[#33302C] bg-[#111111]/60">
           <Search className="w-5 h-5 text-slate-500 mr-3 flex-shrink-0" />
           <input
             ref={inputRef}
@@ -421,7 +421,7 @@ export function AdminCommandPalette({
               <X className="w-4 h-4" />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-semibold text-slate-400 bg-white/5 border border-white/10 rounded-md shadow-xs">
+          <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-semibold text-slate-400 bg-white/5 border border-[#33302C] rounded-md shadow-xs">
             ESC
           </kbd>
         </div>
@@ -498,20 +498,20 @@ export function AdminCommandPalette({
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-5 py-2.5 bg-[#161820]/60 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="px-5 py-2.5 bg-[#111111]/60 border-t border-[#33302C] flex items-center justify-between text-[11px] text-slate-400">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] font-mono text-slate-300">↑</kbd>
-              <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] font-mono text-slate-300">↓</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white/5 border border-[#33302C] rounded text-[9px] font-mono text-slate-300">â†‘</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white/5 border border-[#33302C] rounded text-[9px] font-mono text-slate-300">â†“</kbd>
               <span>to navigate</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded text-[9px] font-mono text-slate-300">↵</kbd>
+              <kbd className="px-1.5 py-0.5 bg-white/5 border border-[#33302C] rounded text-[9px] font-mono text-slate-300">â†µ</kbd>
               <span>to select</span>
             </span>
           </div>
           <span className="font-medium text-slate-500 font-mono text-[10px]">
-            OHO Command · V15
+            OHO Command Â· V15
           </span>
         </div>
       </div>

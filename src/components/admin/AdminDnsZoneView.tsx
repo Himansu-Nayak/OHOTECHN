@@ -86,7 +86,7 @@ export function AdminDnsZoneView() {
   return (
     <div className="space-y-6 animate-in fade-in duration-300 font-mono">
       {/* Header Bar */}
-      <div className="p-5 rounded-2xl bg-[#141416] border border-white/10 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-[#141416] border border-[#33302C] shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/30">
@@ -119,7 +119,7 @@ export function AdminDnsZoneView() {
         {/* Under Attack Mode */}
         <div className={cn(
           "p-4 rounded-2xl border transition-all flex items-center justify-between",
-          underAttackMode ? "bg-red-950/40 border-red-500/50" : "bg-[#141416] border-white/10"
+          underAttackMode ? "bg-red-950/40 border-red-500/50" : "bg-[#141416] border-[#33302C]"
         )}>
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
@@ -143,7 +143,7 @@ export function AdminDnsZoneView() {
         </div>
 
         {/* Development Mode */}
-        <div className="p-4 rounded-2xl bg-[#141416] border border-white/10 flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-[#141416] border border-[#33302C] flex items-center justify-between">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
               <Zap className={cn("w-4 h-4", devMode ? "text-amber-400" : "text-slate-400")} />
@@ -169,7 +169,7 @@ export function AdminDnsZoneView() {
         </div>
 
         {/* Strict SSL/TLS */}
-        <div className="p-4 rounded-2xl bg-[#141416] border border-white/10 flex items-center justify-between">
+        <div className="p-4 rounded-2xl bg-[#141416] border border-[#33302C] flex items-center justify-between">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
               <Lock className="w-4 h-4 text-emerald-400" />
@@ -184,8 +184,8 @@ export function AdminDnsZoneView() {
       </div>
 
       {/* DNS Records Table */}
-      <div className="bg-[#141416] border border-white/10 rounded-2xl overflow-hidden shadow-xl">
-        <div className="p-4 border-b border-white/10 flex items-center justify-between">
+      <div className="bg-[#141416] border border-[#33302C] rounded-2xl overflow-hidden shadow-xl">
+        <div className="p-4 border-b border-[#33302C] flex items-center justify-between">
           <span className="text-xs font-bold uppercase text-slate-300 flex items-center gap-2">
             <Globe className="w-4 h-4 text-orange-400" /> Cloudflare Edge DNS Records ({records.length})
           </span>
@@ -194,7 +194,7 @@ export function AdminDnsZoneView() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#19191d] text-slate-300 uppercase tracking-wider border-b border-white/10">
+            <thead className="bg-[#19191d] text-slate-300 uppercase tracking-wider border-b border-[#33302C]">
               <tr>
                 <th className="p-3.5">Type</th>
                 <th className="p-3.5">Name / Subdomain</th>
@@ -204,7 +204,7 @@ export function AdminDnsZoneView() {
                 <th className="p-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 text-slate-300">
+            <tbody className="divide-y divide-[#292724] text-slate-300">
               {records.map((rec) => (
                 <tr key={rec.id} className="hover:bg-white/5 transition-colors">
                   <td className="p-3.5">
@@ -222,7 +222,7 @@ export function AdminDnsZoneView() {
                         "px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1.5 transition-all cursor-pointer",
                         rec.proxied
                           ? "bg-orange-500/20 text-orange-300 border border-orange-500/30"
-                          : "bg-white/5 text-slate-400 border border-white/10"
+                          : "bg-white/5 text-slate-400 border border-[#33302C]"
                       )}
                     >
                       <span className={cn("w-1.5 h-1.5 rounded-full", rec.proxied ? "bg-orange-400" : "bg-slate-400")} />

@@ -147,8 +147,8 @@ export default function OrdersPage() {
 
   if (!user) {
     return (
-      <div className="bg-[#08090b] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
-        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
+      <div className="bg-[#0B0B0B] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
+        <div className="max-w-md mx-auto bg-[#181818] border border-[#33302C] rounded-[28px] sm:rounded-[32px] p-5 sm:p-8 text-center shadow-2xl">
           <Package className="w-12 h-12 text-sky-400 mx-auto mb-4" />
           <h1 className="text-2xl font-black text-white mb-2">Login Required</h1>
           <p className="text-xs text-slate-400 mb-6">Please sign in to access your order history.</p>
@@ -164,7 +164,7 @@ export default function OrdersPage() {
   }
 
   return (
-    <div className="bg-[#08090b] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
+    <div className="bg-[#0B0B0B] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
       <main className="max-w-5xl w-full mx-auto" id="orders-main">
         
         {/* Header */}
@@ -187,7 +187,7 @@ export default function OrdersPage() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2, 3].map((idx) => (
-              <div key={idx} className="bg-[#111216] border border-white/10 rounded-[32px] p-6 animate-pulse space-y-3">
+              <div key={idx} className="bg-[#181818] border border-[#33302C] rounded-[32px] p-6 animate-pulse space-y-3">
                 <div className="h-6 bg-white/5 rounded-lg w-1/4" />
                 <div className="h-4 bg-white/5 rounded-lg w-1/2" />
                 <div className="h-16 bg-white/5 rounded-2xl" />
@@ -195,7 +195,7 @@ export default function OrdersPage() {
             ))}
           </div>
         ) : orders.length === 0 ? (
-          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-12 text-center my-6 shadow-2xl">
+          <div className="bg-[#181818] border border-[#33302C] rounded-[32px] p-12 text-center my-6 shadow-2xl">
             <Package className="w-12 h-12 text-slate-600 mx-auto mb-4" />
             <h2 className="text-xl font-extrabold text-white mb-2">No Orders Placed Yet</h2>
             <p className="text-xs text-slate-400 max-w-md mx-auto mb-6">
@@ -227,10 +227,10 @@ export default function OrdersPage() {
               return (
                 <div
                   key={order.id}
-                  className="bg-[#111216] border border-white/10 rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 lg:p-8 shadow-2xl hover:border-white/20 transition-all space-y-4"
+                  className="bg-[#181818] border border-[#33302C] rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 lg:p-8 shadow-2xl hover:border-white/20 transition-all space-y-4"
                 >
                   {/* Order Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#33302C] gap-3">
                     <div>
                       <div className="flex items-center gap-3">
                         <span className="text-base font-black text-white">
@@ -252,7 +252,7 @@ export default function OrdersPage() {
                       <button
                         onClick={() => handleDownloadInvoice(order.id)}
                         disabled={downloadingId === order.id}
-                        className="min-h-[44px] py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/10 font-mono font-bold text-xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0 shadow-2xs hover:-translate-y-0.5"
+                        className="min-h-[44px] py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-[#33302C] font-mono font-bold text-xs transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0 shadow-2xs hover:-translate-y-0.5"
                         title="Download Official GST Tax Invoice PDF"
                       >
                         <Download className={cn("w-4 h-4", downloadingId === order.id && "animate-bounce text-emerald-400")} />
@@ -268,7 +268,7 @@ export default function OrdersPage() {
                       {order.items?.map((item) => (
                         <div
                           key={item.id}
-                          className="bg-[#161820] border border-white/10 rounded-2xl p-3.5 text-xs flex justify-between items-center gap-2"
+                          className="bg-[#111111] border border-[#33302C] rounded-2xl p-3.5 text-xs flex justify-between items-center gap-2"
                         >
                           <div className="min-w-0 flex-1">
                             <div className="font-bold text-white truncate">{item.product?.name || `Product #${item.id}`}</div>
@@ -283,7 +283,7 @@ export default function OrdersPage() {
                   </div>
 
                   {/* Delivery & Actions Footer */}
-                  <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                  <div className="pt-4 border-t border-[#33302C] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                     <div className="space-y-1">
                       <div className="text-slate-300 font-medium">
                         <span className="font-bold text-white">Shipping Address:</span> {order.shippingAddress} (Phone: {order.contactPhone})
@@ -322,7 +322,7 @@ export default function OrdersPage() {
         {/* UPI QR & UTR Payment Modal */}
         {payModalOrder && (
           <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-[#111216] border border-white/10 rounded-[28px] max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+            <div className="bg-[#181818] border border-[#33302C] rounded-[28px] max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
               <button
                 onClick={() => setPayModalOrder(null)}
                 className="absolute top-5 right-5 p-2 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
@@ -331,13 +331,13 @@ export default function OrdersPage() {
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-3 mb-5 pb-4 border-b border-white/10">
+              <div className="flex items-center gap-3 mb-5 pb-4 border-b border-[#33302C]">
                 <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-black border border-emerald-500/20">
                   <QrCode className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-black text-white text-lg">Complete UPI Payment</h3>
-                  <p className="text-xs text-slate-400">Order #{payModalOrder.id} • Payable: ₹{payModalOrder.totalAmount}</p>
+                  <p className="text-xs text-slate-400">Order #{payModalOrder.id} â€¢ Payable: â‚¹{payModalOrder.totalAmount}</p>
                 </div>
               </div>
 
@@ -349,7 +349,7 @@ export default function OrdersPage() {
               ) : upiData ? (
                 <div className="space-y-5">
                   {/* QR Code and Bank Details */}
-                  <div className="flex flex-col items-center text-center p-4 bg-[#161820] border border-white/10 rounded-2xl">
+                  <div className="flex flex-col items-center text-center p-4 bg-[#111111] border border-[#33302C] rounded-2xl">
                     {qrCodeUrl ? (
                       <div className="bg-white p-3 rounded-2xl border-2 border-white/20 shadow-inner mb-3">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -376,7 +376,7 @@ export default function OrdersPage() {
 
                   {/* Merchant & Account Info */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-                    <div className="p-3 bg-[#161820] rounded-xl border border-white/10">
+                    <div className="p-3 bg-[#111111] rounded-xl border border-[#33302C]">
                       <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-1 flex items-center gap-1">
                         <Building2 className="w-3 h-3 text-slate-400" />
                         Merchant Name
@@ -384,7 +384,7 @@ export default function OrdersPage() {
                       <div className="font-bold text-white truncate">{upiData.merchantName}</div>
                     </div>
 
-                    <div className="p-3 bg-[#161820] rounded-xl border border-white/10">
+                    <div className="p-3 bg-[#111111] rounded-xl border border-[#33302C]">
                       <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-1 flex items-center justify-between">
                         <span>UPI ID / VPA</span>
                         <button
@@ -401,7 +401,7 @@ export default function OrdersPage() {
                   </div>
 
                   {/* UTR Submission Form */}
-                  <form onSubmit={handleSubmitUtr} className="space-y-3 pt-2 border-t border-white/10">
+                  <form onSubmit={handleSubmitUtr} className="space-y-3 pt-2 border-t border-[#33302C]">
                     <div>
                       <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                         12-Digit UTR / Transaction Reference <span className="text-rose-400">*</span>
@@ -411,7 +411,7 @@ export default function OrdersPage() {
                         value={utrInput}
                         onChange={(e) => setUtrInput(e.target.value.trim())}
                         placeholder="e.g. 423589123456"
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#161820] border border-white/10 text-xs font-mono font-bold text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors uppercase tracking-wider"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#111111] border border-[#33302C] text-xs font-mono font-bold text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors uppercase tracking-wider"
                         required
                       />
                     </div>
@@ -425,7 +425,7 @@ export default function OrdersPage() {
                         value={payerUpiInput}
                         onChange={(e) => setPayerUpiInput(e.target.value)}
                         placeholder="e.g. yourname@okhdfcbank"
-                        className="w-full px-4 py-2.5 rounded-xl bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#111111] border border-[#33302C] text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
                       />
                     </div>
 
@@ -433,7 +433,7 @@ export default function OrdersPage() {
                       <button
                         type="button"
                         onClick={() => setPayModalOrder(null)}
-                        className="flex-1 py-3 px-4 rounded-xl border border-white/10 hover:bg-white/5 text-slate-300 font-bold text-xs uppercase tracking-wider transition-colors"
+                        className="flex-1 py-3 px-4 rounded-xl border border-[#33302C] hover:bg-white/5 text-slate-300 font-bold text-xs uppercase tracking-wider transition-colors"
                       >
                         Cancel
                       </button>

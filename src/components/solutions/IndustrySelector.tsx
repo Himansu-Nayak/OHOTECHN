@@ -35,12 +35,12 @@ export function IndustrySelector({
               className={cn(
                 "px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 whitespace-nowrap snap-start shrink-0 flex items-center gap-2 border",
                 isActive
-                  ? "bg-[#0d0d0e] text-white border-black shadow-md"
-                  : "bg-white text-slate-600 border-slate-200/80 hover:border-slate-400 hover:text-black hover:bg-slate-50"
+                  ? "bg-[#FF9B36] text-[#0B0B0B] border-[#FF9B36] shadow-md"
+                  : "bg-[#181818] text-[#C5BDB2] border-[#33302C] hover:border-[#FF9B36]/40 hover:text-[#F8F6F2] hover:bg-[#242424]"
               )}
             >
               {isActive && (
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0B0B0B] animate-pulse" />
               )}
               <span>{ind.name}</span>
             </button>
@@ -55,8 +55,8 @@ export function IndustrySelector({
               className={cn(
                 "px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 whitespace-nowrap flex items-center gap-2 border",
                 dropdownPills.some((i) => i.slug === selectedIndustry.slug)
-                  ? "bg-[#0d0d0e] text-white border-black shadow-md"
-                  : "bg-white text-slate-600 border-slate-200/80 hover:border-slate-400 hover:text-black hover:bg-slate-50"
+                  ? "bg-[#FF9B36] text-[#0B0B0B] border-[#FF9B36] shadow-md"
+                  : "bg-[#181818] text-[#C5BDB2] border-[#33302C] hover:border-[#FF9B36]/40 hover:text-[#F8F6F2] hover:bg-[#242424]"
               )}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -75,7 +75,7 @@ export function IndustrySelector({
 
             {/* Dropdown Menu */}
             {showAllDropdown && (
-              <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl z-30 p-2 space-y-1 animate-in fade-in slide-in-from-top-2">
+              <div className="absolute right-0 top-full mt-2 w-56 bg-[#111111] border border-[#33302C] rounded-2xl shadow-xl z-30 p-2 space-y-1 animate-in fade-in slide-in-from-top-2">
                 {dropdownPills.map((ind) => (
                   <button
                     key={ind.slug}
@@ -86,12 +86,12 @@ export function IndustrySelector({
                     className={cn(
                       "w-full text-left px-4 py-2 rounded-xl text-xs font-medium transition-colors flex items-center justify-between",
                       selectedIndustry.slug === ind.slug
-                        ? "bg-[#0d0d0e] text-white font-bold"
-                        : "text-slate-700 hover:bg-slate-100"
+                        ? "bg-[#FF9B36] text-[#0B0B0B] font-bold"
+                        : "text-[#C5BDB2] hover:bg-[#181818] hover:text-[#F8F6F2]"
                     )}
                   >
                     <span>{ind.name}</span>
-                    <span className="text-[10px] font-mono text-slate-400">
+                    <span className={cn("text-[10px] font-mono", selectedIndustry.slug === ind.slug ? "text-[#0B0B0B]/80" : "text-[#918A80]")}>
                       {ind.products.length} prods
                     </span>
                   </button>

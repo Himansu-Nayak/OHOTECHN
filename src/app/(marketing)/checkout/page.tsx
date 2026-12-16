@@ -40,6 +40,7 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = React.useState<'CASHFREE'>('CASHFREE');
 
   const [isLoading, setIsLoading] = React.useState(false);
+  const isSubmittingRef = React.useRef(false);
   const [errorMsg, setErrorMsg] = React.useState('');
 
   // Dynamic Payment Configuration from Backend
@@ -195,21 +196,26 @@ export default function CheckoutPage() {
 
   const handleCreateOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isLoading) return;
+    if (isLoading || isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
     if (!shippingAddress.trim()) {
       setErrorMsg('Deployment / Shipping address is required');
+      isSubmittingRef.current = false;
       return;
     }
     if (!contactPhone.trim()) {
       setErrorMsg('Contact phone number is required');
+      isSubmittingRef.current = false;
       return;
     }
     if (!cart?.items?.length) {
       setErrorMsg('Your cart is empty. Add products before checking out.');
+      isSubmittingRef.current = false;
       return;
     }
     if (!totalAmount || totalAmount <= 0) {
       setErrorMsg('Invalid order total amount. Please review your cart.');
+      isSubmittingRef.current = false;
       return;
     }
 
@@ -235,6 +241,8 @@ export default function CheckoutPage() {
       setErrorMsg(err.message || 'An error occurred while creating your order.');
       showToast(err.message || 'Failed to place order', 'error');
       setIsLoading(false);
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 
@@ -300,12 +308,12 @@ export default function CheckoutPage() {
 
   if (!user) {
     return (
-      <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-4 selection:bg-[#10b981] selection:text-[#08090b]">
-        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-[32px] p-8 text-center shadow-2xl">
-          <Lock className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
-          <h1 className="text-2xl font-black text-white mb-2">Login Required</h1>
-          <p className="text-xs text-slate-400 mb-6">Please log in to complete your checkout process.</p>
-          <Link href="/login" className="px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#08090b] text-xs font-bold uppercase tracking-wider inline-block transition-colors">
+      <div className="bg-[#0B0B0B] text-[#F8F6F2] min-h-screen pb-16 pt-28 sm:pt-36 px-4 selection:bg-[#FF9B36] selection:text-[#111111]">
+        <div className="max-w-md mx-auto bg-[#181818] border border-[#33302C] rounded-[32px] p-8 text-center shadow-2xl">
+          <Lock className="w-12 h-12 text-[#FF9B36] mx-auto mb-4" />
+          <h1 className="text-2xl font-black text-[#F8F6F2] mb-2">Login Required</h1>
+          <p className="text-xs text-[#918A80] mb-6">Please log in to complete your checkout process.</p>
+          <Link href="/login" className="px-6 py-3 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#111111] text-xs font-bold uppercase tracking-wider inline-block transition-colors">
             Go to Login
           </Link>
         </div>
@@ -316,7 +324,7 @@ export default function CheckoutPage() {
   // Success Confirmation Screen
   if (isSuccessSubmitted) {
     return (
-      <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-4 selection:bg-[#10b981] selection:text-[#08090b]">
+      <div className="bg-[#0B0B0B] text-[#F8F6F2] min-h-screen pb-16 pt-28 sm:pt-36 px-4 selection:bg-[#FF9B36] selection:text-[#111111]">
         <PaymentStatusFeedback
           status="SUCCESS"
           orderId={successOrderId}
@@ -329,29 +337,29 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
+    <div className="bg-[#0B0B0B] text-[#F8F6F2] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#FF9B36] selection:text-[#111111]">
       <main className="max-w-5xl w-full mx-auto" id="checkout-main">
         
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#F8F6F2]">
               Checkout &amp; Payment
             </h1>
-            <p className="text-xs font-medium text-slate-400 mt-1">
-              Direct UPI QR / Bank Transfer, UPIHost, or Online Payment Gateway (Cashfree &amp; Razorpay).
+            <p className="text-xs font-medium text-[#918A80] mt-1">
+              Direct UPI QR / Bank Transfer, UPIHost, or Online Payment Gateway (Cashfree).
             </p>
           </div>
 
-          <Link href="/cart" className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300 font-mono transition-colors">
+          <Link href="/cart" className="flex items-center gap-1.5 text-xs font-bold text-[#FF9B36] hover:text-[#F3D0A1] font-mono transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to Cart
           </Link>
         </div>
 
         {errorMsg && (
-          <div className="mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-medium flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+          <div className="mb-6 p-4 rounded-2xl bg-[#EF5B5B]/10 border border-[#EF5B5B]/25 text-[#EF5B5B] text-xs font-medium flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#EF5B5B]" />
             <span>{errorMsg}</span>
           </div>
         )}
@@ -537,31 +545,31 @@ export default function CheckoutPage() {
               </div>
             ) : (
               /* Step 1: Customer Contact + Payment Method Selection Form */
-              <div className="bg-[#111216] border border-white/10 rounded-[28px] sm:rounded-[32px] p-4 sm:p-8 shadow-2xl text-white">
+              <div className="bg-[#181818] border border-[#33302C] rounded-[28px] sm:rounded-[32px] p-4 sm:p-8 shadow-2xl text-[#F8F6F2]">
                 
                 {/* Demo Basis Pre-fill Notice Banner */}
-                <div className="mb-6 p-4 bg-[#161820] border border-white/10 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-                  <div className="flex items-center gap-2 text-slate-300 font-medium">
-                    <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+                <div className="mb-6 p-4 bg-[#111111] border border-[#33302C] rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2 text-[#C5BDB2] font-medium">
+                    <Sparkles className="w-4 h-4 text-[#FF9B36] shrink-0" />
                     <span>Demo Basis: Test contact and shipping details are pre-loaded for instant testing.</span>
                   </div>
                   <button
                     type="button"
                     onClick={fillDemoDetails}
-                    className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-bold text-[11px] uppercase tracking-wider transition-colors shrink-0 shadow-2xs cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#FF9B36] hover:bg-[#F28A22] text-[#111111] font-bold text-[11px] uppercase tracking-wider transition-colors shrink-0 shadow-2xs cursor-pointer"
                   >
                     Reset Demo Details
                   </button>
                 </div>
 
-                <h2 className="text-lg font-black text-white mb-6 pb-4 border-b border-white/10 flex items-center gap-2">
-                  <CreditCard className="w-5 h-5 text-emerald-400" />
+                <h2 className="text-lg font-black text-[#F8F6F2] mb-6 pb-4 border-b border-[#33302C] flex items-center gap-2">
+                  <CreditCard className="w-5 h-5 text-[#FF9B36]" />
                   Shipping &amp; Customer Contact
                 </h2>
 
                 <form onSubmit={handleCreateOrder} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-mono font-bold text-[#C5BDB2] uppercase tracking-wider mb-2">
                       Customer Name
                     </label>
                     <input
@@ -569,12 +577,12 @@ export default function CheckoutPage() {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Enter customer name"
-                      className="w-full px-4 py-3 rounded-2xl bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#0B0B0B] border border-[#33302C] text-xs font-medium text-[#F8F6F2] placeholder:text-[#68635D] focus:outline-none focus:border-[#FF9B36] transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-mono font-bold text-[#C5BDB2] uppercase tracking-wider mb-2">
                       Email Address
                     </label>
                     <input
@@ -582,42 +590,42 @@ export default function CheckoutPage() {
                       value={customerEmail}
                       onChange={(e) => setCustomerEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="w-full px-4 py-3 rounded-2xl bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#0B0B0B] border border-[#33302C] text-xs font-medium text-[#F8F6F2] placeholder:text-[#68635D] focus:outline-none focus:border-[#FF9B36] transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-2">
-                      Contact Phone Number <span className="text-rose-400">*</span>
+                    <label className="block text-xs font-mono font-bold text-[#C5BDB2] uppercase tracking-wider mb-2">
+                      Contact Phone Number <span className="text-[#EF5B5B]">*</span>
                     </label>
                     <input
                       type="tel"
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="w-full px-4 py-3 rounded-2xl bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#0B0B0B] border border-[#33302C] text-xs font-medium text-[#F8F6F2] placeholder:text-[#68635D] focus:outline-none focus:border-[#FF9B36] transition-colors"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-2">
-                      Shipping / Deployment Address <span className="text-rose-400">*</span>
+                    <label className="block text-xs font-mono font-bold text-[#C5BDB2] uppercase tracking-wider mb-2">
+                      Shipping / Deployment Address <span className="text-[#EF5B5B]">*</span>
                     </label>
                     <textarea
                       rows={3}
                       value={shippingAddress}
                       onChange={(e) => setShippingAddress(e.target.value)}
                       placeholder="Enter full office/delivery address with Pincode..."
-                      className="w-full px-4 py-3 rounded-2xl bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors resize-none"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#0B0B0B] border border-[#33302C] text-xs font-medium text-[#F8F6F2] placeholder:text-[#68635D] focus:outline-none focus:border-[#FF9B36] transition-colors resize-none"
                       required
                     />
                   </div>
 
                   {/* Payment Method Selector */}
-                  <div className="pt-4 border-t border-white/10">
-                    <label className="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-3">
-                      Select Payment Method (INR ₹) <span className="text-rose-400">*</span>
+                  <div className="pt-4 border-t border-[#33302C]">
+                    <label className="block text-xs font-mono font-bold text-[#C5BDB2] uppercase tracking-wider mb-3">
+                      Select Payment Method (INR ₹) <span className="text-[#EF5B5B]">*</span>
                     </label>
 
                     <div className="grid grid-cols-1 gap-3">
@@ -625,11 +633,11 @@ export default function CheckoutPage() {
                       <button
                         type="button"
                         onClick={() => setPaymentMethod('CASHFREE')}
-                        className="p-4 rounded-2xl border text-left transition-all cursor-pointer border-emerald-500 bg-emerald-500/10 shadow-sm ring-1 ring-emerald-500/30 text-white"
+                        className="p-4 rounded-2xl border text-left transition-all cursor-pointer border-[#FF9B36] bg-[#FF9B36]/10 shadow-sm ring-1 ring-[#FF9B36]/30 text-[#F8F6F2]"
                       >
-                        <ShieldCheck className="w-5 h-5 mb-2 text-emerald-400" />
-                        <div className="text-xs font-bold text-white">Cashfree PG (₹ INR)</div>
-                        <div className="text-[10px] text-slate-400 mt-0.5 leading-snug">
+                        <ShieldCheck className="w-5 h-5 mb-2 text-[#FF9B36]" />
+                        <div className="text-xs font-bold text-[#F8F6F2]">Cashfree PG (₹ INR)</div>
+                        <div className="text-[10px] text-[#C5BDB2] mt-0.5 leading-snug">
                           UPI, Cards, NetBanking, Wallets
                         </div>
                       </button>
@@ -639,7 +647,7 @@ export default function CheckoutPage() {
                   <button
                     type="submit"
                     disabled={isLoading || !cart?.items?.length || totalAmount <= 0}
-                    className="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-black text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 mt-6 cursor-pointer"
+                    className="w-full py-4 px-6 rounded-2xl bg-[#FF9B36] hover:bg-[#F28A22] text-[#111111] font-black text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-50 mt-6 cursor-pointer"
                   >
                     {isLoading ? (
                       <>

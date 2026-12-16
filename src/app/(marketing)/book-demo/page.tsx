@@ -82,48 +82,48 @@ export default function BookDemoPage() {
     }
   };
 
-  const inputClass = 'w-full px-4 py-3 rounded-2xl bg-[#161820] border border-white/10 text-xs font-medium text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500 transition-colors';
-  const labelClass = 'block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-2';
+  const inputClass = 'w-full px-4 py-3 rounded-2xl bg-[#0B0B0B] border border-[#33302C] text-xs font-medium text-[#F8F6F2] placeholder:text-[#68635D] focus:outline-none focus:border-[#FF9B36] transition-colors';
+  const labelClass = 'block text-xs font-mono font-bold text-[#C5BDB2] uppercase tracking-wider mb-2';
 
   return (
-    <div className="bg-[#08090b] text-[#f8fafc] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#10b981] selection:text-[#08090b]">
+    <div className="bg-[#0B0B0B] text-[#F8F6F2] min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8 selection:bg-[#FF9B36] selection:text-[#111111]">
       <main className="max-w-[1536px] w-full mx-auto" id="book-demo-main">
         
-        <section className="bg-[#111216] border border-white/10 rounded-[32px] sm:rounded-[44px] p-8 sm:p-14 lg:p-20 shadow-2xl" id="demo-section">
+        <section className="bg-[#181818] border border-[#33302C] rounded-[32px] sm:rounded-[44px] p-8 sm:p-14 lg:p-20 shadow-2xl" id="demo-section">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             
             {/* Form Column */}
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-4">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FF9B36]/10 border border-[#FF9B36]/25 text-[#FF9B36] font-mono text-xs font-bold uppercase tracking-wider mb-4">
+                <Sparkles className="w-3.5 h-3.5 text-[#FF9B36]" />
                 INTERACTIVE DEMO SESSION
               </div>
               
-              <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-4 leading-[1.08]">
+              <h1 className="text-3xl sm:text-5xl font-black text-[#F8F6F2] tracking-tight mb-4 leading-[1.08]">
                 Book a Live Product Demo.
               </h1>
               
-              <p className="text-sm sm:text-base text-slate-300 mb-6 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#C5BDB2] mb-6 leading-relaxed">
                 Schedule a live walkthrough of our software platforms with a technical specialist, or test drive our 28 live product environments right away.
               </p>
 
               {/* 28 Live Demos Fast Banner */}
-              <div className="mb-8 p-6 rounded-3xl bg-[#161820] text-white border border-white/10 shadow-lg relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="mb-8 p-6 rounded-3xl bg-[#111111] text-[#F8F6F2] border border-[#33302C] shadow-lg relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest block mb-1">
+                  <span className="text-[10px] font-mono font-bold text-[#FF9B36] uppercase tracking-widest block mb-1">
                     INSTANT ACCESS (NO WAITING)
                   </span>
-                  <h4 className="text-base font-extrabold text-white tracking-tight">
+                  <h4 className="text-base font-extrabold text-[#F8F6F2] tracking-tight">
                     Want to test our 28 Live Software Products now?
                   </h4>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-[#918A80] mt-1">
                     Verified staging environments and interactive sandbox modules.
                   </p>
                 </div>
                 <Link
                   href="/products"
-                  className="w-full sm:w-auto px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-extrabold text-xs uppercase tracking-wider transition-all shadow-md shrink-0 text-center inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 py-3 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#111111] font-extrabold text-xs uppercase tracking-wider transition-all shadow-md shrink-0 text-center inline-flex items-center justify-center gap-2"
                 >
                   <span>Explore 28 Live Demos</span>
                   <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -131,13 +131,13 @@ export default function BookDemoPage() {
               </div>
 
               {submitStatus === 'success' && (
-                <div className="mb-8 p-4 rounded-2xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-xs font-mono font-bold">
+                <div className="mb-8 p-4 rounded-2xl bg-[#28B879]/10 text-[#28B879] border border-[#28B879]/25 text-xs font-mono font-bold">
                   Demo request received! Our technical team will confirm your meeting schedule shortly.
                 </div>
               )}
 
               {submitStatus === 'error' && (
-                <div className="mb-8 p-4 rounded-2xl bg-rose-500/10 text-rose-300 border border-rose-500/20 text-xs font-mono font-bold">
+                <div className="mb-8 p-4 rounded-2xl bg-[#EF5B5B]/10 text-[#EF5B5B] border border-[#EF5B5B]/25 text-xs font-mono font-bold">
                   Something went wrong. Please try again or contact us directly.
                 </div>
               )}
@@ -171,7 +171,7 @@ export default function BookDemoPage() {
                     <select name="industry" id="demo-industry" value={formData.industry} onChange={handleChange} className={inputClass} required>
                       <option value="" disabled>Select sector</option>
                       {industriesList.map(ind => (
-                        <option key={ind} value={ind} className="bg-[#161820] text-white">{ind}</option>
+                        <option key={ind} value={ind} className="bg-[#181818] text-[#F8F6F2]">{ind}</option>
                       ))}
                     </select>
                   </div>
@@ -196,7 +196,7 @@ export default function BookDemoPage() {
                   type="submit"
                   id="demo-submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#08090b] font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg disabled:opacity-70 cursor-pointer"
+                  className="w-full py-4 rounded-full bg-[#FF9B36] hover:bg-[#F28A22] text-[#111111] font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg disabled:opacity-70 cursor-pointer"
                 >
                   {isSubmitting ? 'Booking Demo...' : 'Confirm Demo Session →'}
                 </button>
@@ -204,25 +204,25 @@ export default function BookDemoPage() {
             </div>
 
             {/* Right Column */}
-            <div className="lg:col-span-5 bg-[#161820] border border-white/10 rounded-3xl p-8 sm:p-10 space-y-8">
+            <div className="lg:col-span-5 bg-[#111111] border border-[#33302C] rounded-3xl p-8 sm:p-10 space-y-8">
               <div>
-                <h3 className="text-xl font-extrabold text-white mb-2">What to Expect</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <h3 className="text-xl font-extrabold text-[#F8F6F2] mb-2">What to Expect</h3>
+                <p className="text-xs text-[#C5BDB2] leading-relaxed">
                   Our live demo sessions are 1-on-1 technical walkthroughs customized to your sector.
                 </p>
               </div>
 
               <div className="space-y-6">
-                <div className="flex items-start gap-3 text-xs text-slate-300">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 text-xs text-[#C5BDB2]">
+                  <CheckCircle2 className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" />
                   <span>Interactive walkthrough of core system workflows and modules</span>
                 </div>
-                <div className="flex items-start gap-3 text-xs text-slate-300">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 text-xs text-[#C5BDB2]">
+                  <CheckCircle2 className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" />
                   <span>Q&amp;A on database migration, API integration, and security compliance</span>
                 </div>
-                <div className="flex items-start gap-3 text-xs text-slate-300">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 text-xs text-[#C5BDB2]">
+                  <CheckCircle2 className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" />
                   <span>Demonstration of live admin controls and multi-branch dashboards</span>
                 </div>
               </div>

@@ -106,7 +106,7 @@ export function AdminDashboardView({
       return {
         id: order.id,
         title: `Order #${order.id} - ${order.user?.name || 'Customer'}`,
-        subtitle: `${formattedAmount} · Payment status: ${order.status}`,
+        subtitle: `${formattedAmount} Â· Payment status: ${order.status}`,
         timestamp: order.createdAt
           ? new Date(order.createdAt).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })
           : 'Recent',
@@ -235,7 +235,7 @@ export function AdminDashboardView({
         <V15MetricCard
           label="Active Entitlements"
           value={activeEntitlements}
-          subvalue={`${activeSubs} subs · ${activeLicenses} licenses`}
+          subvalue={`${activeSubs} subs Â· ${activeLicenses} licenses`}
           icon={KeyRound}
           accentColor="purple"
           onClick={() => onNavigateTab('licenses')}
@@ -311,13 +311,13 @@ export function AdminDashboardView({
               onClick={() => onNavigateTab('orders')}
               className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 hover:underline cursor-pointer"
             >
-              Details →
+              Details â†’
             </button>
           }
         >
           <div className="space-y-2">
             <V15BarChart data={orderBreakdownData} activeColor="#10b981" />
-            <div className="flex items-center justify-between pt-2 text-[11px] text-slate-400 border-t border-white/10">
+            <div className="flex items-center justify-between pt-2 text-[11px] text-slate-400 border-t border-[#33302C]">
               <span>Total recorded: <strong className="text-white">{totalOrders}</strong></span>
               <span className="font-mono text-emerald-400 font-bold">
                 {analyticsData?.orderMetrics?.confirmedOrders ?? 0} confirmed
@@ -341,7 +341,7 @@ export function AdminDashboardView({
         {/* Active Products */}
         <div 
           onClick={() => onNavigateTab('products')}
-          className="bg-[#111216] border border-white/10 rounded-[22px] p-4.5 shadow-2xl hover:border-white/20 hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between"
+          className="bg-[#181818] border border-[#33302C] rounded-[22px] p-4.5 shadow-2xl hover:border-white/20 hover:-translate-y-0.5 transition-all cursor-pointer flex items-center justify-between"
         >
           <div className="space-y-0.5">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Active Products</span>
@@ -361,7 +361,7 @@ export function AdminDashboardView({
             "rounded-[22px] p-4.5 shadow-2xl transition-all cursor-pointer flex items-center justify-between border hover:-translate-y-0.5",
             pendingDeployments > 0 
               ? "bg-amber-500/10 border-amber-500/30 hover:border-amber-400" 
-              : "bg-[#111216] border-white/10 hover:border-white/20"
+              : "bg-[#181818] border-[#33302C] hover:border-white/20"
           )}
         >
           <div className="space-y-0.5">
@@ -372,7 +372,7 @@ export function AdminDashboardView({
           </div>
           <div className={cn(
             "p-2.5 rounded-xl border shadow-2xs",
-            pendingDeployments > 0 ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-white/5 text-slate-400 border-white/10"
+            pendingDeployments > 0 ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-white/5 text-slate-400 border-[#33302C]"
           )}>
             <HardDrive className="w-4 h-4" />
           </div>
@@ -385,7 +385,7 @@ export function AdminDashboardView({
             "rounded-[22px] p-4.5 shadow-2xl transition-all cursor-pointer flex items-center justify-between border hover:-translate-y-0.5",
             failedPayments > 0 
               ? "bg-rose-500/10 border-rose-500/30 hover:border-rose-400" 
-              : "bg-[#111216] border-white/10 hover:border-white/20"
+              : "bg-[#181818] border-[#33302C] hover:border-white/20"
           )}
         >
           <div className="space-y-0.5">
@@ -396,7 +396,7 @@ export function AdminDashboardView({
           </div>
           <div className={cn(
             "p-2.5 rounded-xl border shadow-2xs",
-            failedPayments > 0 ? "bg-rose-500/20 text-rose-300 border-rose-500/30" : "bg-white/5 text-slate-400 border-white/10"
+            failedPayments > 0 ? "bg-rose-500/20 text-rose-300 border-rose-500/30" : "bg-white/5 text-slate-400 border-[#33302C]"
           )}>
             <CreditCard className="w-4 h-4" />
           </div>
@@ -409,7 +409,7 @@ export function AdminDashboardView({
             "rounded-[22px] p-4.5 shadow-2xl transition-all cursor-pointer flex items-center justify-between border hover:-translate-y-0.5",
             providerIssues > 0 
               ? "bg-amber-500/10 border-amber-500/30 hover:border-amber-400" 
-              : "bg-[#111216] border-white/10 hover:border-white/20"
+              : "bg-[#181818] border-[#33302C] hover:border-white/20"
           )}
         >
           <div className="space-y-0.5">
@@ -420,7 +420,7 @@ export function AdminDashboardView({
           </div>
           <div className={cn(
             "p-2.5 rounded-xl border shadow-2xs",
-            providerIssues > 0 ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-white/5 text-slate-400 border-white/10"
+            providerIssues > 0 ? "bg-amber-500/20 text-amber-300 border-amber-500/30" : "bg-white/5 text-slate-400 border-[#33302C]"
           )}>
             <Building2 className="w-4 h-4" />
           </div>
@@ -431,8 +431,8 @@ export function AdminDashboardView({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Recent Orders Table */}
         <div className="lg:col-span-2">
-          <div className="bg-[#111216] border border-white/10 rounded-[22px] shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#161820]/60">
+          <div className="bg-[#181818] border border-[#33302C] rounded-[22px] shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#33302C] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#111111]/60">
               <div>
                 <h3 className="text-sm font-bold text-white tracking-tight">Recent Customer Orders</h3>
                 <p className="text-xs text-slate-400 mt-0.5">Authoritative transaction ledger records awaiting delivery</p>
@@ -462,7 +462,7 @@ export function AdminDashboardView({
                 <div className="overflow-x-auto -mx-5 -my-5">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="bg-[#161820] border-b border-white/10 text-slate-400 text-[11px] font-bold uppercase tracking-wider font-mono">
+                      <tr className="bg-[#111111] border-b border-[#33302C] text-slate-400 text-[11px] font-bold uppercase tracking-wider font-mono">
                         <th className="px-5 py-3">Order ID</th>
                         <th className="px-4 py-3">Client</th>
                         <th className="px-4 py-3">Amount</th>
@@ -471,7 +471,7 @@ export function AdminDashboardView({
                         <th className="px-5 py-3 text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-[#292724]">
                       {recentOrders.map((order) => {
                         const amountFormatted = new Intl.NumberFormat('en-IN', {
                           style: 'currency',
@@ -503,7 +503,7 @@ export function AdminDashboardView({
                                     month: 'short',
                                     day: 'numeric',
                                   })
-                                : '—'}
+                                : 'â€”'}
                             </td>
                             <td className="px-5 py-3.5 text-right">
                               <button

@@ -317,7 +317,7 @@ export default function DeveloperStudioPage() {
   return (
     <DashboardShell className="pb-16 font-sans">
       {/* Dev Top Bar - V15 Aesthetic */}
-      <header className="sticky top-0 z-40 w-full bg-[#08090b]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_1px_10px_rgba(0,0,0,0.4)]">
+      <header className="sticky top-0 z-40 w-full bg-[#0B0B0B]/90 backdrop-blur-xl border-b border-[#33302C] shadow-[0_1px_10px_rgba(0,0,0,0.4)]">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400 shadow-xs">
@@ -330,14 +330,14 @@ export default function DeveloperStudioPage() {
                   SYSTEM CORE
                 </span>
               </div>
-              <p className="text-[11px] font-mono text-slate-400">Node v25 · Spring Boot 4.0 · PostgreSQL 17</p>
+              <p className="text-[11px] font-mono text-slate-400">Node v25 Â· Spring Boot 4.0 Â· PostgreSQL 17</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               href="/admin"
-              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition-all flex items-center gap-1.5 shadow-xs"
+              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-[#33302C] text-xs font-semibold text-slate-200 transition-all flex items-center gap-1.5 shadow-xs"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-orange-400" />
               <span>Admin Console</span>
@@ -367,7 +367,7 @@ export default function DeveloperStudioPage() {
       {/* Main Dev Container */}
       <main className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
         {/* Banner Section with V15 Aesthetics */}
-        <section className="bg-[#111216] border border-white/10 rounded-[22px] p-6 sm:p-7 shadow-2xl relative overflow-hidden">
+        <section className="bg-[#181818] border border-[#33302C] rounded-[22px] p-6 sm:p-7 shadow-2xl relative overflow-hidden">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
@@ -383,7 +383,7 @@ export default function DeveloperStudioPage() {
             </div>
 
             {/* Mode Selector */}
-            <div className="p-1 rounded-2xl bg-[#161820] border border-white/10 flex items-center shrink-0 shadow-2xs">
+            <div className="p-1 rounded-2xl bg-[#111111] border border-[#33302C] flex items-center shrink-0 shadow-2xs">
               <button
                 type="button"
                 onClick={() => setControlMode('manual')}
@@ -540,7 +540,7 @@ export default function DeveloperStudioPage() {
               actions={
                 <button
                   onClick={() => fetchAnalytics(startDateStr || undefined, endDateStr || undefined)}
-                  className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+                  className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-[#33302C] text-slate-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
                 >
                   <RefreshCw className={cn("w-3.5 h-3.5", isLoadingAnalytics && "animate-spin")} />
                   <span>Refresh Telemetry</span>
@@ -588,7 +588,7 @@ export default function DeveloperStudioPage() {
                     />
                   </div>
 
-                  <div className="border-t border-white/10 pt-5">
+                  <div className="border-t border-[#33302C] pt-5">
                     <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
                       <Activity className="w-3.5 h-3.5 text-orange-400" />
                       <span>Recent Technical Event Trace</span>
@@ -596,7 +596,7 @@ export default function DeveloperStudioPage() {
                     <div className="space-y-2 text-xs">
                       {(analytics?.recentActivity && analytics.recentActivity.length > 0) ? (
                         analytics.recentActivity.map((item, idx) => (
-                          <div key={idx} className="p-3 rounded-xl bg-[#161820] border border-white/10 flex items-center justify-between">
+                          <div key={idx} className="p-3 rounded-xl bg-[#111111] border border-[#33302C] flex items-center justify-between">
                             <div>
                               <div className="flex items-center gap-2">
                                 <span className="px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 font-bold text-[10px] border border-orange-500/20">
@@ -637,7 +637,7 @@ export default function DeveloperStudioPage() {
                     placeholder="Key description (e.g. Analytics Pipeline Token)..."
                     value={newKeyName}
                     onChange={(e) => setNewKeyName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#161820] border border-white/10 rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500"
+                    className="w-full px-3.5 py-2.5 bg-[#111111] border border-[#33302C] rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-orange-500"
                   />
                 </div>
                 <button
@@ -668,7 +668,7 @@ export default function DeveloperStudioPage() {
                       <Copy className="w-3.5 h-3.5" /> Copy Secret
                     </button>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#161820] border border-amber-500/30 font-mono text-[11px] text-amber-200 break-all select-all">
+                  <div className="p-2.5 rounded-lg bg-[#111111] border border-amber-500/30 font-mono text-[11px] text-amber-200 break-all select-all">
                     {newCreatedSecret}
                   </div>
                   <p className="text-[10px] text-amber-400/80">
@@ -697,7 +697,7 @@ export default function DeveloperStudioPage() {
               ) : apiKeys.length === 0 ? (
                 <div className="p-8 text-center text-xs text-slate-400">No active API keys found. Generate one above.</div>
               ) : (
-                <div className="divide-y divide-white/5 text-xs">
+                <div className="divide-y divide-[#292724] text-xs">
                   {apiKeys.map((key) => (
                     <div key={key.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white/[0.02] transition-colors">
                       <div>
@@ -710,9 +710,9 @@ export default function DeveloperStudioPage() {
                             {key.active ? 'ACTIVE' : 'REVOKED'}
                           </span>
                         </div>
-                        <p className="text-orange-400 font-mono text-[11px] mt-0.5">{key.keyPrefix}••••••••</p>
+                        <p className="text-orange-400 font-mono text-[11px] mt-0.5">{key.keyPrefix}â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢</p>
                         <p className="text-slate-400 text-[10px] mt-0.5">
-                          Created: {new Date(key.createdAt).toLocaleDateString()} • Scope: {key.scope} • By: {key.createdByEmail || 'Developer'}
+                          Created: {new Date(key.createdAt).toLocaleDateString()} â€¢ Scope: {key.scope} â€¢ By: {key.createdByEmail || 'Developer'}
                         </p>
                       </div>
 
@@ -749,7 +749,7 @@ export default function DeveloperStudioPage() {
                       type="text"
                       value={webhookTargetUrl}
                       onChange={(e) => setWebhookTargetUrl(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#161820] border border-white/10 rounded-xl text-white focus:outline-none focus:border-orange-500 font-mono text-xs"
+                      className="w-full px-3 py-2 bg-[#111111] border border-[#33302C] rounded-xl text-white focus:outline-none focus:border-orange-500 font-mono text-xs"
                     />
                   </div>
                   <div>
@@ -757,13 +757,13 @@ export default function DeveloperStudioPage() {
                     <select
                       value={webhookEvent}
                       onChange={(e) => setWebhookEvent(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#161820] border border-white/10 rounded-xl text-white focus:outline-none text-xs font-mono"
+                      className="w-full px-3 py-2 bg-[#111111] border border-[#33302C] rounded-xl text-white focus:outline-none text-xs font-mono"
                     >
-                      <option value="order.completed" className="bg-[#161820] text-white">order.completed</option>
-                      <option value="license.activated" className="bg-[#161820] text-white">license.activated</option>
-                      <option value="deployment.live" className="bg-[#161820] text-white">deployment.live</option>
-                      <option value="lead.created" className="bg-[#161820] text-white">lead.created</option>
-                      <option value="subscription.renewed" className="bg-[#161820] text-white">subscription.renewed</option>
+                      <option value="order.completed" className="bg-[#111111] text-white">order.completed</option>
+                      <option value="license.activated" className="bg-[#111111] text-white">license.activated</option>
+                      <option value="deployment.live" className="bg-[#111111] text-white">deployment.live</option>
+                      <option value="lead.created" className="bg-[#111111] text-white">lead.created</option>
+                      <option value="subscription.renewed" className="bg-[#111111] text-white">subscription.renewed</option>
                     </select>
                   </div>
                 </div>
@@ -808,7 +808,7 @@ export default function DeveloperStudioPage() {
               ) : (
                 <div className="space-y-2 text-xs">
                   {webhookLogs.map((log) => (
-                    <div key={log.id} className="p-3 rounded-xl bg-[#161820] border border-white/10 flex items-center justify-between">
+                    <div key={log.id} className="p-3 rounded-xl bg-[#111111] border border-[#33302C] flex items-center justify-between">
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-white font-mono">{log.eventType}</span>
@@ -839,14 +839,14 @@ export default function DeveloperStudioPage() {
         {/* TAB: SYSTEM TELEMETRY */}
         {activeTab === 'telemetry' && (
           <section className="space-y-6 animate-in fade-in duration-300">
-            <div className="flex items-center justify-between p-4 rounded-2xl bg-[#111216] border border-white/10 shadow-xs">
+            <div className="flex items-center justify-between p-4 rounded-2xl bg-[#181818] border border-[#33302C] shadow-xs">
               <div>
                 <h3 className="text-sm font-bold text-white">Live JVM &amp; Host Infrastructure Telemetry</h3>
                 <p className="text-xs text-slate-400 mt-0.5">Real-time telemetry reported directly by Spring Boot JMX MXBeans.</p>
               </div>
               <button
                 onClick={fetchDiagnostics}
-                className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+                className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-[#33302C] text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
               >
                 <RefreshCw className={cn("w-3.5 h-3.5", isLoadingDiagnostics && "animate-spin")} />
                 <span>Refresh Live</span>
@@ -859,7 +859,7 @@ export default function DeveloperStudioPage() {
                 subtitle="Memory allocations, active threads, and platform specifications."
               >
                 <div className="space-y-2.5 text-xs text-slate-300">
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>Active Spring Profiles:</span>
                     <span className="font-bold text-white font-mono">
                       {diagnostics?.springActiveProfiles && diagnostics.springActiveProfiles.length > 0
@@ -867,30 +867,30 @@ export default function DeveloperStudioPage() {
                         : 'default'}
                     </span>
                   </div>
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>Java Runtime:</span>
                     <span className="font-bold text-white font-mono">
                       Java {diagnostics?.jvmVersion || '21'} ({diagnostics?.javaVendor || 'OpenJDK'})
                     </span>
                   </div>
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>Host Platform / OS:</span>
                     <span className="font-bold text-white font-mono">
                       {diagnostics?.osName || 'Host'} ({diagnostics?.osArch || 'x64'})
                     </span>
                   </div>
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>JVM Heap Allocation:</span>
                     <span className="font-bold text-orange-400 font-mono">
                       {diagnostics?.heapUsedBytes ? (diagnostics.heapUsedBytes / (1024 * 1024)).toFixed(1) : 0} MB / {' '}
                       {diagnostics?.heapMaxBytes ? (diagnostics.heapMaxBytes / (1024 * 1024)).toFixed(1) : 0} MB ({diagnostics?.heapUsedPercent ?? 0}%)
                     </span>
                   </div>
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>Active JVM Threads:</span>
                     <span className="font-bold text-white font-mono">{diagnostics?.activeThreadCount ?? 0} Threads</span>
                   </div>
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>System Uptime:</span>
                     <span className="font-bold text-white font-mono">
                       {diagnostics?.systemUptimeMs ? Math.floor(diagnostics.systemUptimeMs / 60000) : 0} mins ({diagnostics?.systemUptimeMs ? (diagnostics.systemUptimeMs / 3600000).toFixed(1) : 0} hrs)
@@ -904,27 +904,27 @@ export default function DeveloperStudioPage() {
                 subtitle="HikariCP connection states and JDBC target status."
               >
                 <div className="space-y-2.5 text-xs text-slate-300">
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>Database JDBC Target:</span>
                     <span className="font-bold text-white font-mono text-[11px] truncate max-w-[220px]">
                       {diagnostics?.dbConnectionUrlMasked || 'jdbc:postgresql://localhost:5432/OHOTECH'}
                     </span>
                   </div>
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>HikariCP Pool Connections:</span>
                     <span className="font-bold text-emerald-400 font-mono">
                       {diagnostics?.dbActiveConnections ?? 0} Active / {diagnostics?.dbMaxConnections ?? 20} Max
                     </span>
                   </div>
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>Rate Limit Trackers:</span>
                     <span className="font-bold text-white font-mono">{diagnostics?.rateLimitActiveTrackers ?? 0} Buckets</span>
                   </div>
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>Server Status:</span>
                     <span className="font-bold text-emerald-400 font-mono">{diagnostics?.status || 'OPERATIONAL'}</span>
                   </div>
-                  <div className="flex justify-between p-3 rounded-xl bg-[#161820]">
+                  <div className="flex justify-between p-3 rounded-xl bg-[#111111]">
                     <span>Server Timestamp:</span>
                     <span className="font-bold text-white font-mono text-[11px]">
                       {diagnostics?.serverTimestamp ? new Date(diagnostics.serverTimestamp).toLocaleString() : 'Live'}
@@ -959,7 +959,7 @@ export default function DeveloperStudioPage() {
               ) : (
                 <div className="space-y-3 text-xs">
                   {users.map((u) => (
-                    <div key={u.id} className="p-4 rounded-xl bg-[#161820] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div key={u.id} className="p-4 rounded-xl bg-[#111111] border border-[#33302C] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
                         <p className="font-bold text-white">{u.name}</p>
                         <p className="text-[11px] text-slate-400">{u.email}</p>
@@ -973,11 +973,11 @@ export default function DeveloperStudioPage() {
                         <select
                           value={u.role}
                           onChange={(e) => handleRoleChange(u.id, e.target.value)}
-                          className="px-3 py-1.5 rounded-xl bg-[#111216] border border-white/10 text-white font-semibold focus:outline-none focus:border-orange-500 cursor-pointer text-xs"
+                          className="px-3 py-1.5 rounded-xl bg-[#181818] border border-[#33302C] text-white font-semibold focus:outline-none focus:border-orange-500 cursor-pointer text-xs"
                         >
-                          <option value="ROLE_CUSTOMER" className="bg-[#161820] text-white">ROLE_CUSTOMER (Client)</option>
-                          <option value="ROLE_ADMIN" className="bg-[#161820] text-white">ROLE_ADMIN (Manager)</option>
-                          <option value="ROLE_DEVELOPER" className="bg-[#161820] text-white">ROLE_DEVELOPER (Full System Access)</option>
+                          <option value="ROLE_CUSTOMER" className="bg-[#111111] text-white">ROLE_CUSTOMER (Client)</option>
+                          <option value="ROLE_ADMIN" className="bg-[#111111] text-white">ROLE_ADMIN (Manager)</option>
+                          <option value="ROLE_DEVELOPER" className="bg-[#111111] text-white">ROLE_DEVELOPER (Full System Access)</option>
                         </select>
                       </div>
                     </div>
@@ -1004,7 +1004,7 @@ export default function DeveloperStudioPage() {
                 </p>
 
                 {dbStats && (
-                  <div className="grid grid-cols-2 gap-3 text-left p-4 rounded-xl bg-[#161820] border border-white/10 text-xs">
+                  <div className="grid grid-cols-2 gap-3 text-left p-4 rounded-xl bg-[#111111] border border-[#33302C] text-xs">
                     <div>
                       <span className="text-slate-400 text-[10px]">Catalog Products:</span>
                       <p className="text-lg font-bold text-white">{dbStats.totalProducts}</p>
@@ -1055,7 +1055,7 @@ export default function DeveloperStudioPage() {
                   placeholder="e.g. Verify PostgreSQL migrations, flush Redis cache, sync Resend webhook target..."
                   value={devAiPrompt}
                   onChange={(e) => setDevAiPrompt(e.target.value)}
-                  className="w-full px-4 py-3 bg-[#161820] border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 pr-36 font-mono"
+                  className="w-full px-4 py-3 bg-[#111111] border border-[#33302C] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 pr-36 font-mono"
                 />
                 <button
                   type="submit"
@@ -1066,7 +1066,7 @@ export default function DeveloperStudioPage() {
                 </button>
               </form>
 
-              <div className="mt-4 p-4 rounded-xl bg-slate-950 border border-white/10 text-xs text-emerald-400 space-y-1.5 max-h-64 overflow-y-auto font-mono">
+              <div className="mt-4 p-4 rounded-xl bg-slate-950 border border-[#33302C] text-xs text-emerald-400 space-y-1.5 max-h-64 overflow-y-auto font-mono">
                 <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-2">Dev Console Output</p>
                 {devAiLogs.map((logStr, idx) => (
                   <div key={idx} className="leading-relaxed">

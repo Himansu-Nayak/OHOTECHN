@@ -38,17 +38,17 @@ export function CompanyStory() {
   return (
     <section className="mb-20 sm:mb-28">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-white/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-[#33302C]">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FF9B36] uppercase tracking-wider mb-2">
             <History className="w-3.5 h-3.5" />
             <span>01 • ORIGINS &amp; EVOLUTION</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#F8F6F2] tracking-tight uppercase">
             The OHO TECH Story
           </h2>
         </div>
-        <p className="text-xs sm:text-sm font-mono text-slate-400 max-w-md">
+        <p className="text-xs sm:text-sm font-mono text-[#918A80] max-w-md">
           How a commitment to deterministic engineering and code sovereignty became an ecosystem spanning 13 industries.
         </p>
       </div>
@@ -58,11 +58,11 @@ export function CompanyStory() {
         
         {/* Left 7 Columns: Narrative */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed space-y-4">
+          <div className="text-sm sm:text-base text-[#C5BDB2] font-normal leading-relaxed space-y-4">
             <p>
-              OHO TECH, operated by <strong className="text-white font-bold">COGNISOFTO TECHNOLOGIES PRIVATE LIMITED</strong> and established by <strong className="text-white font-bold">Japabandhu Kampa</strong>, operates with a clear directive: to engineer reliable digital tools, custom software platforms, and turnkey business applications that deliver measurable operational value.
+              OHO TECH, operated by <strong className="text-[#F8F6F2] font-bold">COGNISOFTO TECHNOLOGIES PRIVATE LIMITED</strong> and established by <strong className="text-[#F8F6F2] font-bold">Japabandhu Kampa</strong>, operates with a clear directive: to engineer reliable digital tools, custom software platforms, and turnkey business applications that deliver measurable operational value.
             </p>
-            <p className="text-slate-400">
+            <p className="text-[#918A80]">
               In traditional software development, organizations are often subjected to vendor lock-in, opaque pricing models, and rigid architectures. OHO TECH provides a transparent, SLA-backed alternative where clients receive clear intellectual property terms, structured technical documentation, and direct access to system engineers.
             </p>
             <p>
@@ -71,19 +71,19 @@ export function CompanyStory() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 font-mono text-xs">
-            <div className="p-4 rounded-2xl bg-[#111216] border border-white/10 flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-[#181818] border border-[#33302C] flex items-start gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" />
               <div>
-                <span className="text-white font-bold block mb-0.5">Zero Proprietary Lock-In</span>
-                <span className="text-slate-400 text-[11px]">Full Git repos, Dockerfiles &amp; DB schemas handed over</span>
+                <span className="text-[#F8F6F2] font-bold block mb-0.5">Zero Proprietary Lock-In</span>
+                <span className="text-[#918A80] text-[11px]">Full Git repos, Dockerfiles &amp; DB schemas handed over</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#111216] border border-white/10 flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-[#181818] border border-[#33302C] flex items-start gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-[#FF9B36] shrink-0 mt-0.5" />
               <div>
-                <span className="text-white font-bold block mb-0.5">SLA-Backed Production</span>
-                <span className="text-slate-400 text-[11px]">Guaranteed uptime, sub-second latency budgets</span>
+                <span className="text-[#F8F6F2] font-bold block mb-0.5">SLA-Backed Production</span>
+                <span className="text-[#918A80] text-[11px]">Guaranteed uptime, sub-second latency budgets</span>
               </div>
             </div>
           </div>
@@ -91,7 +91,7 @@ export function CompanyStory() {
 
         {/* Right 5 Columns: Studio Photo Showcase */}
         <div className="lg:col-span-5">
-          <div className="relative w-full h-72 sm:h-96 rounded-3xl overflow-hidden border border-white/15 bg-black/60 shadow-2xl group">
+          <div className="relative w-full h-72 sm:h-96 rounded-3xl overflow-hidden border border-[#33302C] bg-[#0B0B0B] shadow-2xl group">
             <Image
               src="/oho_tech_dev_team_background.png"
               alt="OHO TECH Software Engineering & Studio Environment"
@@ -101,9 +101,9 @@ export function CompanyStory() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-70" />
 
-            <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-black/80 backdrop-blur-md border border-white/10 text-xs font-mono">
-              <div className="text-emerald-400 font-bold mb-0.5">OHO TECH STUDIO LABS</div>
-              <div className="text-slate-300 text-[11px]">Where high-concurrency systems &amp; spatial UI meet</div>
+            <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-[#111111]/90 backdrop-blur-md border border-[#33302C] text-xs font-mono">
+              <div className="text-[#FF9B36] font-bold mb-0.5">OHO TECH STUDIO LABS</div>
+              <div className="text-[#C5BDB2] text-[11px]">Where high-concurrency systems &amp; spatial UI meet</div>
             </div>
           </div>
         </div>
@@ -117,26 +117,26 @@ export function CompanyStory() {
           return (
             <div
               key={idx}
-              className="p-6 sm:p-8 rounded-3xl bg-[#121316]/90 border border-white/10 hover:border-emerald-500/40 transition-all duration-300 flex flex-col justify-between shadow-xl"
+              className="p-6 sm:p-8 rounded-3xl bg-[#181818] border border-[#33302C] hover:border-[#FF9B36]/40 transition-all duration-300 flex flex-col justify-between shadow-xl"
             >
               <div>
                 <div className="flex items-center justify-between mb-4 font-mono text-xs">
-                  <span className="text-emerald-400 font-bold">{item.year}</span>
-                  <div className="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400">
+                  <span className="text-[#FF9B36] font-bold">{item.year}</span>
+                  <div className="w-8 h-8 rounded-xl bg-[#242424] border border-[#33302C] flex items-center justify-center text-[#FF9B36]">
                     <ItemIcon className="w-4 h-4" />
                   </div>
                 </div>
 
-                <h3 className="text-lg font-black text-white tracking-tight mb-2 font-sans">
+                <h3 className="text-lg font-black text-[#F8F6F2] tracking-tight mb-2 font-sans">
                   {item.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-slate-300 font-normal leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#C5BDB2] font-normal leading-relaxed">
                   {item.desc}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/5 font-mono text-[10px] text-slate-400 uppercase">
+              <div className="mt-6 pt-4 border-t border-[#292724] font-mono text-[10px] text-[#918A80] uppercase">
                 CORE OPERATIONAL DIRECTIVE // 0{idx + 1}
               </div>
             </div>

@@ -86,8 +86,8 @@ export default function NotificationsPage() {
 
   if (!user) {
     return (
-      <div className="bg-[#08090b] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
-        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-[32px] p-8 text-center shadow-2xl">
+      <div className="bg-[#0B0B0B] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
+        <div className="max-w-md mx-auto bg-[#181818] border border-[#33302C] rounded-[32px] p-8 text-center shadow-2xl">
           <Lock className="w-12 h-12 text-sky-400 mx-auto mb-4" />
           <h1 className="text-2xl font-black text-white mb-2">Login Required</h1>
           <p className="text-xs text-slate-400 mb-6">Please log in to access your notification center.</p>
@@ -100,7 +100,7 @@ export default function NotificationsPage() {
   }
 
   return (
-    <div className="bg-[#08090b] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
+    <div className="bg-[#0B0B0B] text-white min-h-screen pb-16 pt-28 sm:pt-36 px-3 sm:px-6 lg:px-8">
       <main className="max-w-5xl w-full mx-auto" id="notifications-main">
         
         {/* Header */}
@@ -121,7 +121,7 @@ export default function NotificationsPage() {
                 'px-4 py-2 rounded-full font-mono text-xs font-bold border transition-colors flex items-center gap-1.5 cursor-pointer',
                 unreadOnly
                   ? 'bg-sky-500 text-slate-950 border-sky-400'
-                  : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white'
+                  : 'bg-white/5 text-slate-300 border-[#33302C] hover:bg-white/10 hover:text-white'
               )}
             >
               <Filter className="w-3.5 h-3.5" />
@@ -130,7 +130,7 @@ export default function NotificationsPage() {
 
             <button
               onClick={handleMarkAllRead}
-              className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/10 font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-white border border-[#33302C] font-mono text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Check className="w-3.5 h-3.5" />
               <span>Mark All Read</span>
@@ -141,14 +141,14 @@ export default function NotificationsPage() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2, 3, 4].map((idx) => (
-              <div key={idx} className="bg-[#111216] border border-white/10 rounded-[28px] p-6 animate-pulse space-y-3">
+              <div key={idx} className="bg-[#181818] border border-[#33302C] rounded-[28px] p-6 animate-pulse space-y-3">
                 <div className="h-5 bg-white/5 rounded-lg w-1/4" />
                 <div className="h-4 bg-white/5 rounded-lg w-3/4" />
               </div>
             ))}
           </div>
         ) : notifications.length === 0 ? (
-          <div className="bg-[#111216] border border-white/10 rounded-[32px] p-12 text-center my-6 shadow-2xl">
+          <div className="bg-[#181818] border border-[#33302C] rounded-[32px] p-12 text-center my-6 shadow-2xl">
             <Bell className="w-12 h-12 text-slate-600 mx-auto mb-4" />
             <h2 className="text-xl font-extrabold text-white mb-2">No Notifications</h2>
             <p className="text-xs text-slate-400 max-w-md mx-auto mb-6">
@@ -162,7 +162,7 @@ export default function NotificationsPage() {
                 key={notif.id}
                 className={cn(
                   'p-6 rounded-[28px] border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xl relative overflow-hidden',
-                  !notif.read ? 'bg-[#161820] border-sky-500/40' : 'bg-[#111216] border-white/10'
+                  !notif.read ? 'bg-[#111111] border-sky-500/40' : 'bg-[#181818] border-[#33302C]'
                 )}
               >
                 {!notif.read && (
@@ -175,7 +175,7 @@ export default function NotificationsPage() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-3">
                       <span className="text-sm font-black text-white">{notif.title}</span>
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-white/5 text-slate-300 uppercase border border-white/10">
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-white/5 text-slate-300 uppercase border border-[#33302C]">
                         {notif.category}
                       </span>
                     </div>

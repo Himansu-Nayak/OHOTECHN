@@ -77,43 +77,43 @@ export function WorkHero({ project }: WorkHeroProps) {
   return (
     <header ref={containerRef} className="relative mb-16 sm:mb-24 pt-4 sm:pt-8">
       {/* Top Breadcrumb & Archive Return */}
-      <div className="flex items-center justify-between gap-4 mb-8 sm:mb-12 pb-6 border-b border-white/10 font-mono text-xs text-slate-400">
+      <div className="flex items-center justify-between gap-4 mb-8 sm:mb-12 pb-6 border-b border-[#292724] font-mono text-xs text-[#918A80]">
         <Link 
           href="/work" 
-          className="inline-flex items-center gap-2 hover:text-white transition-colors group text-slate-300 font-semibold"
+          className="inline-flex items-center gap-2 hover:text-[#F8F6F2] transition-colors group text-[#C5BDB2] font-semibold"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           <span>BACK TO WORK</span>
         </Link>
 
         <div className="flex items-center gap-3">
-          <span className="text-emerald-400 font-bold uppercase tracking-wider">
+          <span className="text-[#FF9B36] font-bold uppercase tracking-wider">
             PROJECT {project.number}
           </span>
-          <span className="text-white/20">/</span>
-          <span className="text-slate-300 uppercase tracking-widest hidden sm:inline-block">
+          <span className="text-[#33302C]">/</span>
+          <span className="text-[#C5BDB2] uppercase tracking-widest hidden sm:inline-block">
             {project.industry}
           </span>
         </div>
       </div>
 
       {/* Editorial Meta Row */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8 font-mono text-xs border-b border-white/10 pb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8 font-mono text-xs border-b border-[#292724] pb-8">
         <div>
-          <div className="text-slate-500 uppercase tracking-widest mb-1 text-[10px]">INDUSTRY</div>
-          <div className="text-white font-bold">{project.industry}</div>
+          <div className="text-[#918A80] uppercase tracking-widest mb-1 text-[10px]">INDUSTRY</div>
+          <div className="text-[#F8F6F2] font-bold">{project.industry}</div>
         </div>
         <div>
-          <div className="text-slate-500 uppercase tracking-widest mb-1 text-[10px]">CLIENT TYPE</div>
-          <div className="text-white font-bold">{project.clientArchetype}</div>
+          <div className="text-[#918A80] uppercase tracking-widest mb-1 text-[10px]">CLIENT TYPE</div>
+          <div className="text-[#F8F6F2] font-bold">{project.clientArchetype}</div>
         </div>
         <div>
-          <div className="text-slate-500 uppercase tracking-widest mb-1 text-[10px]">DOMAIN</div>
-          <div className="text-white font-bold">{project.quickSpecs.domain}</div>
+          <div className="text-[#918A80] uppercase tracking-widest mb-1 text-[10px]">DOMAIN</div>
+          <div className="text-[#F8F6F2] font-bold">{project.quickSpecs.domain}</div>
         </div>
         <div>
-          <div className="text-slate-500 uppercase tracking-widest mb-1 text-[10px]">ARCHITECTURE</div>
-          <div className="text-emerald-400 font-bold">{project.quickSpecs.deploymentTopology}</div>
+          <div className="text-[#918A80] uppercase tracking-widest mb-1 text-[10px]">ARCHITECTURE</div>
+          <div className="text-[#FF9B36] font-bold">{project.quickSpecs.deploymentTopology}</div>
         </div>
       </div>
 
@@ -125,7 +125,7 @@ export function WorkHero({ project }: WorkHeroProps) {
           immediate={true}
           stagger={0.045}
           duration={0.95}
-          className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-white tracking-tight leading-[0.98] uppercase will-change-transform"
+          className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-[#F8F6F2] tracking-tight leading-[0.98] uppercase will-change-transform"
         >
           {project.title}
         </TextReveal>
@@ -134,7 +134,7 @@ export function WorkHero({ project }: WorkHeroProps) {
       {/* Full-Bleed Media Frame (Flat 1px Hairline Border) */}
       <div 
         ref={imageWrapperRef}
-        className="relative w-full aspect-[16/9] overflow-hidden border border-white/10 bg-[#111216] mb-12 group"
+        className="relative w-full aspect-[16/9] overflow-hidden border border-[#33302C] bg-[#111111] mb-12 group"
       >
         <div ref={imageInnerRef} className="relative w-full h-full">
           <Image
@@ -148,20 +148,20 @@ export function WorkHero({ project }: WorkHeroProps) {
         </div>
 
         {/* Minimal Hairline Corner Tag */}
-        <div className="absolute top-4 left-4 font-mono text-[10px] text-white px-3 py-1.5 bg-black/80 backdrop-blur-sm border border-white/10">
-          <span className="text-emerald-400 font-bold">SYSTEM 0{project.number}</span>
-          <span className="mx-2 text-white/30">•</span>
-          <span className="text-slate-300 uppercase tracking-wider">{project.subtitle}</span>
+        <div className="absolute top-4 left-4 font-mono text-[10px] text-[#F8F6F2] px-3 py-1.5 bg-[#0B0B0B]/85 backdrop-blur-sm border border-[#33302C]">
+          <span className="text-[#FF9B36] font-bold">SYSTEM 0{project.number}</span>
+          <span className="mx-2 text-[#68635D]">•</span>
+          <span className="text-[#C5BDB2] uppercase tracking-wider">{project.subtitle}</span>
         </div>
 
-        <div className="absolute bottom-4 right-4 font-mono text-[10px] text-slate-300 px-3 py-1.5 bg-black/80 backdrop-blur-sm border border-white/10 flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="absolute bottom-4 right-4 font-mono text-[10px] text-[#C5BDB2] px-3 py-1.5 bg-[#0B0B0B]/85 backdrop-blur-sm border border-[#33302C] flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#28B879] animate-pulse" />
           <span className="font-bold uppercase tracking-wider">ARCHITECTURE VALIDATED (SIMULATED LOAD TEST)</span>
         </div>
       </div>
 
       {/* Editorial Split Row: Statement & Narrative Lead */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start pt-6 pb-12 border-b border-white/10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start pt-6 pb-12 border-b border-[#292724]">
         <div className="lg:col-span-7">
           <TextReveal
             as="h2"
@@ -169,18 +169,18 @@ export function WorkHero({ project }: WorkHeroProps) {
             triggerStart="top 85%"
             stagger={0.02}
             duration={0.8}
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug"
+            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#F8F6F2] tracking-tight leading-snug"
           >
             {project.summary}
           </TextReveal>
         </div>
-        <div className="lg:col-span-5 space-y-5 text-sm sm:text-base text-slate-300 font-normal leading-relaxed">
+        <div className="lg:col-span-5 space-y-5 text-sm sm:text-base text-[#C5BDB2] font-normal leading-relaxed">
           <p>{project.introduction.overview}</p>
-          <p className="text-slate-400 text-xs sm:text-sm">{project.introduction.context}</p>
+          <p className="text-[#918A80] text-xs sm:text-sm">{project.introduction.context}</p>
           <div className="pt-3">
             <a 
               href="#solution"
-              className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 hover:text-emerald-300 transition-colors uppercase tracking-wider"
+              className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#FF9B36] hover:text-[#F3D0A1] transition-colors uppercase tracking-wider"
             >
               <span>EXPLORE ARCHITECTURE BLUEPRINT</span>
               <ArrowUpRight className="w-4 h-4" />

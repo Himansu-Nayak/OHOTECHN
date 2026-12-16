@@ -1,42 +1,48 @@
 @import "tailwindcss";
-
-:root {
-  --oho-canvas: #08090b;
-  --oho-surface: #111216;
-  --oho-surface-subtle: #161820;
-  --oho-surface-hover: #1c1e28;
-  --oho-border: rgba(255, 255, 255, 0.08);
-  --oho-border-strong: rgba(255, 255, 255, 0.18);
-  --oho-text-primary: #ffffff;
-  --oho-text-secondary: #94a3b8;
-  --oho-accent: #10b981;
-  --oho-accent-foreground: #08090b;
-  --oho-accent-sky: #38bdf8;
-}
+@import "../design-system/tokens.css";
 
 @theme inline {
-  --color-oho-canvas: #08090b;
-  --color-oho-surface: #111216;
-  --color-oho-surface-subtle: #161820;
-  --color-oho-surface-hover: #1c1e28;
-  --color-oho-border: rgba(255, 255, 255, 0.08);
-  --color-oho-border-strong: rgba(255, 255, 255, 0.18);
-  --color-oho-text-primary: #ffffff;
-  --color-oho-text-secondary: #94a3b8;
-  --color-oho-accent: #10b981;
-  --color-oho-accent-foreground: #08090b;
-  --color-oho-accent-sky: #38bdf8;
+  --color-oho-obsidian: #111111;
+  --color-oho-obsidian-deep: #0B0B0B;
+  --color-oho-obsidian-raised: #181818;
+  --color-oho-graphite: #242424;
+  --color-oho-graphite-light: #2D2D2D;
 
-  --color-studio-bg: #08090b;
-  --color-studio-dark: #08090b;
-  --color-studio-card: #111216;
-  --color-studio-border: rgba(255, 255, 255, 0.08);
+  --color-oho-amber: #FF9B36;
+  --color-oho-amber-hover: #F28A22;
+  --color-oho-amber-deep: #D97719;
+  --color-oho-amber-soft: #F3D0A1;
 
-  --color-accent-indigo: #6366f1;
-  --color-accent-sapphire: #38bdf8;
-  --color-accent-emerald: #10b981;
-  --color-accent-[#e11d48]: #f43f5e;
+  --color-oho-text-primary: #F8F6F2;
+  --color-oho-text-secondary: #C5BDB2;
+  --color-oho-text-muted: #918A80;
+  --color-oho-text-disabled: #68635D;
 
+  --color-oho-border: #33302C;
+  --color-oho-border-subtle: #292724;
+  --color-oho-border-active: #FF9B36;
+
+  --color-oho-success: #28B879;
+  --color-oho-warning: #E9A23B;
+  --color-oho-error: #EF5B5B;
+  --color-oho-info: #65A8E8;
+
+  /* Compatibility mappings */
+  --color-oho-canvas: #0B0B0B;
+  --color-oho-surface: #111111;
+  --color-oho-surface-subtle: #181818;
+  --color-oho-surface-hover: #242424;
+  --color-oho-border-strong: #33302C;
+  --color-oho-accent: #FF9B36;
+  --color-oho-accent-foreground: #0B0B0B;
+  --color-oho-accent-sky: #F3D0A1;
+
+  --color-studio-bg: #0B0B0B;
+  --color-studio-dark: #0B0B0B;
+  --color-studio-card: #111111;
+  --color-studio-border: #292724;
+
+  --font-heading: var(--font-space-grotesk);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-mono);
 
@@ -85,107 +91,83 @@
 @layer base {
   html {
     color-scheme: dark;
-    background-color: #08090b;
+    background-color: var(--oho-obsidian-deep);
   }
   body {
-    background-color: #08090b;
-    color: #f8fafc;
+    background-color: var(--oho-obsidian-deep);
+    color: var(--oho-text-primary);
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
   h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
     font-weight: 800;
-    letter-spacing: -0.04em;
-    color: #ffffff;
+    letter-spacing: -0.035em;
+    color: var(--oho-text-primary);
   }
   ::selection {
-    background: #10b981;
-    color: #08090b;
+    background: var(--oho-amber);
+    color: var(--oho-obsidian-deep);
   }
   ::-webkit-scrollbar {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #08090b;
+    background: var(--oho-obsidian-deep);
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e222e;
+    background: var(--oho-graphite);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: var(--oho-graphite-light);
   }
 }
 
 @layer utilities {
-  /* Pristine Off-White Technical Grid Background */
-  .grid-pattern-light {
-    background-size: 32px 32px;
-    background-image: 
-      linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  }
-
   .grid-pattern-dark {
     background-size: 32px 32px;
     background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgba(248, 246, 242, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(248, 246, 242, 0.04) 1px, transparent 1px);
   }
 
-  /* Monospace Stat Typography */
   .pixel-stat {
     font-family: var(--font-mono), monospace;
     font-weight: 900;
     letter-spacing: -0.05em;
   }
 
-  /* Handwritten Cursive Note Style */
-  .handwritten-note {
-    font-family: 'Comic Sans MS', 'Caveat', cursive, sans-serif;
-    color: #e11d48;
-    font-size: 0.88rem;
-    font-style: italic;
-  }
-
-  /* Ultra-Premium Bespoke Studio Cards (Hero Palette Matched) */
+  /* Obsidian & Amber Surface Cards */
   .launch-card {
-    background: #111216;
+    background: var(--oho-obsidian);
     border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.5);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid var(--oho-border-subtle);
+    box-shadow: var(--oho-shadow-md);
+    transition: all 0.3s var(--oho-ease-standard);
     position: relative;
     overflow: hidden;
   }
   .launch-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 155, 54, 0.4);
+    box-shadow: var(--oho-shadow-lg), 0 0 0 1px rgba(255, 155, 54, 0.14);
   }
 
-  /* Enterprise Layered Depth Surface */
   .enterprise-surface {
-    background: #111216;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 
-      0 1px 2px 0 rgba(0, 0, 0, 0.3),
-      0 4px 16px -2px rgba(0, 0, 0, 0.5),
-      0 12px 32px -4px rgba(0, 0, 0, 0.7);
+    background: var(--oho-obsidian);
+    border: 1px solid var(--oho-border-subtle);
+    box-shadow: var(--oho-shadow-md);
     border-radius: 28px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s var(--oho-ease-standard);
   }
   .enterprise-surface:hover {
-    border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: 
-      0 1px 2px 0 rgba(0, 0, 0, 0.4),
-      0 8px 24px -2px rgba(0, 0, 0, 0.6),
-      0 24px 56px -8px rgba(0, 0, 0, 0.85);
+    border-color: var(--oho-border);
+    box-shadow: var(--oho-shadow-lg);
   }
 
-  /* Subtle Ambient Highlight Glow (for high-intent banners & dark cards) */
   .ambient-highlight {
     position: relative;
   }
@@ -195,7 +177,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.12));
+    background: linear-gradient(135deg, rgba(255, 155, 54, 0.32), rgba(51, 48, 44, 0.12) 50%, rgba(243, 208, 161, 0.16));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -203,7 +185,6 @@
     pointer-events: none;
   }
 
-  /* Display Headline Tight Tracking */
   .display-title {
     letter-spacing: -0.035em;
     font-weight: 800;
@@ -213,33 +194,28 @@
     font-weight: 900;
   }
 
-  /* Glassmorphic Pills & Badges */
   .glass-pill {
-    background: rgba(17, 18, 22, 0.85);
+    background: var(--oho-surface-overlay);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-    color: #f8fafc;
+    border: 1px solid var(--oho-border);
+    box-shadow: var(--oho-shadow-sm);
+    color: var(--oho-text-primary);
   }
 
   .dark-glass-pill {
-    background: rgba(13, 13, 14, 0.85);
+    background: var(--oho-surface-overlay);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--oho-border);
+    box-shadow: var(--oho-shadow-md);
   }
 
-  /* Section Framing Outer Container */
   .studio-section {
-    background: #0d0e12;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--oho-obsidian);
+    border: 1px solid var(--oho-border-subtle);
     border-radius: 36px;
-    box-shadow: 0 16px 48px -10px rgba(0, 0, 0, 0.6);
+    box-shadow: var(--oho-shadow-lg);
   }
 
-  /* ── MICRO-INTERACTION SYSTEM ── */
-  
-  /* 1. Tactile Button Click Feedback */
   .button-tactile {
     transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s ease;
   }
@@ -247,16 +223,14 @@
     transform: scale(0.97);
   }
 
-  /* 2. Smooth Arrow Slide on Hover */
   .arrow-slide {
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.25s var(--oho-ease-standard);
   }
   *:hover > .arrow-slide,
   .group:hover .arrow-slide {
     transform: translateX(4px);
   }
 
-  /* 3. Interactive Underline Sweep */
   .interactive-link {
     position: relative;
     display: inline-block;
@@ -271,30 +245,27 @@
     background: currentColor;
     transform: scaleX(0);
     transform-origin: bottom right;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.3s var(--oho-ease-standard);
   }
   .interactive-link:hover::after {
     transform: scaleX(1);
     transform-origin: bottom left;
   }
 
-  /* 4. Hover Lift & Ambient Glow */
   .hover-lift {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s var(--oho-ease-standard), border-color 0.3s ease, box-shadow 0.3s ease;
   }
   .hover-lift:hover {
     transform: translateY(-4px);
   }
 
-  /* 5. Precision Focus Rings for Keyboard Accessibility */
   .glow-focus:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0284c7, 0 0 15px rgba(2, 132, 199, 0.4);
+    box-shadow: var(--oho-focus-ring), 0 0 16px var(--oho-amber-glow);
   }
 
-  /* 6. Sovereign Page Transition Animation */
   .page-enter-animation {
-    animation: pageEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: pageEnter 0.28s var(--oho-ease-standard) forwards;
     will-change: opacity, transform;
   }
 }
@@ -310,19 +281,17 @@
   }
 }
 
-/* Universal Keyboard Focus Outline */
+/* Universal Keyboard Focus Outline (Obsidian & Amber WCAG 2.2 AA) */
 :focus-visible {
-  outline: 2px solid #0284c7 !important;
+  outline: 2px solid var(--oho-amber) !important;
   outline-offset: 2px !important;
 }
 
-/* Responsive Text Wrapping to prevent horizontal overflow */
 h1, h2, h3, h4, h5, h6, p, blockquote, li {
   overflow-wrap: break-word;
   word-break: break-word;
 }
 
-/* Global Responsive Button System & Guardrails */
 button,
 [role="button"],
 .button-tactile {
@@ -330,13 +299,11 @@ button,
   box-sizing: border-box;
 }
 
-/* Prevent accidental vertical character-wrapping on action buttons unless explicit */
 button:not(.multiline-btn),
 a[role="button"]:not(.multiline-btn) {
   white-space: nowrap;
 }
 
-/* Button groups and toolbars wrap automatically on mobile */
 .btn-group,
 .button-group,
 .actions-toolbar {
@@ -347,7 +314,6 @@ a[role="button"]:not(.multiline-btn) {
   max-width: 100%;
 }
 
-/* Global Prefers Reduced Motion Safety */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

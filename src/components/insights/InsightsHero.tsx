@@ -59,14 +59,14 @@ export function InsightsHero() {
   return (
     <header className="mb-14 sm:mb-20">
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="mb-8 sm:mb-10 font-mono text-xs text-slate-400 flex items-center gap-2">
-        <Link href="/" className="hover:text-emerald-400 transition-colors">HOME</Link>
+      <nav aria-label="Breadcrumb" className="mb-8 sm:mb-10 font-mono text-xs text-[#918A80] flex items-center gap-2">
+        <Link href="/" className="hover:text-[#FF9B36] transition-colors">HOME</Link>
         <span>/</span>
-        <span className="text-emerald-400 font-bold">ENGINEERING INSIGHTS &amp; JOURNAL</span>
+        <span className="text-[#FF9B36] font-bold">ENGINEERING INSIGHTS &amp; JOURNAL</span>
       </nav>
 
       {/* Category Eyebrow */}
-      <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs sm:text-sm font-black tracking-[0.15em] uppercase mb-4">
+      <div className="flex items-center gap-2 text-[#FF9B36] font-mono text-xs sm:text-sm font-black tracking-[0.15em] uppercase mb-4">
         <BookOpen className="w-4 h-4" />
         <span>TECHNICAL WHITEPAPERS • SYSTEM DESIGN • 08 PUBLICATIONS</span>
       </div>
@@ -74,39 +74,39 @@ export function InsightsHero() {
       {/* Main Headline */}
       <h1 
         ref={headlineRef}
-        className="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.04] uppercase mb-6"
+        className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#F8F6F2] tracking-tight leading-[1.04] uppercase mb-6"
       >
         <span className="block overflow-hidden py-1">
           <span className="hero-line block will-change-transform">Engineering Insights</span>
         </span>
         <span className="block overflow-hidden py-1">
-          <span className="hero-line block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 will-change-transform">
+          <span className="hero-line block text-transparent bg-clip-text bg-gradient-to-r from-[#FF9B36] via-[#F3D0A1] to-[#F28A22] will-change-transform">
             System Design &amp; Architecture.
           </span>
         </span>
       </h1>
 
       {/* Lead Narrative */}
-      <p className="text-base sm:text-xl text-slate-300 font-normal leading-relaxed max-w-3xl mb-12">
+      <p className="text-base sm:text-xl text-[#C5BDB2] font-normal leading-relaxed max-w-3xl mb-12">
         Technical whitepapers, distributed systems design patterns, and high-concurrency production notes authored by OHO TECH engineers and leadership.
       </p>
 
       {/* Verified Metrics Strip */}
       <div 
         ref={metricsRef}
-        className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 sm:p-8 rounded-3xl bg-[#111216]/90 border border-white/10 shadow-2xl"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 sm:p-8 rounded-3xl bg-[#111111] border border-[#33302C] shadow-2xl"
       >
         {INSIGHT_METRICS.map((metric, idx) => (
           <div key={idx} className="space-y-1">
-            <div className="text-2xl sm:text-4xl font-black font-mono text-white tracking-tight">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+            <div className="text-2xl sm:text-4xl font-black font-mono text-[#F8F6F2] tracking-tight">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9B36] to-[#F3D0A1]">
                 {metric.value}
               </span>
             </div>
-            <div className="text-xs sm:text-sm font-bold text-white uppercase tracking-tight">
+            <div className="text-xs sm:text-sm font-bold text-[#F8F6F2] uppercase tracking-tight">
               {metric.label}
             </div>
-            <div className="text-[11px] font-mono text-slate-400">
+            <div className="text-[11px] font-mono text-[#918A80]">
               {metric.detail}
             </div>
           </div>

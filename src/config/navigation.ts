@@ -10,6 +10,16 @@ export interface NavGroup {
   children?: NavLink[];
 }
 
+export const softwareNav: NavLink[] = [
+  { name: 'All Software Products', href: '/products', description: 'Explore business-ready software systems & live demos.' },
+  { name: 'TRACKORA', href: '/products/trackora', description: 'Workplace activity intelligence & managed-device governance.' },
+  { name: 'Education & Campus ERP', href: '/solutions/education', description: 'School, college, and university administration platforms.' },
+  { name: 'Healthcare & Hospital EMR', href: '/solutions/healthcare', description: 'OPD/IPD, clinical workflows, pharmacy & diagnostics.' },
+  { name: 'Enterprise ERP & HRMS', href: '/solutions/business-enterprise', description: 'Payroll, attendance, ledger & multi-branch operations.' },
+  { name: 'Retail POS & Billing', href: '/solutions/retail-ecommerce', description: 'Barcode billing, GST invoicing & multi-store inventory.' },
+  { name: 'Pricing & Licensing', href: '/pricing', description: 'Commercial licensing models & enterprise packages.' },
+];
+
 export const solutionsNav: NavLink[] = [
   { name: 'Education & LMS', href: '/solutions/education', description: 'SchoolCloud ERP, online exams & fee collection.' },
   { name: 'Healthcare & EMR', href: '/solutions/healthcare', description: 'HealthOS hospital management & patient billing.' },
@@ -50,6 +60,7 @@ export const resourcesNav: NavLink[] = [
   { name: 'Software Downloads', href: '/downloads', description: 'Official desktop apps, installers & mobile APKs.' },
   { name: 'Licenses & Keys', href: '/licenses', description: 'License key validation & device activation portal.' },
   { name: 'Partner Program', href: '/partner', description: 'Channel partnerships for technology resellers & agencies.' },
+  { name: 'Help & FAQs', href: '/faq', description: 'Categorised answers on software, licensing, TRACKORA & support.' },
 ];
 
 export const companyNav: NavLink[] = [

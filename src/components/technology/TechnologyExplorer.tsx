@@ -43,17 +43,17 @@ export function TechnologyExplorer() {
   return (
     <section id="tech-matrix" className="mb-20 sm:mb-28">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12 pb-4 border-b border-white/10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12 pb-4 border-b border-[#292724]">
         <div>
-          <div className="flex items-center gap-2 font-mono text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#FF9B36] uppercase tracking-wider mb-2">
             <Layers className="w-3.5 h-3.5" />
             <span>FULL 10-DOMAIN ARCHITECTURE STACK MATRIX</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#F8F6F2] tracking-tight uppercase">
             Architectural Domains
           </h2>
         </div>
-        <p className="text-xs sm:text-sm font-mono text-slate-400 max-w-md">
+        <p className="text-xs sm:text-sm font-mono text-[#918A80] max-w-md">
           Inspect production-tested runtimes, benchmark targets, and deployment blueprints across all 10 architectural layers.
         </p>
       </div>
@@ -77,8 +77,8 @@ export function TechnologyExplorer() {
               onClick={() => setSelectedLayerIndex(idx)}
               className={`p-3 sm:p-3.5 rounded-2xl text-left border transition-all duration-200 cursor-pointer flex flex-col justify-between group focus:outline-none ${
                 isSelected
-                  ? 'bg-[#181920] border-emerald-500/60 shadow-xl ring-1 ring-emerald-500/30 text-white'
-                  : 'bg-[#111215]/80 border-white/10 hover:border-white/25 text-slate-400 hover:text-white'
+                  ? 'bg-[#181818] border-[#FF9B36]/60 shadow-xl ring-1 ring-[#FF9B36]/30 text-[#F8F6F2]'
+                  : 'bg-[#111111] border-[#33302C] hover:border-[#FF9B36]/35 text-[#918A80] hover:text-[#F8F6F2]'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
@@ -86,7 +86,7 @@ export function TechnologyExplorer() {
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <LayerIcon className={`w-4 h-4 transition-colors ${
-                  isSelected ? 'text-emerald-400' : 'text-slate-400 group-hover:text-white'
+                  isSelected ? 'text-[#FF9B36]' : 'text-[#918A80] group-hover:text-[#F8F6F2]'
                 }`} />
               </div>
 
@@ -102,7 +102,7 @@ export function TechnologyExplorer() {
       <div 
         id={`tech-layer-panel-${currentLayer.id}`}
         role="tabpanel"
-        className="w-full rounded-3xl bg-[#121318]/95 border border-white/15 p-6 sm:p-10 shadow-2xl backdrop-blur-xl relative overflow-hidden"
+        className="w-full rounded-3xl bg-[#111111] border border-[#33302C] p-6 sm:p-10 shadow-2xl backdrop-blur-xl relative overflow-hidden"
       >
         {/* Ambient Corner Glow */}
         <div 
@@ -111,25 +111,25 @@ export function TechnologyExplorer() {
         />
 
         {/* Top Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8 font-mono text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#292724] mb-8 font-mono text-xs">
           <div className="flex items-center gap-3">
             <div 
-              className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-lg"
+              className="w-11 h-11 rounded-2xl bg-[#181818] border border-[#33302C] flex items-center justify-center shadow-lg"
               style={{ color: currentLayer.accent }}
             >
               <IconComponent className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-bold text-white uppercase text-base block font-sans">
+              <span className="font-bold text-[#F8F6F2] uppercase text-base block font-sans">
                 {currentLayer.name}
               </span>
-              <span className="text-slate-400 text-xs">
+              <span className="text-[#918A80] text-xs">
                 {currentLayer.category} // SPECIFICATION MATRIX
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-xs font-black text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-3.5 py-1.5 rounded-lg">
+          <div className="flex items-center gap-2 font-mono text-xs font-black text-[#28B879] bg-[#28B879]/15 border border-[#28B879]/30 px-3.5 py-1.5 rounded-lg">
             <Activity className="w-3.5 h-3.5 animate-pulse" />
             <span>ARCHITECTURE VALIDATED (SIMULATED LOAD TEST)</span>
           </div>
@@ -137,7 +137,7 @@ export function TechnologyExplorer() {
 
         {/* Narrative & Description */}
         <div className="mb-8">
-          <p className="text-base sm:text-lg text-slate-200 font-normal leading-relaxed max-w-4xl">
+          <p className="text-base sm:text-lg text-[#C5BDB2] font-normal leading-relaxed max-w-4xl">
             {currentLayer.detailedDesc}
           </p>
         </div>
@@ -145,14 +145,14 @@ export function TechnologyExplorer() {
         {/* 3 Benchmarks Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {currentLayer.benchmarks.map((b, bIdx) => (
-            <div key={bIdx} className="p-5 rounded-2xl bg-black/50 border border-white/10 font-mono">
-              <div className="text-[10px] text-slate-400 uppercase tracking-wider mb-1">
+            <div key={bIdx} className="p-5 rounded-2xl bg-[#181818] border border-[#33302C] font-mono">
+              <div className="text-[10px] text-[#918A80] uppercase tracking-wider mb-1">
                 {b.label}
               </div>
-              <div className="text-xl sm:text-2xl font-black text-emerald-400 mb-1">
+              <div className="text-xl sm:text-2xl font-black text-[#FF9B36] mb-1">
                 {b.value}
               </div>
-              <div className="text-[11px] text-slate-400 font-sans">
+              <div className="text-[11px] text-[#918A80] font-sans">
                 {b.detail}
               </div>
             </div>
@@ -160,20 +160,20 @@ export function TechnologyExplorer() {
         </div>
 
         {/* Two-Column Deep Inspection */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 border-t border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 border-t border-[#292724]">
           
           {/* Left Column: Stack Badges & Use-Cases */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <div className="font-mono text-xs font-bold text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-emerald-400" />
+              <div className="font-mono text-xs font-bold text-[#C5BDB2] uppercase tracking-wider mb-3 flex items-center gap-2">
+                <Code2 className="w-4 h-4 text-[#FF9B36]" />
                 <span>CORE TECHNOLOGIES &amp; RUNTIMES</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {currentLayer.technologies.map((tech, tIdx) => (
                   <span 
                     key={tIdx}
-                    className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-slate-200 font-medium hover:border-emerald-500/40 transition-colors"
+                    className="px-3 py-1.5 rounded-xl bg-[#181818] border border-[#33302C] font-mono text-xs text-[#C5BDB2] font-medium hover:border-[#FF9B36]/45 transition-colors"
                   >
                     {tech}
                   </span>
@@ -182,14 +182,14 @@ export function TechnologyExplorer() {
             </div>
 
             {/* Enterprise Use Cases */}
-            <div className="p-5 rounded-2xl bg-black/40 border border-white/10">
-              <div className="font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider mb-3">
+            <div className="p-5 rounded-2xl bg-[#181818] border border-[#33302C]">
+              <div className="font-mono text-xs font-bold text-[#F3D0A1] uppercase tracking-wider mb-3">
                 PRIMARY ENTERPRISE DEPLOYMENTS
               </div>
-              <div className="space-y-2 text-xs font-mono text-slate-300">
+              <div className="space-y-2 text-xs font-mono text-[#C5BDB2]">
                 {currentLayer.enterpriseUseCases.map((uc, uIdx) => (
                   <div key={uIdx} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FF9B36] shrink-0 mt-0.5" />
                     <span>{uc}</span>
                   </div>
                 ))}
@@ -197,13 +197,13 @@ export function TechnologyExplorer() {
             </div>
 
             {/* Security Posture */}
-            <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-[#28B879]/10 border border-[#28B879]/25 flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-[#28B879] shrink-0 mt-0.5" />
               <div>
-                <div className="font-mono text-xs font-bold text-emerald-400 uppercase tracking-wider mb-0.5">
+                <div className="font-mono text-xs font-bold text-[#28B879] uppercase tracking-wider mb-0.5">
                   SECURITY &amp; COMPLIANCE POSTURE
                 </div>
-                <div className="text-xs text-slate-300 leading-relaxed">
+                <div className="text-xs text-[#C5BDB2] leading-relaxed">
                   {currentLayer.securityPosture}
                 </div>
               </div>
@@ -212,27 +212,27 @@ export function TechnologyExplorer() {
 
           {/* Right Column: Topology Pipeline Terminal */}
           <div className="lg:col-span-6">
-            <div className="w-full rounded-2xl bg-black/80 border border-white/10 p-6 font-mono text-xs shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4 text-slate-400">
+            <div className="w-full rounded-2xl bg-[#0B0B0B] border border-[#33302C] p-6 font-mono text-xs shadow-xl">
+              <div className="flex items-center justify-between pb-3 border-b border-[#292724] mb-4 text-[#918A80]">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                  <Terminal className="w-3.5 h-3.5 text-[#FF9B36]" />
                   <span>{currentLayer.id}-execution-flow.pipeline</span>
                 </div>
-                <span className="text-[10px] text-emerald-400 font-bold">DETERMINISTIC BLUEPRINT</span>
+                <span className="text-[10px] text-[#FF9B36] font-bold">DETERMINISTIC BLUEPRINT</span>
               </div>
 
-              <div className="space-y-3 text-slate-300">
+              <div className="space-y-3 text-[#C5BDB2]">
                 {currentLayer.topologyBlueprint.map((step, sIdx) => (
                   <div key={sIdx} className="flex items-start gap-2.5">
-                    <span className="text-emerald-400 font-bold shrink-0">STEP 0{sIdx + 1} •</span>
+                    <span className="text-[#FF9B36] font-bold shrink-0">STEP 0{sIdx + 1} •</span>
                     <span className="leading-relaxed">{step}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10 space-y-1 text-[11px] text-slate-400">
-                <div><span className="text-slate-500">RUNTIME BEHAVIOR:</span> <span className="text-slate-200">{currentLayer.runtimeCharacteristics}</span></div>
-                <div><span className="text-slate-500">LAYER GOVERNANCE:</span> <span className="text-emerald-400 font-bold">100% Encrypted &amp; Sovereign</span></div>
+              <div className="mt-6 pt-4 border-t border-[#292724] space-y-1 text-[11px] text-[#918A80]">
+                <div><span className="text-[#68635D]">RUNTIME BEHAVIOR:</span> <span className="text-[#F8F6F2]">{currentLayer.runtimeCharacteristics}</span></div>
+                <div><span className="text-[#68635D]">LAYER GOVERNANCE:</span> <span className="text-[#28B879] font-bold">100% Encrypted &amp; Sovereign</span></div>
               </div>
             </div>
           </div>

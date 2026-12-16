@@ -146,7 +146,7 @@ export default function CustomerDashboardPage() {
         list.push({
           id: `lic-${lic.id}`,
           title: `License: ${lic.product?.name || 'Software'}`,
-          subtitle: `${lic.activationCount} / ${lic.activationLimit} Seats · ${lic.status}`,
+          subtitle: `${lic.activationCount} / ${lic.activationLimit} Seats Â· ${lic.status}`,
           timestamp: new Date(dateStr).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }),
           icon: Key,
           iconColor: 'text-emerald-600',
@@ -203,8 +203,8 @@ export default function CustomerDashboardPage() {
 
   if (!user) {
     return (
-      <div className="bg-[#08090b] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
-        <div className="max-w-md mx-auto bg-[#111216] border border-white/10 rounded-2xl p-8 text-center shadow-2xl">
+      <div className="bg-[#0B0B0B] min-h-screen pb-16 pt-28 sm:pt-36 px-4">
+        <div className="max-w-md mx-auto bg-[#181818] border border-[#33302C] rounded-2xl p-8 text-center shadow-2xl">
           <Package className="w-12 h-12 text-emerald-400 mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-white mb-2 tracking-tight">Sign In Required</h1>
           <p className="text-xs text-slate-400 mb-6">Please sign in to access your platform dashboard.</p>
@@ -223,13 +223,13 @@ export default function CustomerDashboardPage() {
   const activeTicketsCount = openTicketsCount + inProgressTicketsCount;
 
   return (
-    <DashboardShell theme="dark" className="pb-16 font-sans bg-[#08090b] text-white">
+    <DashboardShell theme="dark" className="pb-16 font-sans bg-[#0B0B0B] text-white">
       {/* V15 Customer Command Top Bar */}
-      <header className="sticky top-0 z-40 w-full bg-[#111216]/80 backdrop-blur-xl border-b border-white/10 shadow-2xl">
+      <header className="sticky top-0 z-40 w-full bg-[#181818]/80 backdrop-blur-xl border-b border-[#33302C] shadow-2xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 text-white flex items-center justify-center font-black text-xs shadow-md hover:scale-105 transition-transform">
+              <div className="w-9 h-9 rounded-xl bg-white/10 border border-[#33302C] text-white flex items-center justify-center font-black text-xs shadow-md hover:scale-105 transition-transform">
                 OH
               </div>
               <div>
@@ -249,7 +249,7 @@ export default function CustomerDashboardPage() {
 
             <Link
               href="/products"
-              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5 shadow-xs"
+              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-[#33302C] text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5 shadow-xs"
             >
               <Package className="w-3.5 h-3.5 text-slate-400" />
               <span className="hidden sm:inline">Browse Products</span>
@@ -273,7 +273,7 @@ export default function CustomerDashboardPage() {
       <main className="max-w-7xl w-full mx-auto pt-6 px-3 sm:px-6 lg:px-8" id="customer-dashboard-main">
         
         {/* Welcome Header with V15 Aesthetics */}
-        <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
+        <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#33302C]">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
@@ -290,14 +290,14 @@ export default function CustomerDashboardPage() {
           <div className="flex items-center flex-wrap gap-2.5 shrink-0">
             <Link 
               href="/support" 
-              className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 shadow-xs"
+              className="px-4 py-2 rounded-xl bg-white/5 border border-[#33302C] text-slate-300 text-xs font-semibold hover:bg-white/10 hover:text-white transition-all flex items-center gap-1.5 shadow-xs"
             >
               <Headphones className="w-3.5 h-3.5 text-emerald-400" />
               Support Desk
             </Link>
             <Link 
               href="/my-products" 
-              className="px-4 py-2 rounded-xl bg-white/10 text-white border border-white/10 text-xs font-semibold hover:bg-white/15 transition-all shadow-xs flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-white/10 text-white border border-[#33302C] text-xs font-semibold hover:bg-white/15 transition-all shadow-xs flex items-center gap-1.5"
             >
               <Package className="w-3.5 h-3.5 text-emerald-400" />
               My Products
@@ -313,34 +313,34 @@ export default function CustomerDashboardPage() {
         </div>
 
         {/* Quick Actions Filter Toolbar */}
-        <div className="bg-[#111216] border border-white/10 rounded-[20px] p-2 sm:p-2.5 mb-6 shadow-2xl flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div className="bg-[#181818] border border-[#33302C] rounded-[20px] p-2 sm:p-2.5 mb-6 shadow-2xl flex items-center gap-2 overflow-x-auto scrollbar-none">
           <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-3 shrink-0">
             Shortcuts:
           </span>
           <Link
             href="/my-products"
-            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-medium border border-white/10 transition-colors shrink-0 flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-medium border border-[#33302C] transition-colors shrink-0 flex items-center gap-1.5"
           >
             <Package className="w-3.5 h-3.5 text-slate-400" />
             <span>My Products</span>
           </Link>
           <Link
             href="/downloads"
-            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-medium border border-white/10 transition-colors shrink-0 flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-medium border border-[#33302C] transition-colors shrink-0 flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5 text-slate-400" />
             <span>Downloads</span>
           </Link>
           <Link
             href="/licenses"
-            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-medium border border-white/10 transition-colors shrink-0 flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-medium border border-[#33302C] transition-colors shrink-0 flex items-center gap-1.5"
           >
             <Key className="w-3.5 h-3.5 text-slate-400" />
             <span>Licenses &amp; Devices</span>
           </Link>
           <Link
             href="/orders"
-            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-medium border border-white/10 transition-colors shrink-0 flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-medium border border-[#33302C] transition-colors shrink-0 flex items-center gap-1.5"
           >
             <CreditCard className="w-3.5 h-3.5 text-slate-400" />
             <span>Order History</span>
@@ -452,7 +452,7 @@ export default function CustomerDashboardPage() {
             subtitle="Recent order amounts sequence"
             actions={
               <Link href="/orders" className="text-xs font-semibold text-orange-600 hover:text-orange-700 hover:underline">
-                View Ledger →
+                View Ledger â†’
               </Link>
             }
           >
@@ -496,8 +496,8 @@ export default function CustomerDashboardPage() {
         </div>
 
         {/* Active Software Licenses Snippet */}
-        <div className="bg-[#111216] border border-white/10 rounded-[22px] p-5 sm:p-6 shadow-2xl mb-8">
-          <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+        <div className="bg-[#181818] border border-[#33302C] rounded-[22px] p-5 sm:p-6 shadow-2xl mb-8">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#33302C]">
             <div>
               <div className="flex items-center gap-2">
                 <Key className="w-4 h-4 text-emerald-400" />
@@ -513,7 +513,7 @@ export default function CustomerDashboardPage() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[1, 2].map((i) => (
-                <div key={i} className="p-4 rounded-xl bg-[#161820] border border-white/10 animate-pulse space-y-2">
+                <div key={i} className="p-4 rounded-xl bg-[#111111] border border-[#33302C] animate-pulse space-y-2">
                   <div className="h-4 bg-white/5 rounded w-1/2" />
                   <div className="h-8 bg-white/5 rounded w-full" />
                   <div className="h-3 bg-white/5 rounded w-2/3" />
@@ -521,7 +521,7 @@ export default function CustomerDashboardPage() {
               ))}
             </div>
           ) : licenses.length === 0 ? (
-            <div className="text-center py-8 px-4 rounded-xl bg-[#161820]/40 border border-dashed border-white/10">
+            <div className="text-center py-8 px-4 rounded-xl bg-[#111111]/40 border border-dashed border-[#33302C]">
               <Key className="w-8 h-8 text-slate-600 mx-auto mb-2" />
               <p className="text-xs font-bold text-white">No software licenses assigned yet</p>
               <p className="text-[11px] text-slate-400 mt-1 max-w-md mx-auto">
@@ -536,18 +536,18 @@ export default function CustomerDashboardPage() {
               {licenses.slice(0, 4).map((lic) => {
                 const isCopied = copiedKey === lic.licenseKey;
                 return (
-                  <div key={lic.id} className="p-4 rounded-xl bg-[#161820] border border-white/10 hover:border-white/20 transition-all">
+                  <div key={lic.id} className="p-4 rounded-xl bg-[#111111] border border-[#33302C] hover:border-white/20 transition-all">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div>
                         <h4 className="text-xs font-bold text-white">{lic.product?.name || 'Software License'}</h4>
                         <span className="text-[10px] font-mono text-slate-400">{lic.productPlan?.name || 'Commercial Edition'}</span>
                       </div>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${lic.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-white/5 text-slate-400 border-white/10'}`}>
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${lic.status === 'ACTIVE' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-white/5 text-slate-400 border-[#33302C]'}`}>
                         {lic.status}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#08090b] border border-white/10 font-mono text-[11px] text-white mb-2.5">
+                    <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#0B0B0B] border border-[#33302C] font-mono text-[11px] text-white mb-2.5">
                       <span className="truncate select-all">{lic.licenseKey}</span>
                       <button
                         type="button"
@@ -565,7 +565,7 @@ export default function CustomerDashboardPage() {
                         {lic.activationCount} / {lic.activationLimit} Seats
                       </span>
                       <Link href="/licenses" className="font-semibold text-emerald-400 hover:underline">
-                        Manage Seats →
+                        Manage Seats â†’
                       </Link>
                     </div>
                   </div>
@@ -579,8 +579,8 @@ export default function CustomerDashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           
           {/* Recent Orders Section with Direct Invoice Download */}
-          <div className="bg-[#111216] border border-white/10 rounded-[22px] p-5 sm:p-6 shadow-2xl">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+          <div className="bg-[#181818] border border-[#33302C] rounded-[22px] p-5 sm:p-6 shadow-2xl">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#33302C]">
               <div>
                 <div className="flex items-center gap-2">
                   <CreditCard className="w-4 h-4 text-emerald-400" />
@@ -596,7 +596,7 @@ export default function CustomerDashboardPage() {
             {loading ? (
               <div className="space-y-3">
                 {[1, 2].map((i) => (
-                  <div key={i} className="p-3.5 rounded-xl bg-[#161820] border border-white/10 animate-pulse space-y-2">
+                  <div key={i} className="p-3.5 rounded-xl bg-[#111111] border border-[#33302C] animate-pulse space-y-2">
                     <div className="h-4 bg-white/5 rounded w-1/3" />
                     <div className="h-3 bg-white/5 rounded w-1/2" />
                   </div>
@@ -615,7 +615,7 @@ export default function CustomerDashboardPage() {
                   const isDownloading = downloadingInvoiceId === order.id;
 
                   return (
-                    <div key={order.id} className="p-3.5 rounded-xl bg-[#161820] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div key={order.id} className="p-3.5 rounded-xl bg-[#111111] border border-[#33302C] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <span className="font-bold text-white">Order #{order.id}</span>
@@ -624,7 +624,7 @@ export default function CustomerDashboardPage() {
                           </span>
                         </div>
                         <div className="text-[11px] text-slate-400 font-medium">
-                          {dateStr} · {order.items?.length || 1} item(s) · <span className="font-bold text-white">{formatInr(order.totalAmount)}</span>
+                          {dateStr} Â· {order.items?.length || 1} item(s) Â· <span className="font-bold text-white">{formatInr(order.totalAmount)}</span>
                         </div>
                       </div>
 
@@ -634,7 +634,7 @@ export default function CustomerDashboardPage() {
                             type="button"
                             onClick={() => handleDownloadInvoice(order.id)}
                             disabled={isDownloading}
-                            className="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:bg-white/10 text-[11px] font-medium flex items-center gap-1 shadow-2xs cursor-pointer disabled:opacity-50"
+                            className="px-2.5 py-1.5 rounded-lg bg-white/5 border border-[#33302C] text-slate-300 hover:bg-white/10 text-[11px] font-medium flex items-center gap-1 shadow-2xs cursor-pointer disabled:opacity-50"
                           >
                             {isDownloading ? <Loader2 className="w-3 h-3 animate-spin" /> : <FileText className="w-3 h-3 text-emerald-400" />}
                             <span>Invoice</span>
@@ -642,7 +642,7 @@ export default function CustomerDashboardPage() {
                         )}
                         <Link
                           href="/orders"
-                          className="px-2.5 py-1.5 rounded-lg bg-white/10 text-white border border-white/10 text-[11px] font-medium hover:bg-white/15 transition-colors shadow-2xs"
+                          className="px-2.5 py-1.5 rounded-lg bg-white/10 text-white border border-[#33302C] text-[11px] font-medium hover:bg-white/15 transition-colors shadow-2xs"
                         >
                           Details
                         </Link>
@@ -655,8 +655,8 @@ export default function CustomerDashboardPage() {
           </div>
 
           {/* Support Queries Section */}
-          <div className="bg-[#111216] border border-white/10 rounded-[22px] p-5 sm:p-6 shadow-2xl">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+          <div className="bg-[#181818] border border-[#33302C] rounded-[22px] p-5 sm:p-6 shadow-2xl">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#33302C]">
               <div>
                 <div className="flex items-center gap-2">
                   <Headphones className="w-4 h-4 text-emerald-400" />
@@ -672,7 +672,7 @@ export default function CustomerDashboardPage() {
             {loading ? (
               <div className="space-y-3">
                 {[1, 2].map((i) => (
-                  <div key={i} className="p-3.5 rounded-xl bg-[#161820] border border-white/10 animate-pulse space-y-2">
+                  <div key={i} className="p-3.5 rounded-xl bg-[#111111] border border-[#33302C] animate-pulse space-y-2">
                     <div className="h-4 bg-white/5 rounded w-1/3" />
                     <div className="h-3 bg-white/5 rounded w-1/2" />
                   </div>
@@ -685,7 +685,7 @@ export default function CustomerDashboardPage() {
             ) : (
               <div className="space-y-3">
                 {tickets.slice(0, 3).map((ticket) => (
-                  <div key={ticket.id} className="p-3.5 rounded-xl bg-[#161820] border border-white/10 flex items-center justify-between gap-3 text-xs">
+                  <div key={ticket.id} className="p-3.5 rounded-xl bg-[#111111] border border-[#33302C] flex items-center justify-between gap-3 text-xs">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <span className="font-bold text-white">{ticket.ticketCode}</span>
@@ -698,7 +698,7 @@ export default function CustomerDashboardPage() {
 
                     <Link
                       href={`/support?ticketId=${ticket.id}`}
-                      className="px-2.5 py-1.5 rounded-lg bg-white/10 text-white border border-white/10 text-[11px] font-medium hover:bg-white/15 transition-colors shadow-2xs shrink-0"
+                      className="px-2.5 py-1.5 rounded-lg bg-white/10 text-white border border-[#33302C] text-[11px] font-medium hover:bg-white/15 transition-colors shadow-2xs shrink-0"
                     >
                       View
                     </Link>
