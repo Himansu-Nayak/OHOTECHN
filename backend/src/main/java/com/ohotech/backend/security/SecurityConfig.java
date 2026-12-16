@@ -120,8 +120,11 @@ public class SecurityConfig {
                     "/api/ai/document/analyze",
                     "/api/ai/image/analyze",
                     "/api/licenses/key/**",
-                    "/api/licenses/*/activate"
+                    "/api/licenses/*/activate",
+                    "/api/workforce/invitations/accept"
                 ).permitAll()
+                .requestMatchers("/api/employee/**").hasAnyAuthority("ROLE_EMPLOYEE", "ROLE_MANAGER", "ROLE_ADMIN")
+                .requestMatchers("/api/admin/workforce/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_MANAGER")
                 .requestMatchers("/api/products/my/**", "/api/products/my").authenticated()
                 .requestMatchers("/api/deployments/my/**", "/api/deployments/my", "/api/deployments/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**").permitAll()

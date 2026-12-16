@@ -43,6 +43,7 @@ public class AuthService {
     private final OtpService otpService;
     private final OtpRepository otpRepository;
     private final FirebaseService firebaseService;
+    private final WorkforceService workforceService;
 
     @Value("${app.jwt.refresh-expiration-ms:604800000}")
     private long refreshTokenExpirationMs;
@@ -184,6 +185,10 @@ public class AuthService {
             auditService.logUserEvent(authenticatedUser, "USER_LOGIN_SUCCESS", "User", String.valueOf(authenticatedUser.getId()),
                     "Successful authentication for user: " + authenticatedUser.getEmail());
 
+            try {
+                workforceService.recordLoginSession(authenticatedUser, null);
+            } catch (Exception ignored) {}
+
             String jwt = tokenProvider.generateToken(authentication);
             RefreshToken refreshToken = createRefreshToken(authenticatedUser);
 
@@ -290,6 +295,10 @@ public class AuthService {
 
         auditService.logUserEvent(user, "USER_LOGIN_OTP_SUCCESS", "User", String.valueOf(user.getId()),
                 "Successful OTP authentication for user: " + user.getEmail());
+
+        try {
+            workforceService.recordLoginSession(user, null);
+        } catch (Exception ignored) {}
 
         String jwt = tokenProvider.generateTokenFromUserId(user.getId());
         RefreshToken refreshToken = createRefreshToken(user);

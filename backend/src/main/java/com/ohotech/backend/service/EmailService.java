@@ -43,6 +43,10 @@ public class EmailService {
     @Value("${app.mail.from-name:${MAIL_FROM_NAME:OHO TECH Notification}}")
     private String fromName;
 
+    public boolean isSmtpConfigured() {
+        return mailSender != null && mailHost != null && !mailHost.trim().isEmpty() && !mailHost.equalsIgnoreCase("localhost");
+    }
+
     private String getFromEmail() {
         if (configuredFromEmail != null && !configuredFromEmail.isBlank()) {
             return configuredFromEmail.trim();

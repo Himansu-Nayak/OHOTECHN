@@ -302,12 +302,24 @@ export function Header() {
                       <div className="text-[11px] text-[#68635D] truncate">{user.email}</div>
                     </div>
 
-                    {(user.role === 'ROLE_ADMIN' || user.role === 'ADMIN' || user.role === 'ROLE_DEVELOPER' || user.role === 'DEVELOPER' || user.role === 'ROLE_SUPPORT' || user.role === 'SUPPORT') && (
+                    {(user.role === 'ROLE_ADMIN' || user.role === 'ADMIN' || user.role === 'ROLE_MANAGER' || user.role === 'ROLE_EMPLOYEE' || user.role === 'ROLE_DEVELOPER' || user.role === 'DEVELOPER' || user.role === 'ROLE_SUPPORT' || user.role === 'SUPPORT') && (
                       <div className="py-1 border-b border-[#292724] mb-1 space-y-1">
                         {(user.role === 'ROLE_ADMIN' || user.role === 'ADMIN') && (
                           <Link href="/admin" onClick={() => setUserMenuOpen(false)} className="flex items-center gap-2 px-3 py-2 rounded-xl font-semibold text-[#FF9B36] hover:bg-[#181818]">
                             <Sparkles className="w-4 h-4" />
                             <span>Admin Console</span>
+                          </Link>
+                        )}
+                        {(user.role === 'ROLE_ADMIN' || user.role === 'ADMIN' || user.role === 'ROLE_MANAGER') && (
+                          <Link href="/admin/workforce" onClick={() => setUserMenuOpen(false)} className="flex items-center gap-2 px-3 py-2 rounded-xl font-semibold text-[#FF9B36] hover:bg-[#181818]">
+                            <LayoutDashboard className="w-4 h-4" />
+                            <span>Workforce Console</span>
+                          </Link>
+                        )}
+                        {(user.role === 'ROLE_EMPLOYEE' || user.role === 'ROLE_MANAGER' || user.role === 'ROLE_ADMIN' || user.role === 'ADMIN') && (
+                          <Link href="/employee" onClick={() => setUserMenuOpen(false)} className="flex items-center gap-2 px-3 py-2 rounded-xl font-semibold text-[#28B879] hover:bg-[#181818]">
+                            <LayoutDashboard className="w-4 h-4" />
+                            <span>Employee Workspace</span>
                           </Link>
                         )}
                         {(user.role === 'ROLE_DEVELOPER' || user.role === 'DEVELOPER') && (
