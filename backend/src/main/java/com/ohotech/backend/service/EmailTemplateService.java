@@ -14,8 +14,12 @@ public class EmailTemplateService {
     private static final String BRAND_COLOR = "#11112b";
     private static final String ACCENT_COLOR = "#8b5cf6";
 
-    @Value("${app.frontend.url:https://ohotechn.com}")
-    private String frontendUrl;
+    private final InvitationUrlService invitationUrlService;
+
+    public EmailTemplateService() { this(new InvitationUrlService("https://ohotechn.com")); }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public EmailTemplateService(InvitationUrlService invitationUrlService) { this.invitationUrlService = invitationUrlService; }
 
     private String safeName(String value) {
         if (value == null || value.isBlank()) return "there";
@@ -24,9 +28,7 @@ public class EmailTemplateService {
     }
 
     private String siteUrl(String path) {
-        String base = frontendUrl == null || frontendUrl.isBlank() ? "https://ohotechn.com" : frontendUrl.trim();
-        while (base.endsWith("/")) base = base.substring(0, base.length() - 1);
-        return base + path;
+        return invitationUrlService.getNormalizedBaseUrl() + path;
     }
 
     private String wrapTemplate(String title, String contentHtml) {

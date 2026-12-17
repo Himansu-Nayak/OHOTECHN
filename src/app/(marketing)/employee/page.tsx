@@ -28,6 +28,7 @@ import {
   EmployeeNote,
   EmployeeView,
   OfferLetter,
+  SubmissionView,
   TaskStatus,
   TaskView,
   employeeWorkforceApi,
@@ -70,6 +71,7 @@ export default function EmployeeWorkspacePage() {
   const [submittingTaskId, setSubmittingTaskId] = React.useState<number | null>(null);
   const [submitSummary, setSubmitSummary] = React.useState('');
   const [submitUrl, setSubmitUrl] = React.useState('');
+  const [taskSubmissionsMap, setTaskSubmissionsMap] = React.useState<Record<number, SubmissionView[]>>({});
 
   const [noteScope, setNoteScope] = React.useState<'PRIVATE_EMPLOYEE' | 'TASK_SHARED'>('PRIVATE_EMPLOYEE');
   const [noteTaskId, setNoteTaskId] = React.useState<string>('');
@@ -85,6 +87,7 @@ export default function EmployeeWorkspacePage() {
   const [correctionTime, setCorrectionTime] = React.useState('');
   const [correctionReason, setCorrectionReason] = React.useState('');
 
+  const [taskFilter, setTaskFilter] = React.useState<'ALL' | 'OPEN' | 'SUBMITTED' | 'APPROVED' | 'CHANGES_REQUESTED'>('ALL');
   const [locationBusy, setLocationBusy] = React.useState(false);
 
   const loadAll = React.useCallback(async () => {
@@ -336,9 +339,7 @@ export default function EmployeeWorkspacePage() {
           >
             <Menu className="h-4 w-4" />
           </button>
-          <div className="h-8 w-8 rounded-lg bg-[#FF9B36] text-[#111111] font-black text-xs flex items-center justify-center shrink-0">
-            OH
-          </div>
+          <img src="/OHO_TECH_LOGO.png" alt="OHO TECH Logo" className="h-8 w-auto object-contain shrink-0" />
           <div className="min-w-0">
             <p className="text-[11px] uppercase tracking-widest text-[#FF9B36] font-semibold">
               OHO TECH · Employee Workspace
@@ -473,33 +474,61 @@ export default function EmployeeWorkspacePage() {
 
           {/* OVERVIEW */}
           {activeTab === 'overview' && (
-            <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <section className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <article className={cardCls}>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Session Status</p>
+                  <p className="text-xl font-bold text-white mt-2">{activeSession ? 'ACTIVE' : 'CLOCKED OUT'}</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    {activeSession ? `Since ${formatIst(activeSession.loginAt)}` : 'No active attendance session'}
+                  </p>
+                </article>
+                <article className={cardCls}>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Assigned Tasks</p>
+                  <p className="text-xl font-bold text-white mt-2">{tasks.length}</p>
+                  <p className="text-xs text-slate-400 mt-1">{pendingTasks.length} open / active</p>
+                </article>
+                <article className={cardCls}>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Team Assignment</p>
+                  <p className="text-xl font-bold text-white mt-2 flex items-center gap-2">
+                    <Users className="h-5 w-5 text-[#FF9B36]" />
+                    <span>{profile?.teamName || 'Unassigned'}</span>
+                  </p>
+                  <p className="text-xs text-slate-400 mt-1">{profile?.designation || 'Employee'}</p>
+                </article>
+                <article className={cardCls}>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Offer Documents</p>
+                  <p className="text-xl font-bold text-white mt-2">{offers.length}</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    {offers[0] ? `Latest: ${offers[0].status}` : 'No issued offers'}
+                  </p>
+                </article>
+              </div>
+
               <article className={cardCls}>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Session Status</p>
-                <p className="text-xl font-bold text-white mt-2">{activeSession ? 'ACTIVE' : 'CLOCKED OUT'}</p>
-                <p className="text-xs text-slate-400 mt-1">
-                  {activeSession ? `Since ${formatIst(activeSession.loginAt)}` : 'No active attendance session'}
-                </p>
-              </article>
-              <article className={cardCls}>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Assigned Tasks</p>
-                <p className="text-xl font-bold text-white mt-2">{tasks.length}</p>
-                <p className="text-xs text-slate-400 mt-1">{pendingTasks.length} open / active</p>
-              </article>
-              <article className={cardCls}>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Team Assignment</p>
-                <p className="text-xl font-bold text-white mt-2 flex items-center gap-2">
-                  <Users className="h-5 w-5 text-[#FF9B36]" />
-                  <span>{profile?.teamName || 'Unassigned'}</span>
-                </p>
-                <p className="text-xs text-slate-400 mt-1">{profile?.designation || 'Employee'}</p>
-              </article>
-              <article className={cardCls}>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Offer Documents</p>
-                <p className="text-xl font-bold text-white mt-2">{offers.length}</p>
-                <p className="text-xs text-slate-400 mt-1">
-                  {offers[0] ? `Latest: ${offers[0].status}` : 'No issued offers'}
-                </p>
+                <h2 className="text-base font-bold text-white mb-4">My Work Breakdown (Live Status)</h2>
+                {tasks.length === 0 ? (
+                  <p className="text-xs text-slate-400">No tasks assigned yet.</p>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="rounded-xl bg-[#08090b] border border-white/10 p-3">
+                      <p className="text-[11px] uppercase text-slate-400">Pending / Open</p>
+                      <p className="text-lg font-bold text-white mt-1">{pendingTasks.length}</p>
+                    </div>
+                    <div className="rounded-xl bg-[#08090b] border border-white/10 p-3">
+                      <p className="text-[11px] uppercase text-slate-400">Submitted</p>
+                      <p className="text-lg font-bold text-[#FF9B36] mt-1">{tasks.filter((t) => t.status === 'SUBMITTED').length}</p>
+                    </div>
+                    <div className="rounded-xl bg-[#08090b] border border-white/10 p-3">
+                      <p className="text-[11px] uppercase text-slate-400">Approved</p>
+                      <p className="text-lg font-bold text-emerald-400 mt-1">{tasks.filter((t) => t.status === 'APPROVED' || t.status === 'COMPLETED').length}</p>
+                    </div>
+                    <div className="rounded-xl bg-[#08090b] border border-white/10 p-3">
+                      <p className="text-[11px] uppercase text-slate-400">Needs Changes</p>
+                      <p className="text-lg font-bold text-amber-300 mt-1">{tasks.filter((t) => t.status === 'CHANGES_REQUESTED').length}</p>
+                    </div>
+                  </div>
+                )}
               </article>
             </section>
           )}
@@ -621,7 +650,29 @@ export default function EmployeeWorkspacePage() {
           {/* TASKS */}
           {activeTab === 'tasks' && (
             <section className="space-y-4">
-              {tasks.map((task) => (
+              <div className="flex flex-wrap gap-2">
+                {(['ALL', 'OPEN', 'SUBMITTED', 'APPROVED', 'CHANGES_REQUESTED'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setTaskFilter(f)}
+                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      taskFilter === f
+                        ? 'bg-[#FF9B36] text-[#111111]'
+                        : 'bg-[#111216] border border-white/10 text-slate-300 hover:bg-white/5'
+                    }`}
+                  >
+                    {f.replace('_', ' ')}
+                  </button>
+                ))}
+              </div>
+              {tasks
+                .filter((t) => {
+                  if (taskFilter === 'ALL') return true;
+                  if (taskFilter === 'OPEN') return ['ASSIGNED', 'ACKNOWLEDGED', 'IN_PROGRESS', 'BLOCKED'].includes(t.status);
+                  return t.status === taskFilter;
+                })
+                .map((task) => (
                 <article key={task.id} className={`${cardCls} space-y-3`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
@@ -670,11 +721,51 @@ export default function EmployeeWorkspacePage() {
                           onClick={() => setSubmittingTaskId(task.id)}
                           className="rounded-xl bg-[#FF9B36] px-3 py-1.5 text-xs font-semibold text-[#111111] hover:bg-[#f08b24]"
                         >
-                          Submit for Approval
+                          {task.status === 'CHANGES_REQUESTED' ? 'Resubmit Work' : 'Submit for Approval'}
                         </button>
                       )}
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (taskSubmissionsMap[task.id]) {
+                            setTaskSubmissionsMap((prev) => {
+                              const next = { ...prev };
+                              delete next[task.id];
+                              return next;
+                            });
+                            return;
+                          }
+                          const list = await employeeWorkforceApi.listTaskSubmissions(task.id).catch(() => []);
+                          setTaskSubmissionsMap((prev) => ({ ...prev, [task.id]: list }));
+                        }}
+                        className="rounded-xl border border-white/15 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/10"
+                      >
+                        {taskSubmissionsMap[task.id] ? 'Hide Feedback' : 'View Feedback'}
+                      </button>
                     </div>
                   </div>
+
+                  {taskSubmissionsMap[task.id] && (
+                    <div className="rounded-xl bg-[#08090b] border border-white/10 p-4 space-y-2">
+                      <p className="text-xs font-semibold uppercase text-slate-400">Submission & Review History</p>
+                      {taskSubmissionsMap[task.id].length === 0 ? (
+                        <p className="text-xs text-slate-400">No submissions recorded yet.</p>
+                      ) : (
+                        taskSubmissionsMap[task.id].map((sub) => (
+                          <div key={sub.id} className="border-t border-white/5 pt-2 text-xs space-y-1">
+                            <div className="flex justify-between">
+                              <span className="font-semibold text-[#FF9B36]">{sub.status}</span>
+                              <span className="text-slate-400">{formatIst(sub.createdAt)}</span>
+                            </div>
+                            <p className="text-slate-200">{sub.summary}</p>
+                            {sub.reviewComment && (
+                              <p className="text-amber-300">Admin Feedback: {sub.reviewComment}</p>
+                            )}
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  )}
 
                   {submittingTaskId === task.id && (
                     <form onSubmit={handleSubmitTask} className="rounded-xl bg-[#08090b] border border-white/10 p-4 space-y-3">

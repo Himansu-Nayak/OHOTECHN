@@ -40,9 +40,8 @@ public class WorkforceService {
     private final AuditService auditService;
     private final NotificationService notificationService;
     private final EmailService emailService;
+    private final InvitationUrlService invitationUrlService;
 
-    @Value("${app.frontend.url:https://ohotechn.com}")
-    private String frontendUrl;
 
     // -------------------------------------------------------------------------
     // 1. TEAMS
@@ -153,16 +152,23 @@ public class WorkforceService {
             profile.setInvitationExpiresAt(Instant.now().plus(72, ChronoUnit.HOURS));
             profile.setStatus(EmployeeProfile.AccountStatus.INVITATION_PENDING);
 
-            String inviteLink = frontendUrl + "/workforce/accept-invite?token=" + rawInviteToken;
+            String inviteLink = invitationUrlService.buildActivationUrl(rawInviteToken);
+            String teamName = req.teamId() != null
+                    ? teamRepository.findById(req.teamId()).map(WorkforceTeam::getName).orElse(null)
+                    : null;
             boolean smtpReady = emailService.isSmtpConfigured();
             try {
                 emailService.sendHtmlEmail(
                         email,
                         "Welcome to OHO TECH — Activate Your Employee Workspace",
-                        "<p>Hello " + escapeHtml(savedUser.getName()) + ",</p>"
-                                + "<p>You have been invited to join the OHO TECH Workforce Workspace (COGNISOFTO TECHNOLOGIES PRIVATE LIMITED).</p>"
-                                + "<p>Please activate your account within 72 hours using the link below:</p>"
-                                + "<p><a href=\"" + inviteLink + "\">Activate Employee Account</a></p>"
+                        invitationUrlService.buildInvitationEmailHtml(
+                                savedUser.getName(),
+                                email,
+                                empCode,
+                                req.designation(),
+                                teamName,
+                                inviteLink
+                        )
                 );
                 profile.setInvitationDeliveryStatus(smtpReady ? "SENT_VIA_SMTP" : "LOGGED_DEV_MODE_NO_SMTP");
             } catch (Exception e) {
@@ -518,8 +524,15 @@ public class WorkforceService {
         if (!isAdmin && !Objects.equals(task.getAssignedToUserId(), actor.getId())) {
             throw new AccessDeniedException("You can only update tasks assigned to you.");
         }
-        if (!isAdmin && (req.status() == WorkTask.TaskStatus.APPROVED || req.status() == WorkTask.TaskStatus.COMPLETED)) {
-            throw new AccessDeniedException("Employees cannot self-approve or mark tasks directly completed without admin approval.");
+        if (!isAdmin && (req.status() == WorkTask.TaskStatus.APPROVED
+                || req.status() == WorkTask.TaskStatus.COMPLETED
+                || req.status() == WorkTask.TaskStatus.SUBMITTED)) {
+            throw new AccessDeniedException("Employees cannot self-approve, complete, or bypass work submission.");
+        }
+        if (task.getStatus() == WorkTask.TaskStatus.CANCELLED || task.getStatus() == WorkTask.TaskStatus.COMPLETED) {
+            if (!isAdmin) {
+                throw new BadRequestException("Cannot modify a " + task.getStatus() + " task.");
+            }
         }
 
         Instant now = Instant.now();
@@ -547,6 +560,11 @@ public class WorkforceService {
                 .orElseThrow(() -> new ResourceNotFoundException("WorkTask", "id", taskId));
         if (!Objects.equals(task.getAssignedToUserId(), employee.getId())) {
             throw new AccessDeniedException("You can only submit work for tasks assigned to you.");
+        }
+        boolean hasPending = submissionRepository.findByTaskIdOrderByCreatedAtDesc(task.getId()).stream()
+                .anyMatch(s -> s.getStatus() == WorkTaskSubmission.SubmissionStatus.PENDING_REVIEW);
+        if (hasPending) {
+            throw new BadRequestException("A submission is already pending administrator review for this task.");
         }
 
         WorkTaskSubmission submission = new WorkTaskSubmission();

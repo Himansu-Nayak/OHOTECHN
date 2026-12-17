@@ -32,8 +32,11 @@ public class SecurityConfig {
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
     private final RateLimitingFilter rateLimitingFilter;
 
-    @Value("${app.frontend.url:http://localhost:3000}")
-    private String frontendUrl;
+    @Value("${app.cors.allowed-origins:http://localhost:3000}")
+    private String corsAllowedOrigins;
+
+    @Value("${app.base-url:}")
+    private String appBaseUrl;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -55,12 +58,18 @@ public class SecurityConfig {
             "https://www.ohotech.com",
             "https://*.ohotech.com"
         ));
-        if (frontendUrl != null && !frontendUrl.isBlank()) {
-            for (String origin : frontendUrl.split(",")) {
+        if (corsAllowedOrigins != null && !corsAllowedOrigins.isBlank()) {
+            for (String origin : corsAllowedOrigins.split(",")) {
                 String trimmed = origin.trim();
                 if (!trimmed.isEmpty() && !origins.contains(trimmed)) {
                     origins.add(trimmed);
                 }
+            }
+        }
+        if (appBaseUrl != null && !appBaseUrl.isBlank() && !appBaseUrl.contains(",")) {
+            String trimmedBase = appBaseUrl.trim();
+            if (!origins.contains(trimmedBase)) {
+                origins.add(trimmedBase);
             }
         }
         configuration.setAllowedOriginPatterns(origins);

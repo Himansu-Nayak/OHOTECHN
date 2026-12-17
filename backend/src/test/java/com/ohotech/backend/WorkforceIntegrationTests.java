@@ -560,4 +560,118 @@ class WorkforceIntegrationTests {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.adminReviewComment").value("Good progress"));
     }
+
+    @Test
+    void duplicatePendingSubmissionIsRejectedAndOfferLifecycleSupportsSubmitDeclineWithdraw() throws Exception {
+        String email = "state_emp_" + UUID.randomUUID().toString().substring(0, 6) + "@ohotech.com";
+        JsonNode emp = objectMapper.readTree(mockMvc.perform(post("/api/admin/workforce/employees")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("name", "Meera Nair", "email", email, "sendInvitation", true))))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString());
+
+        mockMvc.perform(post("/api/workforce/invitations/accept").contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(Map.of("token", emp.get("invitationToken").asText(), "password", "Pass1234!"))))
+                .andExpect(status().isOk());
+
+        long userId = emp.get("employee").get("userId").asLong();
+        long profileId = emp.get("employee").get("id").asLong();
+        String empToken = tokenProvider.generateTokenFromUserId(userId);
+
+        long taskId = objectMapper.readTree(mockMvc.perform(post("/api/admin/workforce/tasks")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("title", "Landing Copy", "assignedToUserId", userId))))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("id").asLong();
+
+        // Employee cannot bypass submission via PATCH /status SUBMITTED
+        mockMvc.perform(patch("/api/employee/tasks/" + taskId + "/status")
+                        .header("Authorization", "Bearer " + empToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("status", "SUBMITTED"))))
+                .andExpect(status().isForbidden());
+
+        long sub1Id = objectMapper.readTree(mockMvc.perform(post("/api/employee/tasks/" + taskId + "/submit")
+                        .header("Authorization", "Bearer " + empToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("summary", "Initial copy"))))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("id").asLong();
+
+        // Duplicate pending submission must fail with 400
+        mockMvc.perform(post("/api/employee/tasks/" + taskId + "/submit")
+                        .header("Authorization", "Bearer " + empToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("summary", "Duplicate copy"))))
+                .andExpect(status().isBadRequest());
+
+        // Admin requests changes -> employee resubmits -> admin approves
+        mockMvc.perform(post("/api/admin/workforce/submissions/" + sub1Id + "/review")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("approved", false, "comment", "Refine headline"))))
+                .andExpect(status().isOk());
+
+        long sub2Id = objectMapper.readTree(mockMvc.perform(post("/api/employee/tasks/" + taskId + "/submit")
+                        .header("Authorization", "Bearer " + empToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("summary", "Updated copy with refined headline"))))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("id").asLong();
+
+        mockMvc.perform(post("/api/admin/workforce/submissions/" + sub2Id + "/review")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("approved", true, "comment", "Approved"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("APPROVED"));
+
+        // Offer lifecycle: DRAFT -> AWAITING_APPROVAL -> APPROVED -> ISSUED -> DECLINED + withdraw draft
+        long offer1Id = objectMapper.readTree(mockMvc.perform(post("/api/admin/workforce/offers")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "employeeProfileId", profileId,
+                                "roleTitle", "Content Strategist",
+                                "teamName", "Digital Marketing Team",
+                                "employmentType", "FULL_TIME",
+                                "joiningDate", "2027-01-05",
+                                "compensationSummary", "INR 5,50,000 p.a.",
+                                "workLocation", "Remote",
+                                "signatoryName", "HR Director",
+                                "signatoryTitle", "Director"
+                        ))))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("id").asLong();
+
+        mockMvc.perform(post("/api/admin/workforce/offers/" + offer1Id + "/submit").header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("AWAITING_APPROVAL"));
+        mockMvc.perform(post("/api/admin/workforce/offers/" + offer1Id + "/approve").header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("APPROVED"));
+        mockMvc.perform(post("/api/admin/workforce/offers/" + offer1Id + "/issue").header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("ISSUED"));
+        mockMvc.perform(post("/api/employee/offers/" + offer1Id + "/respond")
+                        .header("Authorization", "Bearer " + empToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("accepted", false, "responseNote", "Declining offer"))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("DECLINED"));
+
+        long offer2Id = objectMapper.readTree(mockMvc.perform(post("/api/admin/workforce/offers")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "employeeProfileId", profileId,
+                                "roleTitle", "Content Strategist",
+                                "teamName", "Digital Marketing Team",
+                                "employmentType", "FULL_TIME",
+                                "joiningDate", "2027-01-10",
+                                "compensationSummary", "INR 5,50,000 p.a.",
+                                "workLocation", "Remote",
+                                "signatoryName", "HR Director",
+                                "signatoryTitle", "Director"
+                        ))))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).get("id").asLong();
+        mockMvc.perform(post("/api/admin/workforce/offers/" + offer2Id + "/withdraw")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("reason", "Position paused"))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("WITHDRAWN"));
+    }
 }

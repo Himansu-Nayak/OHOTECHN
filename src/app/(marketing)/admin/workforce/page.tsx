@@ -97,6 +97,9 @@ export default function AdminWorkforcePage() {
   const [empSendInvite, setEmpSendInvite] = React.useState(true);
   const [latestInviteLink, setLatestInviteLink] = React.useState<string | null>(null);
 
+  const [empSearch, setEmpSearch] = React.useState('');
+  const [empStatusFilter, setEmpStatusFilter] = React.useState('ALL');
+
   // Create Task
   const [taskTitle, setTaskTitle] = React.useState('');
   const [taskDesc, setTaskDesc] = React.useState('');
@@ -398,9 +401,7 @@ export default function AdminWorkforcePage() {
           >
             <Menu className="h-4 w-4" />
           </button>
-          <div className="h-8 w-8 rounded-lg bg-[#FF9B36] text-[#111111] font-black text-xs flex items-center justify-center shrink-0">
-            OH
-          </div>
+          <img src="/OHO_TECH_LOGO.png" alt="OHO TECH Logo" className="h-8 w-auto object-contain shrink-0" />
           <div className="min-w-0">
             <p className="text-[11px] uppercase tracking-widest text-[#FF9B36] font-semibold">
               OHO TECH · Workforce Admin
@@ -546,32 +547,59 @@ export default function AdminWorkforcePage() {
 
           {/* OVERVIEW */}
           {activeTab === 'overview' && (
-            <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <section className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <article className={cardCls}>
+                  <p className="text-xs font-semibold uppercase text-slate-400">Teams</p>
+                  <p className="text-2xl font-bold text-white mt-2">{teams.length}</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    {hasDigitalMarketing ? 'Digital Marketing Team active' : 'Create Digital Marketing Team'}
+                  </p>
+                </article>
+                <article className={cardCls}>
+                  <p className="text-xs font-semibold uppercase text-slate-400">Employees</p>
+                  <p className="text-2xl font-bold text-white mt-2">{employees.length}</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    {employees.filter((e) => e.status === 'ACTIVE').length} active accounts
+                  </p>
+                </article>
+                <article className={cardCls}>
+                  <p className="text-xs font-semibold uppercase text-slate-400">Live Sessions</p>
+                  <p className="text-2xl font-bold text-white mt-2">{activeSessions.length}</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    {corrections.filter((c) => c.status === 'PENDING').length} pending corrections
+                  </p>
+                </article>
+                <article className={cardCls}>
+                  <p className="text-xs font-semibold uppercase text-slate-400">Pending Approvals</p>
+                  <p className="text-2xl font-bold text-white mt-2">{pendingApprovals.length}</p>
+                  <p className="text-xs text-slate-400 mt-1">{offers.length} offer letters tracked</p>
+                </article>
+              </div>
+
               <article className={cardCls}>
-                <p className="text-xs font-semibold uppercase text-slate-400">Teams</p>
-                <p className="text-2xl font-bold text-white mt-2">{teams.length}</p>
-                <p className="text-xs text-slate-400 mt-1">
-                  {hasDigitalMarketing ? 'Digital Marketing Team active' : 'Create Digital Marketing Team'}
-                </p>
-              </article>
-              <article className={cardCls}>
-                <p className="text-xs font-semibold uppercase text-slate-400">Employees</p>
-                <p className="text-2xl font-bold text-white mt-2">{employees.length}</p>
-                <p className="text-xs text-slate-400 mt-1">
-                  {employees.filter((e) => e.status === 'ACTIVE').length} active accounts
-                </p>
-              </article>
-              <article className={cardCls}>
-                <p className="text-xs font-semibold uppercase text-slate-400">Live Sessions</p>
-                <p className="text-2xl font-bold text-white mt-2">{activeSessions.length}</p>
-                <p className="text-xs text-slate-400 mt-1">
-                  {corrections.filter((c) => c.status === 'PENDING').length} pending corrections
-                </p>
-              </article>
-              <article className={cardCls}>
-                <p className="text-xs font-semibold uppercase text-slate-400">Pending Approvals</p>
-                <p className="text-2xl font-bold text-white mt-2">{pendingApprovals.length}</p>
-                <p className="text-xs text-slate-400 mt-1">{offers.length} offer letters tracked</p>
+                <h2 className="text-base font-bold text-white mb-4">Workforce Task Distribution (Live Data)</h2>
+                {tasks.length === 0 ? (
+                  <p className="text-xs text-slate-400">No tasks allocated yet.</p>
+                ) : (
+                  <div className="space-y-3">
+                    {(['ASSIGNED', 'IN_PROGRESS', 'SUBMITTED', 'APPROVED', 'CHANGES_REQUESTED'] as const).map((st) => {
+                      const count = tasks.filter((t) => t.status === st).length;
+                      const pct = Math.round((count / tasks.length) * 100);
+                      return (
+                        <div key={st} className="space-y-1">
+                          <div className="flex justify-between text-xs text-slate-300">
+                            <span>{st}</span>
+                            <span>{count} ({pct}%)</span>
+                          </div>
+                          <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+                            <div className="h-full bg-[#FF9B36] rounded-full" style={{ width: `${pct}%` }} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </article>
             </section>
           )}
@@ -694,7 +722,32 @@ export default function AdminWorkforcePage() {
                 )}
               </article>
 
-              <article className={`${cardCls} overflow-x-auto`}>
+              <article className={`${cardCls} overflow-x-auto space-y-4`}>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-base font-bold text-white">Employee Directory</h2>
+                  <div className="flex flex-wrap gap-2">
+                    <input
+                      aria-label="Search employees"
+                      type="search"
+                      value={empSearch}
+                      onChange={(e) => setEmpSearch(e.target.value)}
+                      placeholder="Search name, email, code..."
+                      className={inputCls}
+                    />
+                    <select
+                      aria-label="Filter employees by status"
+                      value={empStatusFilter}
+                      onChange={(e) => setEmpStatusFilter(e.target.value)}
+                      className={inputCls}
+                    >
+                      <option value="ALL">All Statuses</option>
+                      <option value="ACTIVE">ACTIVE</option>
+                      <option value="INVITATION_PENDING">INVITATION_PENDING</option>
+                      <option value="SUSPENDED">SUSPENDED</option>
+                      <option value="DRAFT">DRAFT</option>
+                    </select>
+                  </div>
+                </div>
                 <table className="w-full text-left text-sm">
                   <thead>
                     <tr className="border-b border-white/10 text-xs uppercase text-slate-400">
@@ -707,7 +760,18 @@ export default function AdminWorkforcePage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {employees.map((e) => (
+                    {employees
+                      .filter((e) => {
+                        const q = empSearch.trim().toLowerCase();
+                        const matchQ =
+                          !q ||
+                          e.name.toLowerCase().includes(q) ||
+                          e.email.toLowerCase().includes(q) ||
+                          e.employeeCode.toLowerCase().includes(q);
+                        const matchS = empStatusFilter === 'ALL' || e.status === empStatusFilter;
+                        return matchQ && matchS;
+                      })
+                      .map((e) => (
                       <tr key={e.id} className="border-b border-white/5">
                         <td className="py-3 pr-4 font-mono text-xs text-slate-300">{e.employeeCode}</td>
                         <td className="py-3 pr-4">
@@ -718,14 +782,42 @@ export default function AdminWorkforcePage() {
                         <td className="py-3 pr-4 text-slate-300">{e.designation || '—'}</td>
                         <td className="py-3 pr-4 text-xs font-semibold text-[#FF9B36]">{e.status}</td>
                         <td className="py-3">
-                          <button
-                            type="button"
-                            onClick={() => handleRevokeSessions(e.id)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-red-400/40 px-2.5 py-1 text-xs font-semibold text-red-300 hover:bg-red-500/15"
-                          >
-                            <ShieldAlert className="h-3.5 w-3.5" />
-                            <span>Revoke Sessions</span>
-                          </button>
+                          <div className="flex flex-wrap gap-2">
+                            {e.status === 'ACTIVE' && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  await adminWorkforceApi.updateEmployee(e.id, { status: 'SUSPENDED' });
+                                  showToast(`${e.name} suspended`, 'info');
+                                  await loadAll();
+                                }}
+                                className="rounded-lg border border-amber-400/40 px-2.5 py-1 text-xs font-semibold text-amber-300 hover:bg-amber-500/15"
+                              >
+                                Suspend
+                              </button>
+                            )}
+                            {e.status === 'SUSPENDED' && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  await adminWorkforceApi.updateEmployee(e.id, { status: 'ACTIVE' });
+                                  showToast(`${e.name} reactivated`, 'success');
+                                  await loadAll();
+                                }}
+                                className="rounded-lg border border-emerald-400/40 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/15"
+                              >
+                                Activate
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => handleRevokeSessions(e.id)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-red-400/40 px-2.5 py-1 text-xs font-semibold text-red-300 hover:bg-red-500/15"
+                            >
+                              <ShieldAlert className="h-3.5 w-3.5" />
+                              <span>Revoke Sessions</span>
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -1262,6 +1354,19 @@ export default function AdminWorkforcePage() {
                           className="rounded-xl bg-[#FF9B36] text-[#111111] px-3 py-1.5 text-xs font-semibold"
                         >
                           Issue Offer
+                        </button>
+                      )}
+                      {['DRAFT', 'AWAITING_APPROVAL', 'APPROVED', 'ISSUED'].includes(o.status) && (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await adminWorkforceApi.withdrawOffer(o.id, 'Withdrawn by administrator');
+                            showToast('Offer withdrawn', 'info');
+                            await loadAll();
+                          }}
+                          className="rounded-xl border border-red-400/40 text-red-300 px-3 py-1.5 text-xs font-semibold hover:bg-red-500/15"
+                        >
+                          Withdraw
                         </button>
                       )}
                     </div>

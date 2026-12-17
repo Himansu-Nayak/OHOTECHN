@@ -379,6 +379,7 @@ export const employeeWorkforceApi = {
     workforceFetch<TaskView>(`/api/employee/tasks/${id}/status`, { method: 'PATCH', body: JSON.stringify(payload) }),
   submitTask: (id: number, payload: { summary: string; deliverableUrl?: string; evidenceNotes?: string }) =>
     workforceFetch<SubmissionView>(`/api/employee/tasks/${id}/submit`, { method: 'POST', body: JSON.stringify(payload) }),
+  listTaskSubmissions: (id: number) => workforceFetch<SubmissionView[]>(`/api/employee/tasks/${id}/submissions`),
 
   listNotes: () => workforceFetch<EmployeeNote[]>('/api/employee/notes'),
   createNote: (payload: { scope: NoteScope; taskId?: number | null; title?: string; content: string }) =>
